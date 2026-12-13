@@ -9,8 +9,14 @@
   const required = ['index.html', 'styles/main.css', 'engine/core.js', 'maps/baseplate.js'];
 
   function relativePath(file) {
-    const path = file.webkitRelativePath || file.name;
-    return path.split('/').slice(1).join('/');
+    const path = String(file.webkitRelativePath || file.name || '').replace(/\\\\/g, '/');
+    const normalized = path.replace(/^\\/+|\\/+$/g, '');
+    const exact = required.find(requiredPath =>
+      normalized === requiredPath || normalized.endsWith('/' + requiredPath)
+    );
+    if (exact) return exact;
+    const parts = normalized.split('/').filter(Boolean);
+    return parts.length > 1 ? parts.slice(1).join('/') : (parts[0] || '');
   }
   function showLoadLabel() { loadButton.innerHTML = 'LOAD ' + fileCount + ' FILES <span>→</span>'; }
   chooseButton.addEventListener('click', () => folderInput.click());
