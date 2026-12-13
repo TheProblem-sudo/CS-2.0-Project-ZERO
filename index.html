@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#10151d">
+  <title>PROJECT ZERO — Baseplate</title>
+  <link rel="stylesheet" href="styles/main.css">
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script defer src="maps/baseplate.js"></script>
+  <script defer src="engine/core.js"></script>
+</head>
+<body>
+  <main id="game-shell" aria-label="PROJECT ZERO 3D baseplate preview">
+    <div id="viewport"></div>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">PZ</span><div><strong>PROJECT ZERO</strong><small>MAP PROTOTYPE / 001</small></div></div>
+      <div class="status"><span class="status-dot"></span> PRE-ALPHA</div>
+    </header>
+    <section id="welcome" class="welcome-panel">
+      <div class="eyebrow">FIRST BUILD · 3D ENVIRONMENT</div>
+      <h1>BASEPLATE<span>.</span></h1>
+      <p>The first PROJECT ZERO environment. Nothing extra — just the map foundation.</p>
+      <div class="instructions">
+        <div><b>DRAG</b><span>Rotate view</span></div>
+        <div><b>PINCH / WHEEL</b><span>Zoom camera</span></div>
+      </div>
+      <button id="start-button" type="button">EXPLORE BASEPLATE <span>→</span></button>
+      <small class="build-note">BUILD 001 · MAP ONLY</small>
+    </section>
+    <aside class="hint" id="hint" hidden>Drag to rotate · Pinch or scroll to zoom</aside>
+    <button id="reset-button" class="reset-button" type="button" hidden>RESET VIEW</button>
+    <div id="error-message" class="error-message" role="alert" hidden></div>
+  </main>
+</body>
+</html>

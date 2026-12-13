@@ -1,0 +1,15 @@
+{
+  "project": "PROJECT ZERO",
+  "prototype": "baseplate-001",
+  "renderer": "three.js",
+  "map": {
+    "type": "flat-baseplate",
+    "size": 48,
+    "tileSize": 2
+  },
+  "controls": {
+    "mouseDrag": "orbit",
+    "touchDrag": "orbit",
+    "wheelAndPinch": "zoom"
+  }
+}
