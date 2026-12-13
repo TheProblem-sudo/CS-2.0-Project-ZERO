@@ -4,33 +4,33 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
   <meta name="theme-color" content="#10151d">
-  <title>PROJECT ZERO — Baseplate</title>
+  <title>PROJECT ZERO — Launcher</title>
   <link rel="stylesheet" href="styles/main.css">
   <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
-  <script defer src="maps/baseplate.js"></script>
   <script defer src="engine/core.js"></script>
 </head>
 <body>
-  <main id="game-shell" aria-label="PROJECT ZERO 3D baseplate preview">
+  <main id="game-shell">
     <div id="viewport"></div>
-    <header class="topbar">
-      <div class="brand"><span class="brand-mark">PZ</span><div><strong>PROJECT ZERO</strong><small>MAP PROTOTYPE / 001</small></div></div>
-      <div class="status"><span class="status-dot"></span> PRE-ALPHA</div>
-    </header>
+    <header class="topbar"><div class="brand"><span class="brand-mark">PZ</span><div><strong>PROJECT ZERO</strong><small>GAME LOADER / 001</small></div></div><div class="status">PRE-ALPHA</div></header>
     <section id="welcome" class="welcome-panel">
-      <div class="eyebrow">FIRST BUILD · 3D ENVIRONMENT</div>
-      <h1>BASEPLATE<span>.</span></h1>
-      <p>The first PROJECT ZERO environment. Nothing extra — just the map foundation.</p>
-      <div class="instructions">
-        <div><b>DRAG</b><span>Rotate view</span></div>
-        <div><b>PINCH / WHEEL</b><span>Zoom camera</span></div>
-      </div>
-      <button id="start-button" type="button">EXPLORE BASEPLATE <span>→</span></button>
-      <small class="build-note">BUILD 001 · MAP ONLY</small>
+      <div class="eyebrow">PROJECT ZERO · LOCAL INSTALLATION</div>
+      <h1>LOAD GAME<span>.</span></h1>
+      <p>Choose the extracted PROJECT ZERO game folder. The launcher checks its files before loading the map.</p>
+      <input id="folder-input" class="visually-hidden" type="file" webkitdirectory directory multiple>
+      <button id="choose-button" class="secondary-button" type="button">CHOOSE FILES DIRECTORY <span>＋</span></button>
+      <div id="folder-status" class="folder-status" aria-live="polite">No game directory selected.</div>
+      <button id="load-button" type="button" disabled>LOAD GAME <span>→</span></button>
+      <small class="build-note">SELECT FOLDER · CHECK FILES · LOAD</small>
+      <div id="error-message" class="error-message" role="alert" hidden></div>
+    </section>
+    <section id="game-info" class="game-info" hidden>
+      <div class="eyebrow">PROJECT ZERO · BUILD 001</div><h1>BASEPLATE<span>.</span></h1>
+      <p>Map loaded. This first build is just the environment foundation.</p>
+      <div class="instructions"><div><b>DRAG</b><span>Rotate view</span></div><div><b>PINCH / WHEEL</b><span>Zoom camera</span></div></div>
+      <button id="reset-button" type="button">RESET VIEW</button>
     </section>
     <aside class="hint" id="hint" hidden>Drag to rotate · Pinch or scroll to zoom</aside>
-    <button id="reset-button" class="reset-button" type="button" hidden>RESET VIEW</button>
-    <div id="error-message" class="error-message" role="alert" hidden></div>
   </main>
 </body>
 </html>
