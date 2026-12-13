@@ -5,33 +5,37 @@
   const folderInput = el('folder-input'), chooseButton = el('choose-button');
   const loadButton = el('load-button'), folderStatus = el('folder-status');
   const error = el('error-message'), hint = el('hint'), resetButton = el('reset-button');
-  let selectedFiles = [], started = false;
+  let selectedFiles = [], started = false, fileCount = 0;
   const required = ['index.html', 'styles/main.css', 'engine/core.js', 'maps/baseplate.js'];
 
   function relativePath(file) {
     const path = file.webkitRelativePath || file.name;
     return path.split('/').slice(1).join('/');
   }
+  function showLoadLabel() { loadButton.innerHTML = 'LOAD ' + fileCount + ' FILES <span>→</span>'; }
   chooseButton.addEventListener('click', () => folderInput.click());
   folderInput.addEventListener('change', () => {
     selectedFiles = Array.from(folderInput.files || []);
+    fileCount = selectedFiles.length;
     loadButton.disabled = true;
     folderStatus.className = 'folder-status';
     error.hidden = true;
-    if (!selectedFiles.length) {
+    if (!fileCount) {
       folderStatus.textContent = 'No game directory selected.';
+      loadButton.innerHTML = 'LOAD GAME <span>→</span>';
       return;
     }
     const paths = new Set(selectedFiles.map(relativePath));
     const missing = required.filter(path => !paths.has(path));
     if (missing.length) {
       folderStatus.classList.add('invalid');
-      folderStatus.textContent = 'Found ' + selectedFiles.length + ' files, but this is not a complete PROJECT ZERO folder. Missing: ' + missing.join(', ');
+      folderStatus.textContent = 'Found ' + fileCount + ' files, but this is not a complete PROJECT ZERO folder. Missing: ' + missing.join(', ');
       return;
     }
     folderStatus.classList.add('ready');
     const root = (selectedFiles[0].webkitRelativePath || selectedFiles[0].name).split('/')[0];
-    folderStatus.textContent = 'Selected: ' + root + ' · ' + selectedFiles.length + ' files found · Ready to load.';
+    folderStatus.textContent = 'Selected: ' + root + ' · ' + fileCount + ' files found · Ready to load.';
+    showLoadLabel();
     loadButton.disabled = false;
   });
 
@@ -64,7 +68,7 @@
       error.hidden = false;
       error.textContent = e.message || 'The game could not be loaded.';
       loadButton.disabled = false;
-      loadButton.innerHTML = 'LOAD GAME <span>→</span>';
+      showLoadLabel();
     }
   });
 
