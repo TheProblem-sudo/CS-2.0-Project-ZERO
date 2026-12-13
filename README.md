@@ -6,13 +6,14 @@ A low-poly 3D FPS project for Android and PC. The current milestone is map-only:
 
 1. Download the repository ZIP from GitHub.
 2. Extract the ZIP completely.
-3. Open the extracted `CS-2.0-Project-ZERO` folder.
-4. Open `index.html` in a modern browser.
-5. Press **Start Game**.
+3. Open `index.html` in a modern browser.
+4. Press **Choose Game Folder** and select the extracted `CS-2.0-Project-ZERO` folder.
+5. Wait for the file count and **Ready to load** message.
+6. Press **Load Game**.
 
-There is no folder picker, file-count check, game server, hosting, account, or CDN. The renderer and baseplate are loaded using local relative paths from the extracted folder. Internet is only needed to download the ZIP in the first place.
+The launcher reads the selected folder locally. It loads the bundled Three.js renderer and baseplate script from the selected files using temporary in-memory Blob URLs. It does not upload files or contact a server. Internet is only needed to download the ZIP in the first place.
 
-If a browser refuses to load local scripts from `file://`, that is a browser security restriction. Try a different browser that supports local HTML projects; we will not add an online server as a workaround because this project is intended to stay offline.
+The folder picker requires a browser that supports directory selection (`webkitdirectory`). If the browser does not show folder selection, use a browser with directory-upload support. No online server or CDN is used.
 
 ## CUSTOM folder
 
