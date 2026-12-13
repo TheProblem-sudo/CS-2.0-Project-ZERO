@@ -1,57 +1,42 @@
-/* PROJECT ZERO — folder validation, local map loading, and Three.js preview. */
+/* PROJECT ZERO — local folder selection and offline map preview. */
 (function () {
   const el = id => document.getElementById(id);
   const viewport = el('viewport'), welcome = el('welcome'), gameInfo = el('game-info');
   const folderInput = el('folder-input'), chooseButton = el('choose-button');
   const loadButton = el('load-button'), folderStatus = el('folder-status');
   const error = el('error-message'), hint = el('hint'), resetButton = el('reset-button');
-  let selectedFiles = [], started = false, fileCount = 0;
-  const required = ['index.html', 'styles/main.css', 'engine/core.js', 'maps/baseplate.js'];
+  let selectedFiles = [], started = false;
 
-  function relativePath(file) {
-    const path = String(file.webkitRelativePath || file.name || '').replace(/\\\\/g, '/');
-    const normalized = path.replace(/^\\/+|\\/+$/g, '');
-    const exact = required.find(requiredPath =>
-      normalized === requiredPath || normalized.endsWith('/' + requiredPath)
-    );
-    if (exact) return exact;
-    const parts = normalized.split('/').filter(Boolean);
-    return parts.length > 1 ? parts.slice(1).join('/') : (parts[0] || '');
-  }
-  function showLoadLabel() { loadButton.innerHTML = 'LOAD ' + fileCount + ' FILES <span>→</span>'; }
   chooseButton.addEventListener('click', () => folderInput.click());
   folderInput.addEventListener('change', () => {
     selectedFiles = Array.from(folderInput.files || []);
-    fileCount = selectedFiles.length;
-    loadButton.disabled = true;
-    folderStatus.className = 'folder-status';
     error.hidden = true;
-    if (!fileCount) {
-      folderStatus.textContent = 'No game directory selected.';
+    if (!selectedFiles.length) {
+      folderStatus.textContent = 'No folder selected.';
+      loadButton.disabled = true;
       loadButton.innerHTML = 'LOAD GAME <span>→</span>';
       return;
     }
-    const paths = new Set(selectedFiles.map(relativePath));
-    const missing = required.filter(path => !paths.has(path));
-    if (missing.length) {
-      folderStatus.classList.add('invalid');
-      folderStatus.textContent = 'Found ' + fileCount + ' files, but this is not a complete PROJECT ZERO folder. Missing: ' + missing.join(', ');
-      return;
-    }
-    folderStatus.classList.add('ready');
-    const root = (selectedFiles[0].webkitRelativePath || selectedFiles[0].name).split('/')[0];
-    folderStatus.textContent = 'Selected: ' + root + ' · ' + fileCount + ' files found · Ready to load.';
-    showLoadLabel();
+    const firstPath = selectedFiles[0].webkitRelativePath || selectedFiles[0].name;
+    const folderName = firstPath.split('/')[0] || 'Selected folder';
+    folderStatus.textContent = 'Folder selected: ' + folderName + '. Ready.';
     loadButton.disabled = false;
+    loadButton.innerHTML = 'LOAD GAME <span>→</span>';
   });
 
-  function findFile(path) { return selectedFiles.find(file => relativePath(file) === path); }
+  function findMapFile() {
+    return selectedFiles.find(file => {
+      const path = String(file.webkitRelativePath || file.name || '').replace(/\\/g, '/');
+      return path === 'maps/baseplate.js' || path.endsWith('/maps/baseplate.js') || path === 'baseplate.js';
+    });
+  }
   function loadMap(file) {
+    if (!file) return Promise.reject(new Error('Could not find maps/baseplate.js in the selected folder.'));
     return new Promise((resolve, reject) => {
       const url = URL.createObjectURL(file), script = document.createElement('script');
       script.src = url;
       script.onload = () => { URL.revokeObjectURL(url); resolve(); };
-      script.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Could not load the selected map file.')); };
+      script.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Could not load maps/baseplate.js.')); };
       document.head.appendChild(script);
     });
   }
@@ -59,12 +44,12 @@
   loadButton.addEventListener('click', async () => {
     if (!selectedFiles.length || started) return;
     loadButton.disabled = true;
-    loadButton.textContent = 'LOADING FILES…';
+    loadButton.textContent = 'LOADING…';
     error.hidden = true;
     try {
-      await loadMap(findFile('maps/baseplate.js'));
-      if (!window.THREE) throw new Error('Three.js could not load. Check your internet connection and refresh.');
-      if (!window.ProjectZeroMaps || !window.ProjectZeroMaps.createBaseplate) throw new Error('The selected map file did not initialize correctly.');
+      await loadMap(findMapFile());
+      if (!window.THREE) throw new Error('The local Three.js file did not load. Check that vendor/three.min.js is in the game folder.');
+      if (!window.ProjectZeroMaps || !window.ProjectZeroMaps.createBaseplate) throw new Error('The baseplate map did not initialize correctly.');
       startScene();
       started = true;
       welcome.hidden = true;
@@ -74,7 +59,7 @@
       error.hidden = false;
       error.textContent = e.message || 'The game could not be loaded.';
       loadButton.disabled = false;
-      showLoadLabel();
+      loadButton.innerHTML = 'LOAD GAME <span>→</span>';
     }
   });
 

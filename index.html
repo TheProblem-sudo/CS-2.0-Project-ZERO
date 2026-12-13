@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#10151d">
   <title>PROJECT ZERO — Launcher</title>
   <link rel="stylesheet" href="styles/main.css">
-  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="vendor/three.min.js"></script>
   <script defer src="engine/core.js"></script>
 </head>
 <body>
@@ -16,12 +16,12 @@
     <section id="welcome" class="welcome-panel">
       <div class="eyebrow">PROJECT ZERO · LOCAL INSTALLATION</div>
       <h1>LOAD GAME<span>.</span></h1>
-      <p>Choose the extracted PROJECT ZERO game folder. The launcher checks its files before loading the map.</p>
+      <p>Choose the PROJECT ZERO game folder, then load. No file checklist and no internet connection required.</p>
       <input id="folder-input" class="visually-hidden" type="file" webkitdirectory directory multiple>
       <button id="choose-button" class="secondary-button" type="button">CHOOSE FILES DIRECTORY <span>＋</span></button>
       <div id="folder-status" class="folder-status" aria-live="polite">No game directory selected.</div>
       <button id="load-button" type="button" disabled>LOAD GAME <span>→</span></button>
-      <small class="build-note">SELECT FOLDER · CHECK FILES · LOAD</small>
+      <small class="build-note">SELECT FOLDER · LOAD</small>
       <div id="error-message" class="error-message" role="alert" hidden></div>
     </section>
     <section id="game-info" class="game-info" hidden>
