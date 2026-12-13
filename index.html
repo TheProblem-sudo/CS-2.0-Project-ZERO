@@ -6,8 +6,6 @@
   <meta name="theme-color" content="#10151d">
   <title>PROJECT ZERO — Launcher</title>
   <link rel="stylesheet" href="styles/main.css">
-  <script src="vendor/three.min.js"></script>
-  <script src="maps/baseplate.js"></script>
   <script defer src="engine/core.js"></script>
 </head>
 <body>
@@ -17,8 +15,11 @@
     <section id="welcome" class="welcome-panel">
       <div class="eyebrow">PROJECT ZERO · LOCAL INSTALLATION</div>
       <h1>LOAD GAME<span>.</span></h1>
-      <p>Everything loads from this folder. Press Start Game to open the local baseplate.</p>
-      <button id="load-button" type="button">START GAME <span>→</span></button>
+      <p>Choose the extracted PROJECT ZERO folder. The launcher will read its local game files.</p>
+      <input id="folder-input" class="visually-hidden" type="file" webkitdirectory directory multiple>
+      <label class="secondary-button folder-picker" for="folder-input">CHOOSE GAME FOLDER <span>＋</span></label>
+      <div id="folder-status" class="folder-status" aria-live="polite">No folder selected.</div>
+      <button id="load-button" type="button" disabled>LOAD GAME <span>→</span></button>
       <small class="build-note">LOCAL FILES · OFFLINE · SINGLEPLAYER</small>
       <div id="error-message" class="error-message" role="alert" hidden></div>
     </section>
