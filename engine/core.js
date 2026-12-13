@@ -9,7 +9,6 @@
 
   folderInput.addEventListener('change', () => {
     selectedFiles = null;
-    loadButton.disabled = true;
     error.hidden = true;
     const files = Array.from(folderInput.files || []);
     if (!files.length) {
@@ -38,9 +37,14 @@
   });
 
   loadButton.addEventListener('click', async () => {
-    if (started || !selectedFiles) return;
-    loadButton.disabled = true;
+    if (started) return;
     error.hidden = true;
+    if (!selectedFiles) {
+      error.hidden = false;
+      error.innerHTML = '<strong>GAME CRASHES</strong><br>ERR CODE: 404<br>(No files)';
+      error.className = 'error-message crash-screen';
+      return;
+    }
     try {
       await loadLocalScript(selectedFiles.get('vendor/three.min.js'));
       await loadLocalScript(selectedFiles.get('maps/baseplate.js'));
@@ -54,7 +58,7 @@
     } catch (e) {
       error.hidden = false;
       error.textContent = e.message || 'The game could not be started.';
-      loadButton.disabled = false;
+      error.className = 'error-message';
     }
   });
 
