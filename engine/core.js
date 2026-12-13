@@ -1,17 +1,51 @@
-/* PROJECT ZERO — direct local launcher and offline map preview. */
+/* PROJECT ZERO — folder-based offline launcher. */
 (function () {
   const el = id => document.getElementById(id);
   const viewport = el('viewport'), welcome = el('welcome'), gameInfo = el('game-info');
-  const loadButton = el('load-button');
-  const error = el('error-message'), hint = el('hint'), resetButton = el('reset-button');
-  let started = false;
+  const folderInput = el('folder-input'), folderStatus = el('folder-status');
+  const loadButton = el('load-button'), error = el('error-message');
+  const hint = el('hint'), resetButton = el('reset-button');
+  let selectedFiles = null, started = false;
 
-  loadButton.addEventListener('click', () => {
-    if (started) return;
+  folderInput.addEventListener('change', () => {
+    selectedFiles = null;
+    loadButton.disabled = true;
+    error.hidden = true;
+    const files = Array.from(folderInput.files || []);
+    if (!files.length) {
+      folderStatus.textContent = 'No folder selected.';
+      folderStatus.className = 'folder-status';
+      return;
+    }
+    const root = files[0].webkitRelativePath.split('/')[0];
+    const byPath = new Map();
+    for (const file of files) {
+      const parts = file.webkitRelativePath.split('/');
+      if (parts[0] !== root) continue;
+      byPath.set(parts.slice(1).join('/'), file);
+    }
+    const required = ['vendor/three.min.js', 'maps/baseplate.js'];
+    const missing = required.filter(path => !byPath.has(path));
+    if (missing.length) {
+      folderStatus.textContent = 'Folder found, but required files are missing: ' + missing.join(', ');
+      folderStatus.className = 'folder-status invalid';
+      return;
+    }
+    selectedFiles = byPath;
+    folderStatus.textContent = root + ' — ' + files.length + ' files found. Ready to load.';
+    folderStatus.className = 'folder-status ready';
+    loadButton.disabled = false;
+  });
+
+  loadButton.addEventListener('click', async () => {
+    if (started || !selectedFiles) return;
+    loadButton.disabled = true;
     error.hidden = true;
     try {
-      if (!window.THREE) throw new Error('Local Three.js did not load. Check that vendor/three.min.js exists beside index.html.');
-      if (!window.ProjectZeroMaps || !window.ProjectZeroMaps.createBaseplate) throw new Error('Local map did not load. Check that maps/baseplate.js exists in the maps folder.');
+      await loadLocalScript(selectedFiles.get('vendor/three.min.js'));
+      await loadLocalScript(selectedFiles.get('maps/baseplate.js'));
+      if (!window.THREE) throw new Error('Three.js could not be started from the selected folder.');
+      if (!window.ProjectZeroMaps || !window.ProjectZeroMaps.createBaseplate) throw new Error('The baseplate script did not start correctly.');
       startScene();
       started = true;
       welcome.hidden = true;
@@ -20,8 +54,21 @@
     } catch (e) {
       error.hidden = false;
       error.textContent = e.message || 'The game could not be started.';
+      loadButton.disabled = false;
     }
   });
+
+  function loadLocalScript(file) {
+    return new Promise((resolve, reject) => {
+      if (!file) return reject(new Error('A required game file was not found.'));
+      const url = URL.createObjectURL(file);
+      const script = document.createElement('script');
+      script.src = url;
+      script.onload = () => { URL.revokeObjectURL(url); resolve(); };
+      script.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Could not read ' + file.name + ' from the selected folder.')); };
+      document.head.appendChild(script);
+    });
+  }
 
   function startScene() {
     const T = window.THREE, scene = new T.Scene();
