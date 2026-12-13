@@ -2,29 +2,24 @@
 
 A low-poly 3D FPS project for Android and PC. The current milestone is map-only: a clean concrete-style baseplate with no weapons, enemies, HUD, or gameplay systems yet.
 
-## Installation
+## Run locally
 
-1. Open the private GitHub repository.
-2. Select **Code → Download ZIP**.
-3. Extract the ZIP into a folder.
+1. Download the repository ZIP from GitHub.
+2. Extract the ZIP completely.
+3. Open the extracted `CS-2.0-Project-ZERO` folder.
 4. Open `index.html` in a modern browser.
-5. Press **Choose Files Directory** and select the extracted PROJECT ZERO folder.
-6. Press **Load Game**. The launcher does not run a file checklist or require a file count.
+5. Press **Start Game**.
 
-## Offline and local
+There is no folder picker, file-count check, game server, hosting, account, or CDN. The renderer and baseplate are loaded using local relative paths from the extracted folder. Internet is only needed to download the ZIP in the first place.
 
-The project includes its Three.js renderer in `vendor/three.min.js`; it does not fetch the renderer from a CDN. The prototype uses local project files and does not require a game server, hosting, accounts, or an internet connection after the project has been downloaded.
-
-Folder selection depends on browser support for directory uploads (`webkitdirectory`). Some Android browsers/file-opening flows may not support this consistently. If the folder picker is unavailable, that is a browser limitation rather than a server requirement.
+If a browser refuses to load local scripts from `file://`, that is a browser security restriction. Try a different browser that supports local HTML projects; we will not add an online server as a workaround because this project is intended to stay offline.
 
 ## CUSTOM folder
 
-Use `CUSTOM/` for your own additions:
+- `CUSTOM/scripts/` — your custom JavaScript files (`.js`) for future extensions and developer commands.
+- `CUSTOM/textures/` — custom PNG, JPG, or WebP textures.
 
-- `CUSTOM/scripts/` — JavaScript (`.js`) files for future custom logic, experiments, and optional developer commands.
-- `CUSTOM/textures/` — your custom PNG, JPG, or WebP textures.
-
-These folders are currently storage/organization only. The map build does not automatically execute custom scripts or load custom textures yet; we are building the map first.
+These folders are currently for storage/organization. The map-only build does not automatically execute custom scripts or load custom textures yet.
 
 ## Controls
 
@@ -34,11 +29,11 @@ These folders are currently storage/organization only. The map build does not au
 
 ## Project layout
 
-- `index.html` — launcher page.
+- `index.html` — local launcher page.
 - `styles/` — interface styling.
 - `engine/` — game startup and controls.
 - `maps/` — baseplate scene.
-- `vendor/` — locally bundled third-party renderer and its license.
+- `vendor/` — locally bundled Three.js renderer and license.
 - `CUSTOM/` — user-added scripts and textures.
 - `config/` — project settings.
 

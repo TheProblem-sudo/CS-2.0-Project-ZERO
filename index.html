@@ -7,6 +7,7 @@
   <title>PROJECT ZERO — Launcher</title>
   <link rel="stylesheet" href="styles/main.css">
   <script src="vendor/three.min.js"></script>
+  <script src="maps/baseplate.js"></script>
   <script defer src="engine/core.js"></script>
 </head>
 <body>
@@ -16,12 +17,9 @@
     <section id="welcome" class="welcome-panel">
       <div class="eyebrow">PROJECT ZERO · LOCAL INSTALLATION</div>
       <h1>LOAD GAME<span>.</span></h1>
-      <p>Choose the PROJECT ZERO game folder, then load. No file checklist and no internet connection required.</p>
-      <input id="folder-input" class="visually-hidden" type="file" webkitdirectory directory multiple>
-      <button id="choose-button" class="secondary-button" type="button">CHOOSE FILES DIRECTORY <span>＋</span></button>
-      <div id="folder-status" class="folder-status" aria-live="polite">No game directory selected.</div>
-      <button id="load-button" type="button" disabled>LOAD GAME <span>→</span></button>
-      <small class="build-note">SELECT FOLDER · LOAD</small>
+      <p>Everything loads from this folder. Press Start Game to open the local baseplate.</p>
+      <button id="load-button" type="button">START GAME <span>→</span></button>
+      <small class="build-note">LOCAL FILES · OFFLINE · SINGLEPLAYER</small>
       <div id="error-message" class="error-message" role="alert" hidden></div>
     </section>
     <section id="game-info" class="game-info" hidden>
