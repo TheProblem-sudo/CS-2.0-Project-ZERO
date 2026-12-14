@@ -7,7 +7,7 @@
 <input id="folderInput" type="file" webkitdirectory directory multiple hidden>
 <section id="error" hidden role="alert"><div><strong id="errorTitle">GAME CRASHES</strong><p id="errorText"></p><button id="closeError" type="button">BACK</button></div></section>
 <script>
-(()=>{'use strict';const $=id=>document.getElementById(id),required=['vendor/three.min.js','styles/main.css','scripts/scene.js','scripts/camera.js','scripts/controls.js','scripts/player/weapon_zero_p1.js','scripts/main.js'];let files=new Map(),ready=false,loading=false,gameStarted=false;const loader=$('loader');
+(()=>{'use strict';const $=id=>document.getElementById(id),required=['vendor/three.min.js','styles/main.css','scripts/scene.js','scripts/camera.js','scripts/controls.js','scripts/player/weapon_zero_p1.js','scripts/player/viewmodel_editor.js','scripts/main.js'];let files=new Map(),ready=false,loading=false,gameStarted=false;const loader=$('loader');
 function showError(title,message){$('errorTitle').textContent=title;$('errorText').textContent=message;$('error').hidden=false}
 $('closeError').addEventListener('click',()=>$('error').hidden=true);
 function setStatus(message,percent){$('statusText').textContent=message;$('progress').style.width=percent+'%'}
