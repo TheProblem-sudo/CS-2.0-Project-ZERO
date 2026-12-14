@@ -59,6 +59,8 @@ window.ProjectZero.start=function(){
   addArm(-1);
   addArm(1);
   view.camera.add(arms);
+  const zeroP1=window.ProjectZeroModules.createZeroP1(T);
+  view.camera.add(zeroP1);
   view.resize(renderer);
   window.addEventListener('resize',()=>view.resize(renderer));
   const controls=window.ProjectZeroModules.attachControls(renderer.domElement,view);
