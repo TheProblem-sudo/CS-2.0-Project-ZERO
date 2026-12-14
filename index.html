@@ -11,7 +11,7 @@
 function showError(title,message){$('errorTitle').textContent=title;$('errorText').textContent=message;$('error').hidden=false}
 $('closeError').addEventListener('click',()=>$('error').hidden=true);
 function setStatus(message,percent){$('statusText').textContent=message;$('progress').style.width=percent+'%'}
-function normalizedPath(file){return(file.webkitRelativePath||file.name).replace(/\\\\/g,'/').replace(/^\\.\\//,'')}
+function normalizedPath(file){return(file.webkitRelativePath||file.name).replace(/\\/g,'/').replace(/^\.\//,'')}
 function resolveFile(path){
   const matches=Array.from(files.entries()).filter(([name])=>name===path||name.endsWith('/'+path));
   if(matches.length>1)throw new Error('Duplicate path detected: '+path+'. Keep only one PROJECT ZERO folder selected.');
