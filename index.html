@@ -50,7 +50,7 @@ async function loadFolder(selected){
     done++;setStatus('STARTING GAME FILES '+done+'/'+total,Math.round(65+done/total*35));
     const cssUrl=URL.createObjectURL(resolved.get('styles/main.css')),link=document.createElement('link');link.rel='stylesheet';link.href=cssUrl;document.head.appendChild(link);
     done++;setStatus('STARTING GAME FILES '+done+'/'+total,Math.round(65+done/total*35));
-    for(const path of ['scripts/scene.js','scripts/camera.js','scripts/controls.js','scripts/player/viewmodel_editor.js','scripts/main.js']){
+    for(const path of ['scripts/scene.js','scripts/camera.js','scripts/controls.js','scripts/main.js']){
       await loadScript(resolved.get(path),path);
       done++;setStatus('STARTING GAME FILES '+done+'/'+total,Math.round(65+done/total*35));
     }
