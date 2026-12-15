@@ -1,0 +1,18 @@
+{
+  "model": "../N_Knife.obj",
+  "material": "../N_Knife.mtl",
+  "modelId": "0002",
+  "view": "TPV",
+  "position": [
+    0,
+    0,
+    0
+  ],
+  "rotation": [
+    0,
+    0,
+    0
+  ],
+  "scale": 1,
+  "description": "Third-person character-held knife view; independent transform."
+}
