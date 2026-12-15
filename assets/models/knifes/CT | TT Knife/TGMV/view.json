@@ -1,0 +1,8 @@
+{
+  "model": "../../shared/N_Knife.obj",
+  "material": "../../shared/N_Knife.mtl",
+  "modelId": "0002",
+  "view": "TGMV",
+  "reserved": true,
+  "description": "Reserved for third-person glove/hand model. Not part of the knife mesh."
+}
