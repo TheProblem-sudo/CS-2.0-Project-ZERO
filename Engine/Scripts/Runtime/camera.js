@@ -31,7 +31,8 @@ window.ProjectZeroModules.createCamera=function(T,host){
     input.forward=Math.max(-1,Math.min(1,forward));
     input.right=Math.max(-1,Math.min(1,right));
     if(jump!==undefined){
-      if(jump&&!input.jump)jumpBuffer=jumpBufferTime;
+      // Holding jump keeps a short buffer active, allowing easier consecutive bhops.
+      if(jump)jumpBuffer=jumpBufferTime;
       input.jump=jump;
     }
   }
