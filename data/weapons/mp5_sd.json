@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "mp5_sd",
+  "name": "MP5-SD",
+  "category": "smg",
+  "models": {
+    "view": "models/weapons/v_models/v_mp5_sd.glb",
+    "player": "models/weapons/p_models/p_mp5_sd.glb",
+    "world": "models/weapons/w_models/w_mp5_sd.glb"
+  },
+  "ammo": {
+    "magazine": null,
+    "reserve": null
+  },
+  "fire": {
+    "modes": [],
+    "roundsPerMinute": null,
+    "automatic": null,
+    "reloadSeconds": null
+  },
+  "damage": {
+    "base": null,
+    "headMultiplier": null
+  },
+  "accuracy": {
+    "spread": 0
+  },
+  "recoil": {
+    "enabled": true,
+    "recovery": null,
+    "pattern": []
+  },
+  "audio": {
+    "fire": "sound/weapons/mp5_sd/fire.ogg",
+    "reload": "sound/weapons/mp5_sd/reload.ogg",
+    "empty": "sound/weapons/mp5_sd/empty.ogg"
+  },
+  "animation": {
+    "directory": "animations/weapons/mp5_sd/"
+  }
+}

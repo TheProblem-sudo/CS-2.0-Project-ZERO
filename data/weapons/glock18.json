@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "glock18",
+  "name": "Glock-18",
+  "category": "pistol",
+  "models": {
+    "view": "models/weapons/v_models/v_glock18.glb",
+    "player": "models/weapons/p_models/p_glock18.glb",
+    "world": "models/weapons/w_models/w_glock18.glb"
+  },
+  "ammo": {
+    "magazine": null,
+    "reserve": null
+  },
+  "fire": {
+    "modes": [],
+    "roundsPerMinute": null,
+    "automatic": null,
+    "reloadSeconds": null
+  },
+  "damage": {
+    "base": null,
+    "headMultiplier": null
+  },
+  "accuracy": {
+    "spread": 0
+  },
+  "recoil": {
+    "enabled": true,
+    "recovery": null,
+    "pattern": []
+  },
+  "audio": {
+    "fire": "sound/weapons/glock18/fire.ogg",
+    "reload": "sound/weapons/glock18/reload.ogg",
+    "empty": "sound/weapons/glock18/empty.ogg"
+  },
+  "animation": {
+    "directory": "animations/weapons/glock18/"
+  }
+}

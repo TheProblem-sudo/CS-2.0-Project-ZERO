@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "desert_eagle",
+  "name": "Desert Eagle",
+  "category": "pistol",
+  "models": {
+    "view": "models/weapons/v_models/v_desert_eagle.glb",
+    "player": "models/weapons/p_models/p_desert_eagle.glb",
+    "world": "models/weapons/w_models/w_desert_eagle.glb"
+  },
+  "ammo": {
+    "magazine": null,
+    "reserve": null
+  },
+  "fire": {
+    "modes": [],
+    "roundsPerMinute": null,
+    "automatic": null,
+    "reloadSeconds": null
+  },
+  "damage": {
+    "base": null,
+    "headMultiplier": null
+  },
+  "accuracy": {
+    "spread": 0
+  },
+  "recoil": {
+    "enabled": true,
+    "recovery": null,
+    "pattern": []
+  },
+  "audio": {
+    "fire": "sound/weapons/desert_eagle/fire.ogg",
+    "reload": "sound/weapons/desert_eagle/reload.ogg",
+    "empty": "sound/weapons/desert_eagle/empty.ogg"
+  },
+  "animation": {
+    "directory": "animations/weapons/desert_eagle/"
+  }
+}

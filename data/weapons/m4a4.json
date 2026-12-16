@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "m4a4",
+  "name": "M4A4",
+  "category": "rifle",
+  "models": {
+    "view": "models/weapons/v_models/v_m4a4.glb",
+    "player": "models/weapons/p_models/p_m4a4.glb",
+    "world": "models/weapons/w_models/w_m4a4.glb"
+  },
+  "ammo": {
+    "magazine": null,
+    "reserve": null
+  },
+  "fire": {
+    "modes": [],
+    "roundsPerMinute": null,
+    "automatic": null,
+    "reloadSeconds": null
+  },
+  "damage": {
+    "base": null,
+    "headMultiplier": null
+  },
+  "accuracy": {
+    "spread": 0
+  },
+  "recoil": {
+    "enabled": true,
+    "recovery": null,
+    "pattern": []
+  },
+  "audio": {
+    "fire": "sound/weapons/m4a4/fire.ogg",
+    "reload": "sound/weapons/m4a4/reload.ogg",
+    "empty": "sound/weapons/m4a4/empty.ogg"
+  },
+  "animation": {
+    "directory": "animations/weapons/m4a4/"
+  }
+}

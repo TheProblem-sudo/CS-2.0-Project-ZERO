@@ -1,0 +1,12 @@
+{
+  "project": "PROJECT ZERO",
+  "simulation": {
+    "tickrateHz": 100,
+    "subtick": false
+  },
+  "weaponAccuracy": {
+    "mode": "recoil-only",
+    "spread": 0,
+    "description": "No random bullet spread. Shot direction is determined by the current view direction and the weapon recoil state."
+  }
+}

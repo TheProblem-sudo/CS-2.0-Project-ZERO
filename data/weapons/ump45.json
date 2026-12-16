@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "ump45",
+  "name": "UMP-45",
+  "category": "smg",
+  "models": {
+    "view": "models/weapons/v_models/v_ump45.glb",
+    "player": "models/weapons/p_models/p_ump45.glb",
+    "world": "models/weapons/w_models/w_ump45.glb"
+  },
+  "ammo": {
+    "magazine": null,
+    "reserve": null
+  },
+  "fire": {
+    "modes": [],
+    "roundsPerMinute": null,
+    "automatic": null,
+    "reloadSeconds": null
+  },
+  "damage": {
+    "base": null,
+    "headMultiplier": null
+  },
+  "accuracy": {
+    "spread": 0
+  },
+  "recoil": {
+    "enabled": true,
+    "recovery": null,
+    "pattern": []
+  },
+  "audio": {
+    "fire": "sound/weapons/ump45/fire.ogg",
+    "reload": "sound/weapons/ump45/reload.ogg",
+    "empty": "sound/weapons/ump45/empty.ogg"
+  },
+  "animation": {
+    "directory": "animations/weapons/ump45/"
+  }
+}

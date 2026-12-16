@@ -1,0 +1,216 @@
+{
+  "schemaVersion": 1,
+  "description": "Weapon configuration registry. null values are intentionally unset placeholders.",
+  "weapons": [
+    {
+      "id": "glock18",
+      "name": "Glock-18",
+      "category": "pistol",
+      "config": "data/weapons/glock18.json"
+    },
+    {
+      "id": "usp_s",
+      "name": "USP-S",
+      "category": "pistol",
+      "config": "data/weapons/usp_s.json"
+    },
+    {
+      "id": "p2000",
+      "name": "P2000",
+      "category": "pistol",
+      "config": "data/weapons/p2000.json"
+    },
+    {
+      "id": "p250",
+      "name": "P250",
+      "category": "pistol",
+      "config": "data/weapons/p250.json"
+    },
+    {
+      "id": "five_seven",
+      "name": "Five-SeveN",
+      "category": "pistol",
+      "config": "data/weapons/five_seven.json"
+    },
+    {
+      "id": "tec9",
+      "name": "Tec-9",
+      "category": "pistol",
+      "config": "data/weapons/tec9.json"
+    },
+    {
+      "id": "cz75_auto",
+      "name": "CZ75-Auto",
+      "category": "pistol",
+      "config": "data/weapons/cz75_auto.json"
+    },
+    {
+      "id": "dual_berettas",
+      "name": "Dual Berettas",
+      "category": "pistol",
+      "config": "data/weapons/dual_berettas.json"
+    },
+    {
+      "id": "desert_eagle",
+      "name": "Desert Eagle",
+      "category": "pistol",
+      "config": "data/weapons/desert_eagle.json"
+    },
+    {
+      "id": "r8_revolver",
+      "name": "R8 Revolver",
+      "category": "pistol",
+      "config": "data/weapons/r8_revolver.json"
+    },
+    {
+      "id": "mac10",
+      "name": "MAC-10",
+      "category": "smg",
+      "config": "data/weapons/mac10.json"
+    },
+    {
+      "id": "mp9",
+      "name": "MP9",
+      "category": "smg",
+      "config": "data/weapons/mp9.json"
+    },
+    {
+      "id": "mp7",
+      "name": "MP7",
+      "category": "smg",
+      "config": "data/weapons/mp7.json"
+    },
+    {
+      "id": "mp5_sd",
+      "name": "MP5-SD",
+      "category": "smg",
+      "config": "data/weapons/mp5_sd.json"
+    },
+    {
+      "id": "ump45",
+      "name": "UMP-45",
+      "category": "smg",
+      "config": "data/weapons/ump45.json"
+    },
+    {
+      "id": "p90",
+      "name": "P90",
+      "category": "smg",
+      "config": "data/weapons/p90.json"
+    },
+    {
+      "id": "pp_bizon",
+      "name": "PP-Bizon",
+      "category": "smg",
+      "config": "data/weapons/pp_bizon.json"
+    },
+    {
+      "id": "galil_ar",
+      "name": "Galil AR",
+      "category": "rifle",
+      "config": "data/weapons/galil_ar.json"
+    },
+    {
+      "id": "famas",
+      "name": "FAMAS",
+      "category": "rifle",
+      "config": "data/weapons/famas.json"
+    },
+    {
+      "id": "ak47",
+      "name": "AK-47",
+      "category": "rifle",
+      "config": "data/weapons/ak47.json"
+    },
+    {
+      "id": "m4a4",
+      "name": "M4A4",
+      "category": "rifle",
+      "config": "data/weapons/m4a4.json"
+    },
+    {
+      "id": "m4a1_s",
+      "name": "M4A1-S",
+      "category": "rifle",
+      "config": "data/weapons/m4a1_s.json"
+    },
+    {
+      "id": "aug",
+      "name": "AUG",
+      "category": "rifle",
+      "config": "data/weapons/aug.json"
+    },
+    {
+      "id": "sg553",
+      "name": "SG 553",
+      "category": "rifle",
+      "config": "data/weapons/sg553.json"
+    },
+    {
+      "id": "ssg08",
+      "name": "SSG 08",
+      "category": "sniper",
+      "config": "data/weapons/ssg08.json"
+    },
+    {
+      "id": "awp",
+      "name": "AWP",
+      "category": "sniper",
+      "config": "data/weapons/awp.json"
+    },
+    {
+      "id": "scar20",
+      "name": "SCAR-20",
+      "category": "sniper",
+      "config": "data/weapons/scar20.json"
+    },
+    {
+      "id": "g3sg1",
+      "name": "G3SG1",
+      "category": "sniper",
+      "config": "data/weapons/g3sg1.json"
+    },
+    {
+      "id": "nova",
+      "name": "Nova",
+      "category": "shotgun",
+      "config": "data/weapons/nova.json"
+    },
+    {
+      "id": "xm1014",
+      "name": "XM1014",
+      "category": "shotgun",
+      "config": "data/weapons/xm1014.json"
+    },
+    {
+      "id": "mag7",
+      "name": "MAG-7",
+      "category": "shotgun",
+      "config": "data/weapons/mag7.json"
+    },
+    {
+      "id": "sawedoff",
+      "name": "Sawed-Off",
+      "category": "shotgun",
+      "config": "data/weapons/sawedoff.json"
+    },
+    {
+      "id": "m249",
+      "name": "M249",
+      "category": "machinegun",
+      "config": "data/weapons/m249.json"
+    },
+    {
+      "id": "negev",
+      "name": "Negev",
+      "category": "machinegun",
+      "config": "data/weapons/negev.json"
+    },
+    {
+      "id": "default_knife",
+      "name": "Default Knife",
+      "category": "melee",
+      "config": "data/weapons/default_knife.json"
+    }
+  ]
+}

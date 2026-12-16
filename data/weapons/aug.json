@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "aug",
+  "name": "AUG",
+  "category": "rifle",
+  "models": {
+    "view": "models/weapons/v_models/v_aug.glb",
+    "player": "models/weapons/p_models/p_aug.glb",
+    "world": "models/weapons/w_models/w_aug.glb"
+  },
+  "ammo": {
+    "magazine": null,
+    "reserve": null
+  },
+  "fire": {
+    "modes": [],
+    "roundsPerMinute": null,
+    "automatic": null,
+    "reloadSeconds": null
+  },
+  "damage": {
+    "base": null,
+    "headMultiplier": null
+  },
+  "accuracy": {
+    "spread": 0
+  },
+  "recoil": {
+    "enabled": true,
+    "recovery": null,
+    "pattern": []
+  },
+  "audio": {
+    "fire": "sound/weapons/aug/fire.ogg",
+    "reload": "sound/weapons/aug/reload.ogg",
+    "empty": "sound/weapons/aug/empty.ogg"
+  },
+  "animation": {
+    "directory": "animations/weapons/aug/"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "five_seven",
+  "name": "Five-SeveN",
+  "category": "pistol",
+  "models": {
+    "view": "models/weapons/v_models/v_five_seven.glb",
+    "player": "models/weapons/p_models/p_five_seven.glb",
+    "world": "models/weapons/w_models/w_five_seven.glb"
+  },
+  "ammo": {
+    "magazine": null,
+    "reserve": null
+  },
+  "fire": {
+    "modes": [],
+    "roundsPerMinute": null,
+    "automatic": null,
+    "reloadSeconds": null
+  },
+  "damage": {
+    "base": null,
+    "headMultiplier": null
+  },
+  "accuracy": {
+    "spread": 0
+  },
+  "recoil": {
+    "enabled": true,
+    "recovery": null,
+    "pattern": []
+  },
+  "audio": {
+    "fire": "sound/weapons/five_seven/fire.ogg",
+    "reload": "sound/weapons/five_seven/reload.ogg",
+    "empty": "sound/weapons/five_seven/empty.ogg"
+  },
+  "animation": {
+    "directory": "animations/weapons/five_seven/"
+  }
+}
