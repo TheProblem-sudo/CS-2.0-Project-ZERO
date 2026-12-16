@@ -1,0 +1,63 @@
+{
+  "id": "baseplate",
+  "name": "BasePlate",
+  "version": 1,
+  "world": {
+    "background": "#9caab5",
+    "fog": {
+      "color": "#9caab5",
+      "near": 65,
+      "far": 150
+    }
+  },
+  "geometry": {
+    "floor": {
+      "type": "plane",
+      "width": 48,
+      "depth": 48,
+      "y": 0,
+      "color": "#777e84",
+      "roughness": 0.94,
+      "metalness": 0.02
+    },
+    "grid": {
+      "size": 48,
+      "divisions": 24,
+      "majorColor": "#3e474f",
+      "minorColor": "#59636b",
+      "y": 0.014,
+      "opacity": 0.46
+    },
+    "boundary": {
+      "minX": -24,
+      "maxX": 24,
+      "minZ": -24,
+      "maxZ": 24,
+      "y": 0.025,
+      "color": "#d5b66e"
+    }
+  },
+  "lighting": {
+    "hemisphere": {
+      "skyColor": "#e8f2ff",
+      "groundColor": "#535960",
+      "intensity": 2
+    },
+    "directional": {
+      "color": "#ffedcf",
+      "intensity": 2.1,
+      "position": {
+        "x": -24,
+        "y": 38,
+        "z": 18
+      },
+      "shadows": true,
+      "shadowMapSize": 1024
+    }
+  },
+  "spawn": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+  }
+}
