@@ -19,10 +19,6 @@ window.ProjectZero.start=function(){
   speed.className='speed-counter';
   speed.innerHTML='<span>SPEED</span><strong>0</strong><small>UNITS/S</small>';
   document.body.appendChild(speed);
-  const reset=document.createElement('button');
-  reset.className='reset';
-  reset.textContent='RESET POSITION';
-  document.body.appendChild(reset);
   const settings=document.createElement('div');
   settings.className='settings';
   settings.innerHTML='<button class="settings-toggle" type="button" aria-label="Settings" aria-expanded="false">⚙</button><div class="settings-menu" hidden><button class="settings-fullscreen" type="button">ENTER FULLSCREEN</button></div>';
@@ -65,7 +61,6 @@ window.ProjectZero.start=function(){
   view.resize(renderer);
   window.addEventListener('resize',()=>view.resize(renderer));
   const controls=window.ProjectZeroModules.attachControls(renderer.domElement,view);
-  reset.addEventListener('click',view.reset);
   let previous=performance.now();
   function frame(now){
     requestAnimationFrame(frame);
