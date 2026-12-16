@@ -15,15 +15,34 @@ function normalizedPath(file){return(file.webkitRelativePath||file.name).replace
 function resolveFile(path){const matches=Array.from(files.entries()).filter(([name])=>name===path||name.endsWith('/'+path));if(matches.length>1)throw new Error('Duplicate path detected: '+path+'. Keep only one PROJECT ZERO folder selected.');return matches.length?matches[0][1]:null}
 function loadScript(blob,path){return new Promise((resolve,reject)=>{const url=URL.createObjectURL(blob),script=document.createElement('script');script.src=url;script.onload=()=>{URL.revokeObjectURL(url);resolve()};script.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('Could not execute '+path+'. Check that the file is valid JavaScript.'))};document.body.appendChild(script)})}
 async function loadFolder(selected){if(loading)return;loading=true;ready=false;coreMissing=[];files.clear();loader.classList.add('loading');$('choose').disabled=true;$('play').disabled=true;$('warning').hidden=true;
-try{const list=Array.from(selected||[]);if(!list.length)throw new Error('No files selected.');setStatus('READING FILES 0/'+list.length,0);
-for(let i=0;i<list.length;i++){const file=list[i],path=normalizedPath(file);if(!path)continue;const bytes=await file.arrayBuffer();files.set(path,new Blob([bytes],{type:file.type||'application/octet-stream'}));setStatus('READING FILES '+(i+1)+'/'+list.length,Math.round((i+1)/list.length*55))}
-setStatus('CHECKING FILES & PATHS',60);const resolved=new Map(),missingCore=[],missingOptional=[];for(const path of required){const blob=resolveFile(path);if(blob)resolved.set(path,blob);else missingCore.push(path)}for(const path of optional){const blob=resolveFile(path);if(blob)resolved.set(path,blob);else missingOptional.push(path)}
+try{
+const list=Array.from(selected||[]);if(!list.length)throw new Error('No files selected.');
+setStatus('INDEXING '+list.length+' FILES',5);
+// Index lightweight File references only. Do not read every model/texture/audio file.
+for(let i=0;i<list.length;i++){const file=list[i],path=normalizedPath(file);if(path)files.set(path,file)}
+setStatus('CHECKING REQUIRED FILES',20);
+const resolved=new Map(),missingCore=[],missingOptional=[];
+for(const path of required){const file=resolveFile(path);if(file)resolved.set(path,file);else missingCore.push(path)}
+for(const path of optional){const file=resolveFile(path);if(file)resolved.set(path,file);else missingOptional.push(path)}
 if(missingCore.length){coreMissing=missingCore;setStatus('CORE FILES MISSING',0);showWarning(missingCore,"The game can't find these files:",false);return}
-const total=required.length-1+(resolved.has('Engine/Styles/main.css')?1:0);let done=0;setStatus('STARTING GAME FILES 0/'+total,65);window.ProjectZeroMapConfig=JSON.parse(await resolved.get('Maps/BasePlate/map.json').text());await loadScript(resolved.get('Engine/ThirdParty/Three.js/three.min.js'),'Engine/ThirdParty/Three.js/three.min.js');done++;setStatus('STARTING GAME FILES '+done+'/'+total,Math.round(65+done/total*35));
-if(resolved.has('Engine/Styles/main.css')){const cssUrl=URL.createObjectURL(resolved.get('Engine/Styles/main.css')),link=document.createElement('link');link.rel='stylesheet';link.href=cssUrl;document.head.appendChild(link);done++;setStatus('STARTING GAME FILES '+done+'/'+total,Math.round(65+done/total*35))}
-for(const path of ['Engine/Scripts/Runtime/scene.js','Engine/Scripts/Runtime/camera.js','Engine/Scripts/Runtime/controls.js','Engine/Scripts/Runtime/main.js']){await loadScript(resolved.get(path),path);done++;setStatus('STARTING GAME FILES '+done+'/'+total,Math.round(65+done/total*35))}
-ready=true;$('play').disabled=false;setStatus('READY · '+files.size+' FILES LOADED',100);if(missingOptional.length)showWarning(missingOptional,"The game can't find these files:",true)
-}catch(error){ready=false;$('play').disabled=true;setStatus('LOAD FAILED',0);showWarning([error.message||String(error)],'The game encountered a loading problem:',false)}finally{loading=false;loader.classList.remove('loading');$('choose').disabled=false}}
+const total=required.length-1+(resolved.has('Engine/Styles/main.css')?1:0);let done=0;
+setStatus('LOADING GAME CORE 0/'+total,25);
+window.ProjectZeroMapConfig=JSON.parse(await resolved.get('Maps/BasePlate/map.json').text());
+await loadScript(resolved.get('Engine/ThirdParty/Three.js/three.min.js'),'Engine/ThirdParty/Three.js/three.min.js');
+done++;setStatus('LOADING GAME CORE '+done+'/'+total,Math.round(25+done/total*75));
+if(resolved.has('Engine/Styles/main.css')){
+const cssText=await resolved.get('Engine/Styles/main.css').text();
+const cssUrl=URL.createObjectURL(new Blob([cssText],{type:'text/css'}));
+const link=document.createElement('link');link.rel='stylesheet';link.href=cssUrl;document.head.appendChild(link);
+done++;setStatus('LOADING GAME CORE '+done+'/'+total,Math.round(25+done/total*75));
+}
+for(const path of ['Engine/Scripts/Runtime/scene.js','Engine/Scripts/Runtime/camera.js','Engine/Scripts/Runtime/controls.js','Engine/Scripts/Runtime/main.js']){
+await loadScript(resolved.get(path),path);done++;setStatus('LOADING GAME CORE '+done+'/'+total,Math.round(25+done/total*75));
+}
+ready=true;$('play').disabled=false;setStatus('READY · '+files.size+' FILES FOUND',100);
+if(missingOptional.length)showWarning(missingOptional,"The game can't find these files:",true)
+}catch(error){ready=false;$('play').disabled=true;setStatus('LOAD FAILED',0);showWarning([error.message||String(error)],'The game encountered a loading problem:',false)}
+finally{loading=false;loader.classList.remove('loading');$('choose').disabled=false}}
 $('choose').addEventListener('click',()=>$('folderInput').click());$('folderInput').addEventListener('change',e=>{if(e.target.files&&e.target.files.length)loadFolder(e.target.files)});
 $('play').addEventListener('click',()=>{if(gameStarted)return;if(!ready){if(coreMissing.length)showWarning(coreMissing,"The game can't find these files:",false);return}if(!window.ProjectZero||typeof window.ProjectZero.start!=='function'){showWarning(['ProjectZero.start()'],'The game startup function is missing:',false);return}try{gameStarted=true;window.ProjectZero.start();loader.remove();$('warning').hidden=true}catch(error){gameStarted=false;showWarning([error.message||String(error)],'The game encountered a startup problem:',false)}});
 })();
