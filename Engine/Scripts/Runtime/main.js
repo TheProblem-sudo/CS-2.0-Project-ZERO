@@ -23,14 +23,36 @@ window.ProjectZero.start=function(){
   reset.className='reset';
   reset.textContent='RESET POSITION';
   document.body.appendChild(reset);
-  const fullscreen=document.createElement('button');
-  fullscreen.className='fullscreen-button';
-  fullscreen.type='button';
-  fullscreen.textContent='FULLSCREEN';
-  document.body.appendChild(fullscreen);
-  async function toggleFullscreen(){try{if(!document.fullscreenElement){const target=document.documentElement;if(target.requestFullscreen)await target.requestFullscreen();else if(host.requestFullscreen)await host.requestFullscreen()}else if(document.exitFullscreen)await document.exitFullscreen()}catch(error){fullscreen.textContent='FULLSCREEN UNAVAILABLE'}}
+  const settings=document.createElement('div');
+  settings.className='settings';
+  settings.innerHTML='<button class="settings-toggle" type="button" aria-label="Settings" aria-expanded="false">⚙</button><div class="settings-menu" hidden><button class="settings-fullscreen" type="button">ENTER FULLSCREEN</button></div>';
+  document.body.appendChild(settings);
+  const settingsToggle=settings.querySelector('.settings-toggle');
+  const fullscreen=settings.querySelector('.settings-fullscreen');
+  settingsToggle.addEventListener('click',()=>{
+    const open=settings.querySelector('.settings-menu').hidden;
+    settings.querySelector('.settings-menu').hidden=!open;
+    settingsToggle.setAttribute('aria-expanded',String(open));
+  });
+  async function toggleFullscreen(){
+    try{
+      if(!document.fullscreenElement){
+        const target=document.documentElement;
+        if(target.requestFullscreen)await target.requestFullscreen();
+        else if(host.requestFullscreen)await host.requestFullscreen();
+      }else if(document.exitFullscreen)await document.exitFullscreen();
+    }catch(error){fullscreen.textContent='FULLSCREEN UNAVAILABLE'}
+  }
   fullscreen.addEventListener('click',toggleFullscreen);
-  document.addEventListener('fullscreenchange',()=>{fullscreen.textContent=document.fullscreenElement?'EXIT FULLSCREEN':'FULLSCREEN'});
+  document.addEventListener('fullscreenchange',()=>{
+    fullscreen.textContent=document.fullscreenElement?'EXIT FULLSCREEN':'ENTER FULLSCREEN';
+  });
+  document.addEventListener('pointerdown',event=>{
+    if(!settings.contains(event.target)){
+      settings.querySelector('.settings-menu').hidden=true;
+      settingsToggle.setAttribute('aria-expanded','false');
+    }
+  });
   const scene=window.ProjectZeroModules.createScene(T);
   const renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.7));
