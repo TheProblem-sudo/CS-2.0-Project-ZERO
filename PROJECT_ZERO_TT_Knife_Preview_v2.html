@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>PROJECT ZERO — Default T Knife v2</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#10141b;color:#e8edf5;font-family:Arial,sans-serif}
+#view{display:block;width:100%;height:100%;touch-action:none}
+#top{position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;gap:8px;pointer-events:none}
+.panel{background:#1b222ddd;border:1px solid #394454;border-radius:10px;padding:10px 12px;backdrop-filter:blur(8px)}
+h1{font-size:14px;letter-spacing:1.3px;margin:0 0 4px}small{color:#aab6c6;font-size:11px}
+#stats{text-align:right;font-variant-numeric:tabular-nums}
+#bottom{position:absolute;bottom:14px;left:14px;right:14px;display:flex;justify-content:space-between;gap:8px;align-items:end;pointer-events:none}
+#hint{max-width:72%;line-height:1.45}button{pointer-events:auto;background:#d7a94b;color:#17191d;border:0;border-radius:8px;padding:10px 13px;font-weight:700}
+</style></head>
+<body>
+<canvas id="view"></canvas>
+<div id="top"><div class="panel"><h1>PROJECT ZERO / MODEL 0003</h1><small>DEFAULT T KNIFE · SILHOUETTE REVISION 02</small></div><div class="panel" id="stats"><h1 id="tri">TRIANGLES: —</h1><small>LOW-POLY · LIMIT 3,000</small></div></div>
+<div id="bottom"><div class="panel" id="hint"><small>Drag to rotate · Pinch / scroll to zoom<br>New original low-poly blockout guided by Default T Knife references.</small></div><button id="reset">RESET VIEW</button></div>
+<script>
+(()=>{
+const canvas=document.getElementById('view'),ctx=canvas.getContext('2d');let W,H,yaw=-.48,pitch=.23,zoom=1,drag=null;
+const V=[],F=[];
+function v(x,y,z,m){V.push({x,y,z,m});return V.length-1}
+function f(a,b,c,m){F.push({a,b,c,m})}
+function q(a,b,c,d,m){f(a,b,c,m);f(a,c,d,m)}
+function box(cx,cy,cz,sx,sy,sz,m,b=.04){
+ const x=sx/2,y=sy/2,z=sz/2;
+ const bot=[[-x+b,-y,-z+b],[x-b,-y,-z+b],[x-b,-y,z-b],[-x+b,-y,z-b]].map(p=>v(cx+p[0],cy+p[1],cz+p[2],m));
+ const top=[[-x+b,y,-z+b],[x-b,y,-z+b],[x-b,y,z-b],[-x+b,y,z-b]].map(p=>v(cx+p[0],cy+p[1],cz+p[2],m));
+ const sb=[[-x,-y+b,-z+b],[x,-y+b,-z+b],[x,-y+b,z-b],[-x,-y+b,z-b]].map(p=>v(cx+p[0],cy+p[1],cz+p[2],m));
+ const st=[[-x,y-b,-z+b],[x,y-b,-z+b],[x,y-b,z-b],[-x,y-b,z-b]].map(p=>v(cx+p[0],cy+p[1],cz+p[2],m));
+ for(let i=0;i<4;i++){let j=(i+1)%4;q(bot[i],bot[j],sb[j],sb[i],m);q(sb[i],sb[j],st[j],st[i],m);q(st[i],st[j],top[j],top[i],m)}
+ q(bot[0],bot[3],bot[2],bot[1],m);q(top[0],top[1],top[2],top[3],m);
+}
+// tapered, mostly straight Persian-style blade with a subtle upswept point and a pronounced choil.
+function blade(){
+ const sections=[
+  [-.01,.105,.032], [.10,.165,.045], [.34,.205,.048], [.66,.195,.044],
+  [.94,.158,.038], [1.18,.112,.030], [1.37,.064,.022], [1.49,.018,.012], [1.53,0,.004]
+ ];
+ let left=[],ridge=[],right=[];
+ for(let i=0;i<sections.length;i++){
+  let [y,w,t]=sections[i],sweep=Math.max(0,y-.92)*.115;
+  left.push(v(-w+sweep,y,-t,'edge'));
+  ridge.push(v(sweep,y,t,'bright'));
+  right.push(v(w+sweep,y,-t*.58,'steel'));
+ }
+ for(let i=0;i<sections.length-1;i++){
+  q(left[i],left[i+1],ridge[i+1],ridge[i],'steel');
+  q(ridge[i],ridge[i+1],right[i+1],right[i],'bright');
+  f(left[i],left[i+1],right[i+1],'edge');f(left[i],right[i+1],right[i],'edge');
+ }
+ // dark spine facets and sharpened lower edge
+ for(let i=0;i<sections.length-1;i++){
+  f(left[i],ridge[i],ridge[i+1],'steel');f(left[i],ridge[i+1],left[i+1],'steel');
+ }
+ // concave-looking choil at heel: small dark inset below cutting edge
+ box(-.145,.035,0,.055,.105,.072,'darkSteel',.012);
+}
+// curved swept crossguard, two curled quillons, modeled as joined faceted segments
+function rod(a,b,r1,r2,m,segments=6){
+ let dx=b[0]-a[0],dy=b[1]-a[1],dz=b[2]-a[2],len=Math.hypot(dx,dy,dz);
+ let ux=dx/len,uy=dy/len,uz=dz/len;
+ let ax=Math.abs(uy)<.9?0:1,ay=Math.abs(uy)<.9?1:0,az=0;
+ let px=uy*az-uz*ay,py=uz*ax-ux*az,pz=ux*ay-uy*ax,pl=Math.hypot(px,py,pz);px/=pl;py/=pl;pz/=pl;
+ let qx=uy*pz-uz*py,qy=uz*px-ux*pz,qz=ux*py-uy*px;
+ let rings=[];
+ for(let k=0;k<2;k++){let c=k?b:a,r=k?r2:r1,ring=[];for(let i=0;i<segments;i++){let t=i*2*Math.PI/segments;ring.push(v(c[0]+r*(px*Math.cos(t)+qx*Math.sin(t)),c[1]+r*(py*Math.cos(t)+qy*Math.sin(t)),c[2]+r*(pz*Math.cos(t)+qz*Math.sin(t)),m))}rings.push(ring)}
+ for(let i=0;i<segments;i++){let j=(i+1)%segments;q(rings[0][i],rings[0][j],rings[1][j],rings[1][i],m)}
+}
+function build(){
+ blade();
+ // Guard at blade heel: narrow central bar with upward-curled ends.
+ rod([-.27,-.015,0],[.27,-.015,0],.045,.045,'guard',8);
+ rod([-.27,-.015,0],[-.34,.045,0],.043,.038,'guard',8);
+ rod([-.34,.045,0],[-.34,.115,0],.038,.025,'guard',8);
+ rod([.27,-.015,0],[.34,.045,0],.043,.038,'guard',8);
+ rod([.34,.045,0],[.34,.115,0],.038,.025,'guard',8);
+ // tang and wooden handle, slightly tapered with faceted wood grain strips
+ box(0,-.34,0,.235,.63,.145,'wood',.045);
+ box(0,-.34,.075,.19,.53,.018,'woodLight',.012);
+ box(0,-.34,-.075,.19,.53,.018,'woodDark',.012);
+ // three narrow metal collars and a flared pommel cap
+ box(0,-.10,0,.245,.055,.16,'guard',.018);
+ box(0,-.56,0,.245,.045,.16,'guard',.015);
+ box(0,-.75,0,.29,.085,.19,'pommel',.025);
+ // woodgrain inlaid narrow strips
+ for(let z of [-.087,.087])for(let x of [-.055,.055])box(x,-.34,z,.012,.48,.009,z>0?'woodGrain':'woodDark',.003);
+ // small metal rivets on both scales
+ for(let y of [-.51,-.31,-.13])for(let z of [-.091,.091]){
+  let center=v(0,y,z,'pin'),base=V.length,r=.018;
+  for(let i=0;i<8;i++){let a=i*Math.PI/4;v(Math.cos(a)*r,y+Math.sin(a)*r,z,'pin')}
+  for(let i=0;i<8;i++)f(center,base+i,base+(i+1)%8,'pin');
+ }
+}
+build();document.getElementById('tri').textContent='TRIANGLES: '+F.length;
+const M={steel:'#929da8',bright:'#d9dfe4',edge:'#53616d',guard:'#414a54',darkSteel:'#252d36',wood:'#493528',woodLight:'#73543a',woodDark:'#30231c',woodGrain:'#9a754c',pommel:'#59616a',pin:'#b9a17c'};
+function resize(){W=canvas.width=innerWidth*devicePixelRatio;H=canvas.height=innerHeight*devicePixelRatio;canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px'}addEventListener('resize',resize);resize();
+function rot(p){let cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch),x=p.x*cy-p.z*sy,z=p.x*sy+p.z*cy;return{x,y:p.y*cp-z*sp,z:p.y*sp+z*cp,m:p.m}}
+function shade(hex,k){let n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;return`rgb(${Math.min(255,r*k)|0},${Math.min(255,g*k)|0},${Math.min(255,b*k)|0})`}
+function render(){ctx.clearRect(0,0,W,H);let bg=ctx.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#18212c');bg.addColorStop(1,'#0b0f15');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+ let scale=Math.min(W,H)*.49*zoom,pts=V.map(p=>{let r=rot(p),d=4-r.z;return{x:W/2+r.x*scale/d,y:H/2-r.y*scale/d,z:r.z}});
+ let tris=F.map(t=>({a:pts[t.a],b:pts[t.b],c:pts[t.c],m:t.m,z:(pts[t.a].z+pts[t.b].z+pts[t.c].z)/3})).sort((a,b)=>a.z-b.z);
+ for(let t of tris){let cross=(t.b.x-t.a.x)*(t.c.y-t.a.y)-(t.b.y-t.a.y)*(t.c.x-t.a.x);if(Math.abs(cross)<.01)continue;ctx.beginPath();ctx.moveTo(t.a.x,t.a.y);ctx.lineTo(t.b.x,t.b.y);ctx.lineTo(t.c.x,t.c.y);ctx.closePath();ctx.fillStyle=shade(M[t.m]||'#888',Math.max(.58,Math.min(1.2,cross>0?1:.78)));ctx.fill();ctx.strokeStyle='rgba(5,8,12,.35)';ctx.lineWidth=Math.max(1,devicePixelRatio*.5);ctx.stroke()}
+}
+let last=0;function loop(t){if(t-last>16){render();last=t}requestAnimationFrame(loop)}requestAnimationFrame(loop);
+canvas.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId)};
+canvas.onpointermove=e=>{if(!drag)return;let dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;yaw+=dx*.009;pitch=Math.max(-1.3,Math.min(1.3,pitch+dy*.009))};
+canvas.onpointerup=canvas.onpointercancel=()=>drag=null;
+canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.55,Math.min(2.3,zoom*(e.deltaY>0?.92:1.08)))},{passive:false});
+let pinch=0;canvas.addEventListener('touchmove',e=>{if(e.touches.length===2){let d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(pinch)zoom=Math.max(.55,Math.min(2.3,zoom*d/pinch));pinch=d}},{passive:true});canvas.addEventListener('touchend',()=>pinch=0);
+document.getElementById('reset').onclick=()=>{yaw=-.48;pitch=.23;zoom=1};
+})();
+</script></body></html>
