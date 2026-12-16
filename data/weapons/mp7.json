@@ -1,41 +1,4 @@
 {
-  "schemaVersion": 1,
-  "id": "mp7",
-  "name": "MP7",
-  "category": "smg",
-  "models": {
-    "view": "models/weapons/v_models/v_mp7.glb",
-    "player": "models/weapons/p_models/p_mp7.glb",
-    "world": "models/weapons/w_models/w_mp7.glb"
-  },
-  "ammo": {
-    "magazine": null,
-    "reserve": null
-  },
-  "fire": {
-    "modes": [],
-    "roundsPerMinute": null,
-    "automatic": null,
-    "reloadSeconds": null
-  },
-  "damage": {
-    "base": null,
-    "headMultiplier": null
-  },
-  "accuracy": {
-    "spread": 0
-  },
-  "recoil": {
-    "enabled": true,
-    "recovery": null,
-    "pattern": []
-  },
-  "audio": {
-    "fire": "sound/weapons/mp7/fire.ogg",
-    "reload": "sound/weapons/mp7/reload.ogg",
-    "empty": "sound/weapons/mp7/empty.ogg"
-  },
-  "animation": {
-    "directory": "animations/weapons/mp7/"
-  }
+  "status": "TODO - placeholder",
+  "type": "smg"
 }

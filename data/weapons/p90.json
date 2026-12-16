@@ -1,41 +1,4 @@
 {
-  "schemaVersion": 1,
-  "id": "p90",
-  "name": "P90",
-  "category": "smg",
-  "models": {
-    "view": "models/weapons/v_models/v_p90.glb",
-    "player": "models/weapons/p_models/p_p90.glb",
-    "world": "models/weapons/w_models/w_p90.glb"
-  },
-  "ammo": {
-    "magazine": null,
-    "reserve": null
-  },
-  "fire": {
-    "modes": [],
-    "roundsPerMinute": null,
-    "automatic": null,
-    "reloadSeconds": null
-  },
-  "damage": {
-    "base": null,
-    "headMultiplier": null
-  },
-  "accuracy": {
-    "spread": 0
-  },
-  "recoil": {
-    "enabled": true,
-    "recovery": null,
-    "pattern": []
-  },
-  "audio": {
-    "fire": "sound/weapons/p90/fire.ogg",
-    "reload": "sound/weapons/p90/reload.ogg",
-    "empty": "sound/weapons/p90/empty.ogg"
-  },
-  "animation": {
-    "directory": "animations/weapons/p90/"
-  }
+  "status": "TODO - placeholder",
+  "type": "smg"
 }

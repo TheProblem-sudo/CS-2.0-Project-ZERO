@@ -1,41 +1,4 @@
 {
-  "schemaVersion": 1,
-  "id": "default_knife",
-  "name": "Default Knife",
-  "category": "melee",
-  "models": {
-    "view": "models/weapons/v_models/v_default_knife.glb",
-    "player": "models/weapons/p_models/p_default_knife.glb",
-    "world": "models/weapons/w_models/w_default_knife.glb"
-  },
-  "ammo": {
-    "magazine": 0,
-    "reserve": 0
-  },
-  "fire": {
-    "modes": [],
-    "roundsPerMinute": null,
-    "automatic": null,
-    "reloadSeconds": null
-  },
-  "damage": {
-    "base": null,
-    "headMultiplier": null
-  },
-  "accuracy": {
-    "spread": 0
-  },
-  "recoil": {
-    "enabled": false,
-    "recovery": null,
-    "pattern": []
-  },
-  "audio": {
-    "fire": "sound/weapons/default_knife/fire.ogg",
-    "reload": null,
-    "empty": null
-  },
-  "animation": {
-    "directory": "animations/weapons/default_knife/"
-  }
+  "status": "TODO - placeholder",
+  "type": "melee"
 }

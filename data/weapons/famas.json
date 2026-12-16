@@ -1,41 +1,4 @@
 {
-  "schemaVersion": 1,
-  "id": "famas",
-  "name": "FAMAS",
-  "category": "rifle",
-  "models": {
-    "view": "models/weapons/v_models/v_famas.glb",
-    "player": "models/weapons/p_models/p_famas.glb",
-    "world": "models/weapons/w_models/w_famas.glb"
-  },
-  "ammo": {
-    "magazine": null,
-    "reserve": null
-  },
-  "fire": {
-    "modes": [],
-    "roundsPerMinute": null,
-    "automatic": null,
-    "reloadSeconds": null
-  },
-  "damage": {
-    "base": null,
-    "headMultiplier": null
-  },
-  "accuracy": {
-    "spread": 0
-  },
-  "recoil": {
-    "enabled": true,
-    "recovery": null,
-    "pattern": []
-  },
-  "audio": {
-    "fire": "sound/weapons/famas/fire.ogg",
-    "reload": "sound/weapons/famas/reload.ogg",
-    "empty": "sound/weapons/famas/empty.ogg"
-  },
-  "animation": {
-    "directory": "animations/weapons/famas/"
-  }
+  "status": "TODO - placeholder",
+  "type": "rifle"
 }

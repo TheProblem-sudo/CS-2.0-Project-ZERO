@@ -1,41 +1,4 @@
 {
-  "schemaVersion": 1,
-  "id": "r8_revolver",
-  "name": "R8 Revolver",
-  "category": "pistol",
-  "models": {
-    "view": "models/weapons/v_models/v_r8_revolver.glb",
-    "player": "models/weapons/p_models/p_r8_revolver.glb",
-    "world": "models/weapons/w_models/w_r8_revolver.glb"
-  },
-  "ammo": {
-    "magazine": null,
-    "reserve": null
-  },
-  "fire": {
-    "modes": [],
-    "roundsPerMinute": null,
-    "automatic": null,
-    "reloadSeconds": null
-  },
-  "damage": {
-    "base": null,
-    "headMultiplier": null
-  },
-  "accuracy": {
-    "spread": 0
-  },
-  "recoil": {
-    "enabled": true,
-    "recovery": null,
-    "pattern": []
-  },
-  "audio": {
-    "fire": "sound/weapons/r8_revolver/fire.ogg",
-    "reload": "sound/weapons/r8_revolver/reload.ogg",
-    "empty": "sound/weapons/r8_revolver/empty.ogg"
-  },
-  "animation": {
-    "directory": "animations/weapons/r8_revolver/"
-  }
+  "status": "TODO - placeholder",
+  "type": "pistol"
 }

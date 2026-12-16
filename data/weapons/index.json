@@ -1,216 +1,390 @@
 {
-  "schemaVersion": 1,
-  "description": "Weapon configuration registry. null values are intentionally unset placeholders.",
+  "status": "TODO - placeholder",
   "weapons": [
     {
       "id": "glock18",
       "name": "Glock-18",
-      "category": "pistol",
-      "config": "data/weapons/glock18.json"
+      "type": "pistol",
+      "config": "data/weapons/glock18.json",
+      "models": {
+        "view": "models/weapons/v_models/TODO - placeholder - Glock-18.glb",
+        "player": "models/weapons/p_models/TODO - placeholder - Glock-18.glb",
+        "world": "models/weapons/w_models/TODO - placeholder - Glock-18.glb"
+      }
     },
     {
       "id": "usp_s",
       "name": "USP-S",
-      "category": "pistol",
-      "config": "data/weapons/usp_s.json"
+      "type": "pistol",
+      "config": "data/weapons/usp_s.json",
+      "models": {
+        "view": "models/weapons/v_models/TODO - placeholder - USP-S.glb",
+        "player": "models/weapons/p_models/TODO - placeholder - USP-S.glb",
+        "world": "models/weapons/w_models/TODO - placeholder - USP-S.glb"
+      }
     },
     {
       "id": "p2000",
       "name": "P2000",
-      "category": "pistol",
-      "config": "data/weapons/p2000.json"
+      "type": "pistol",
+      "config": "data/weapons/p2000.json",
+      "models": {
+        "view": "models/weapons/v_models/TODO - placeholder - P2000.glb",
+        "player": "models/weapons/p_models/TODO - placeholder - P2000.glb",
+        "world": "models/weapons/w_models/TODO - placeholder - P2000.glb"
+      }
     },
     {
       "id": "p250",
       "name": "P250",
-      "category": "pistol",
-      "config": "data/weapons/p250.json"
+      "type": "pistol",
+      "config": "data/weapons/p250.json",
+      "models": {
+        "view": "models/weapons/v_models/TODO - placeholder - P250.glb",
+        "player": "models/weapons/p_models/TODO - placeholder - P250.glb",
+        "world": "models/weapons/w_models/TODO - placeholder - P250.glb"
+      }
     },
     {
       "id": "five_seven",
       "name": "Five-SeveN",
-      "category": "pistol",
-      "config": "data/weapons/five_seven.json"
+      "type": "pistol",
+      "config": "data/weapons/five_seven.json",
+      "models": {
+        "view": "models/weapons/v_models/TODO - placeholder - Five-SeveN.glb",
+        "player": "models/weapons/p_models/TODO - placeholder - Five-SeveN.glb",
+        "world": "models/weapons/w_models/TODO - placeholder - Five-SeveN.glb"
+      }
     },
     {
       "id": "tec9",
       "name": "Tec-9",
-      "category": "pistol",
-      "config": "data/weapons/tec9.json"
+      "type": "pistol",
+      "config": "data/weapons/tec9.json",
+      "models": {
+        "view": "models/weapons/v_models/TODO - placeholder - Tec-9.glb",
+        "player": "models/weapons/p_models/TODO - placeholder - Tec-9.glb",
+        "world": "models/weapons/w_models/TODO - placeholder - Tec-9.glb"
+      }
     },
     {
       "id": "cz75_auto",
       "name": "CZ75-Auto",
-      "category": "pistol",
-      "config": "data/weapons/cz75_auto.json"
+      "type": "pistol",
+      "config": "data/weapons/cz75_auto.json",
+      "models": {
+        "view": "models/weapons/v_models/TODO - placeholder - CZ75-Auto.glb",
+        "player": "models/weapons/p_models/TODO - placeholder - CZ75-Auto.glb",
+        "world": "models/weapons/w_models/TODO - placeholder - CZ75-Auto.glb"
+      }
     },
     {
       "id": "dual_berettas",
       "name": "Dual Berettas",
-      "category": "pistol",
-      "config": "data/weapons/dual_berettas.json"
+      "type": "pistol",
+      "config": "data/weapons/dual_berettas.json",
+      "models": {
+        "view": "models/weapons/v_models/TODO - placeholder - Dual Berettas.glb",
+        "player": "models/weapons/p_models/TODO - placeholder - Dual Berettas.glb",
+        "world": "models/weapons/w_models/TODO - placeholder - Dual Berettas.glb"
+      }
     },
     {
       "id": "desert_eagle",
       "name": "Desert Eagle",
-      "category": "pistol",
-      "config": "data/weapons/desert_eagle.json"
+      "type": "pistol",
+      "config": "data/weapons/desert_eagle.json",
+      "models": {
+        "view": "models/weapons/v_models/TODO - placeholder - Desert Eagle.glb",
+        "player": "models/weapons/p_models/TODO - placeholder - Desert Eagle.glb",
+        "world": "models/weapons/w_models/TODO - placeholder - Desert Eagle.glb"
+      }
     },
     {
       "id": "r8_revolver",
       "name": "R8 Revolver",
-      "category": "pistol",
-      "config": "data/weapons/r8_revolver.json"
+      "type": "pistol",
+      "config": "data/weapons/r8_revolver.json",
+      "models": {
+        "view": "models/weapons/v_models/TODO - placeholder - R8 Revolver.glb",
+        "player": "models/weapons/p_models/TODO - placeholder - R8 Revolver.glb",
+        "world": "models/weapons/w_models/TODO - placeholder - R8 Revolver.glb"
+      }
     },
     {
       "id": "mac10",
       "name": "MAC-10",
-      "category": "smg",
-      "config": "data/weapons/mac10.json"
+      "type": "smg",
+      "config": "data/weapons/mac10.json",
+      "models": {
+        "view": "models/weapons/v_models/TODO - placeholder - MAC-10.glb",
+        "player": "models/weapons/p_models/TODO - placeholder - MAC-10.glb",
+        "world": "models/weapons/w_models/TODO - placeholder - MAC-10.glb"
+      }
     },
     {
       "id": "mp9",
       "name": "MP9",
-      "category": "smg",
-      "config": "data/weapons/mp9.json"
+      "type": "smg",
+      "config": "data/weapons/mp9.json",
+      "models": {
+        "view": "models/weapons/v_models/TODO - placeholder - MP9.glb",
+        "player": "models/weapons/p_models/TODO - placeholder - MP9.glb",
+        "world": "models/weapons/w_models/TODO - placeholder - MP9.glb"
+      }
     },
     {
       "id": "mp7",
       "name": "MP7",
-      "category": "smg",
-      "config": "data/weapons/mp7.json"
+      "type": "smg",
+      "config": "data/weapons/mp7.json",
+      "models": {
+        "view": "models/weapons/v_models/TODO - placeholder - MP7.glb",
+        "player": "models/weapons/p_models/TODO - placeholder - MP7.glb",
+        "world": "models/weapons/w_models/TODO - placeholder - MP7.glb"
+      }
     },
     {
       "id": "mp5_sd",
       "name": "MP5-SD",
-      "category": "smg",
-      "config": "data/weapons/mp5_sd.json"
+      "type": "smg",
+      "config": "data/weapons/mp5_sd.json",
+      "models": {
+        "view": "models/weapons/v_models/TODO - placeholder - MP5-SD.glb",
+        "player": "models/weapons/p_models/TODO - placeholder - MP5-SD.glb",
+        "world": "models/weapons/w_models/TODO - placeholder - MP5-SD.glb"
+      }
     },
     {
       "id": "ump45",
       "name": "UMP-45",
-      "category": "smg",
-      "config": "data/weapons/ump45.json"
+      "type": "smg",
+      "config": "data/weapons/ump45.json",
+      "models": {
+        "view": "models/weapons/v_models/TODO - placeholder - UMP-45.glb",
+        "player": "models/weapons/p_models/TODO - placeholder - UMP-45.glb",
+        "world": "models/weapons/w_models/TODO - placeholder - UMP-45.glb"
+      }
     },
     {
       "id": "p90",
       "name": "P90",
-      "category": "smg",
-      "config": "data/weapons/p90.json"
+      "type": "smg",
+      "config": "data/weapons/p90.json",
+      "models": {
+        "view": "models/weapons/v_models/TODO - placeholder - P90.glb",
+        "player": "models/weapons/p_models/TODO - placeholder - P90.glb",
+        "world": "models/weapons/w_models/TODO - placeholder - P90.glb"
+      }
     },
     {
       "id": "pp_bizon",
       "name": "PP-Bizon",
-      "category": "smg",
-      "config": "data/weapons/pp_bizon.json"
+      "type": "smg",
+      "config": "data/weapons/pp_bizon.json",
+      "models": {
+        "view": "models/weapons/v_models/TODO - placeholder - PP-Bizon.glb",
+        "player": "models/weapons/p_models/TODO - placeholder - PP-Bizon.glb",
+        "world": "models/weapons/w_models/TODO - placeholder - PP-Bizon.glb"
+      }
     },
     {
       "id": "galil_ar",
       "name": "Galil AR",
-      "category": "rifle",
-      "config": "data/weapons/galil_ar.json"
+      "type": "rifle",
+      "config": "data/weapons/galil_ar.json",
+      "models": {
+        "view": "models/weapons/v_models/TODO - placeholder - Galil AR.glb",
+        "player": "models/weapons/p_models/TODO - placeholder - Galil AR.glb",
+        "world": "models/weapons/w_models/TODO - placeholder - Galil AR.glb"
+      }
     },
     {
       "id": "famas",
       "name": "FAMAS",
-      "category": "rifle",
-      "config": "data/weapons/famas.json"
+      "type": "rifle",
+      "config": "data/weapons/famas.json",
+      "models": {
+        "view": "models/weapons/v_models/TODO - placeholder - FAMAS.glb",
+        "player": "models/weapons/p_models/TODO - placeholder - FAMAS.glb",
+        "world": "models/weapons/w_models/TODO - placeholder - FAMAS.glb"
+      }
     },
     {
       "id": "ak47",
       "name": "AK-47",
-      "category": "rifle",
-      "config": "data/weapons/ak47.json"
+      "type": "rifle",
+      "config": "data/weapons/ak47.json",
+      "models": {
+        "view": "models/weapons/v_models/TODO - placeholder - AK-47.glb",
+        "player": "models/weapons/p_models/TODO - placeholder - AK-47.glb",
+        "world": "models/weapons/w_models/TODO - placeholder - AK-47.glb"
+      }
     },
     {
       "id": "m4a4",
       "name": "M4A4",
-      "category": "rifle",
-      "config": "data/weapons/m4a4.json"
+      "type": "rifle",
+      "config": "data/weapons/m4a4.json",
+      "models": {
+        "view": "models/weapons/v_models/TODO - placeholder - M4A4.glb",
+        "player": "models/weapons/p_models/TODO - placeholder - M4A4.glb",
+        "world": "models/weapons/w_models/TODO - placeholder - M4A4.glb"
+      }
     },
     {
       "id": "m4a1_s",
       "name": "M4A1-S",
-      "category": "rifle",
-      "config": "data/weapons/m4a1_s.json"
+      "type": "rifle",
+      "config": "data/weapons/m4a1_s.json",
+      "models": {
+        "view": "models/weapons/v_models/TODO - placeholder - M4A1-S.glb",
+        "player": "models/weapons/p_models/TODO - placeholder - M4A1-S.glb",
+        "world": "models/weapons/w_models/TODO - placeholder - M4A1-S.glb"
+      }
     },
     {
       "id": "aug",
       "name": "AUG",
-      "category": "rifle",
-      "config": "data/weapons/aug.json"
+      "type": "rifle",
+      "config": "data/weapons/aug.json",
+      "models": {
+        "view": "models/weapons/v_models/TODO - placeholder - AUG.glb",
+        "player": "models/weapons/p_models/TODO - placeholder - AUG.glb",
+        "world": "models/weapons/w_models/TODO - placeholder - AUG.glb"
+      }
     },
     {
       "id": "sg553",
       "name": "SG 553",
-      "category": "rifle",
-      "config": "data/weapons/sg553.json"
+      "type": "rifle",
+      "config": "data/weapons/sg553.json",
+      "models": {
+        "view": "models/weapons/v_models/TODO - placeholder - SG 553.glb",
+        "player": "models/weapons/p_models/TODO - placeholder - SG 553.glb",
+        "world": "models/weapons/w_models/TODO - placeholder - SG 553.glb"
+      }
     },
     {
       "id": "ssg08",
       "name": "SSG 08",
-      "category": "sniper",
-      "config": "data/weapons/ssg08.json"
+      "type": "sniper",
+      "config": "data/weapons/ssg08.json",
+      "models": {
+        "view": "models/weapons/v_models/TODO - placeholder - SSG 08.glb",
+        "player": "models/weapons/p_models/TODO - placeholder - SSG 08.glb",
+        "world": "models/weapons/w_models/TODO - placeholder - SSG 08.glb"
+      }
     },
     {
       "id": "awp",
       "name": "AWP",
-      "category": "sniper",
-      "config": "data/weapons/awp.json"
+      "type": "sniper",
+      "config": "data/weapons/awp.json",
+      "models": {
+        "view": "models/weapons/v_models/TODO - placeholder - AWP.glb",
+        "player": "models/weapons/p_models/TODO - placeholder - AWP.glb",
+        "world": "models/weapons/w_models/TODO - placeholder - AWP.glb"
+      }
     },
     {
       "id": "scar20",
       "name": "SCAR-20",
-      "category": "sniper",
-      "config": "data/weapons/scar20.json"
+      "type": "sniper",
+      "config": "data/weapons/scar20.json",
+      "models": {
+        "view": "models/weapons/v_models/TODO - placeholder - SCAR-20.glb",
+        "player": "models/weapons/p_models/TODO - placeholder - SCAR-20.glb",
+        "world": "models/weapons/w_models/TODO - placeholder - SCAR-20.glb"
+      }
     },
     {
       "id": "g3sg1",
       "name": "G3SG1",
-      "category": "sniper",
-      "config": "data/weapons/g3sg1.json"
+      "type": "sniper",
+      "config": "data/weapons/g3sg1.json",
+      "models": {
+        "view": "models/weapons/v_models/TODO - placeholder - G3SG1.glb",
+        "player": "models/weapons/p_models/TODO - placeholder - G3SG1.glb",
+        "world": "models/weapons/w_models/TODO - placeholder - G3SG1.glb"
+      }
     },
     {
       "id": "nova",
       "name": "Nova",
-      "category": "shotgun",
-      "config": "data/weapons/nova.json"
+      "type": "shotgun",
+      "config": "data/weapons/nova.json",
+      "models": {
+        "view": "models/weapons/v_models/TODO - placeholder - Nova.glb",
+        "player": "models/weapons/p_models/TODO - placeholder - Nova.glb",
+        "world": "models/weapons/w_models/TODO - placeholder - Nova.glb"
+      }
     },
     {
       "id": "xm1014",
       "name": "XM1014",
-      "category": "shotgun",
-      "config": "data/weapons/xm1014.json"
+      "type": "shotgun",
+      "config": "data/weapons/xm1014.json",
+      "models": {
+        "view": "models/weapons/v_models/TODO - placeholder - XM1014.glb",
+        "player": "models/weapons/p_models/TODO - placeholder - XM1014.glb",
+        "world": "models/weapons/w_models/TODO - placeholder - XM1014.glb"
+      }
     },
     {
       "id": "mag7",
       "name": "MAG-7",
-      "category": "shotgun",
-      "config": "data/weapons/mag7.json"
+      "type": "shotgun",
+      "config": "data/weapons/mag7.json",
+      "models": {
+        "view": "models/weapons/v_models/TODO - placeholder - MAG-7.glb",
+        "player": "models/weapons/p_models/TODO - placeholder - MAG-7.glb",
+        "world": "models/weapons/w_models/TODO - placeholder - MAG-7.glb"
+      }
     },
     {
       "id": "sawedoff",
       "name": "Sawed-Off",
-      "category": "shotgun",
-      "config": "data/weapons/sawedoff.json"
+      "type": "shotgun",
+      "config": "data/weapons/sawedoff.json",
+      "models": {
+        "view": "models/weapons/v_models/TODO - placeholder - Sawed-Off.glb",
+        "player": "models/weapons/p_models/TODO - placeholder - Sawed-Off.glb",
+        "world": "models/weapons/w_models/TODO - placeholder - Sawed-Off.glb"
+      }
     },
     {
       "id": "m249",
       "name": "M249",
-      "category": "machinegun",
-      "config": "data/weapons/m249.json"
+      "type": "machinegun",
+      "config": "data/weapons/m249.json",
+      "models": {
+        "view": "models/weapons/v_models/TODO - placeholder - M249.glb",
+        "player": "models/weapons/p_models/TODO - placeholder - M249.glb",
+        "world": "models/weapons/w_models/TODO - placeholder - M249.glb"
+      }
     },
     {
       "id": "negev",
       "name": "Negev",
-      "category": "machinegun",
-      "config": "data/weapons/negev.json"
+      "type": "machinegun",
+      "config": "data/weapons/negev.json",
+      "models": {
+        "view": "models/weapons/v_models/TODO - placeholder - Negev.glb",
+        "player": "models/weapons/p_models/TODO - placeholder - Negev.glb",
+        "world": "models/weapons/w_models/TODO - placeholder - Negev.glb"
+      }
     },
     {
       "id": "default_knife",
       "name": "Default Knife",
-      "category": "melee",
-      "config": "data/weapons/default_knife.json"
+      "type": "melee",
+      "config": "data/weapons/default_knife.json",
+      "models": {
+        "view": "models/weapons/v_models/TODO - placeholder - Default Knife.glb",
+        "player": "models/weapons/p_models/TODO - placeholder - Default Knife.glb",
+        "world": "models/weapons/w_models/TODO - placeholder - Default Knife.glb"
+      }
     }
   ]
 }

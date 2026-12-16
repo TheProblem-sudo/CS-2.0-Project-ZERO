@@ -1,41 +1,4 @@
 {
-  "schemaVersion": 1,
-  "id": "g3sg1",
-  "name": "G3SG1",
-  "category": "sniper",
-  "models": {
-    "view": "models/weapons/v_models/v_g3sg1.glb",
-    "player": "models/weapons/p_models/p_g3sg1.glb",
-    "world": "models/weapons/w_models/w_g3sg1.glb"
-  },
-  "ammo": {
-    "magazine": null,
-    "reserve": null
-  },
-  "fire": {
-    "modes": [],
-    "roundsPerMinute": null,
-    "automatic": null,
-    "reloadSeconds": null
-  },
-  "damage": {
-    "base": null,
-    "headMultiplier": null
-  },
-  "accuracy": {
-    "spread": 0
-  },
-  "recoil": {
-    "enabled": true,
-    "recovery": null,
-    "pattern": []
-  },
-  "audio": {
-    "fire": "sound/weapons/g3sg1/fire.ogg",
-    "reload": "sound/weapons/g3sg1/reload.ogg",
-    "empty": "sound/weapons/g3sg1/empty.ogg"
-  },
-  "animation": {
-    "directory": "animations/weapons/g3sg1/"
-  }
+  "status": "TODO - placeholder",
+  "type": "sniper"
 }

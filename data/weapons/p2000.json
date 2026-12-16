@@ -1,41 +1,4 @@
 {
-  "schemaVersion": 1,
-  "id": "p2000",
-  "name": "P2000",
-  "category": "pistol",
-  "models": {
-    "view": "models/weapons/v_models/v_p2000.glb",
-    "player": "models/weapons/p_models/p_p2000.glb",
-    "world": "models/weapons/w_models/w_p2000.glb"
-  },
-  "ammo": {
-    "magazine": null,
-    "reserve": null
-  },
-  "fire": {
-    "modes": [],
-    "roundsPerMinute": null,
-    "automatic": null,
-    "reloadSeconds": null
-  },
-  "damage": {
-    "base": null,
-    "headMultiplier": null
-  },
-  "accuracy": {
-    "spread": 0
-  },
-  "recoil": {
-    "enabled": true,
-    "recovery": null,
-    "pattern": []
-  },
-  "audio": {
-    "fire": "sound/weapons/p2000/fire.ogg",
-    "reload": "sound/weapons/p2000/reload.ogg",
-    "empty": "sound/weapons/p2000/empty.ogg"
-  },
-  "animation": {
-    "directory": "animations/weapons/p2000/"
-  }
+  "status": "TODO - placeholder",
+  "type": "pistol"
 }

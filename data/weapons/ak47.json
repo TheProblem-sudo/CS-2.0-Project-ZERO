@@ -1,41 +1,4 @@
 {
-  "schemaVersion": 1,
-  "id": "ak47",
-  "name": "AK-47",
-  "category": "rifle",
-  "models": {
-    "view": "models/weapons/v_models/v_ak47.glb",
-    "player": "models/weapons/p_models/p_ak47.glb",
-    "world": "models/weapons/w_models/w_ak47.glb"
-  },
-  "ammo": {
-    "magazine": null,
-    "reserve": null
-  },
-  "fire": {
-    "modes": [],
-    "roundsPerMinute": null,
-    "automatic": null,
-    "reloadSeconds": null
-  },
-  "damage": {
-    "base": null,
-    "headMultiplier": null
-  },
-  "accuracy": {
-    "spread": 0
-  },
-  "recoil": {
-    "enabled": true,
-    "recovery": null,
-    "pattern": []
-  },
-  "audio": {
-    "fire": "sound/weapons/ak47/fire.ogg",
-    "reload": "sound/weapons/ak47/reload.ogg",
-    "empty": "sound/weapons/ak47/empty.ogg"
-  },
-  "animation": {
-    "directory": "animations/weapons/ak47/"
-  }
+  "status": "TODO - placeholder",
+  "type": "rifle"
 }

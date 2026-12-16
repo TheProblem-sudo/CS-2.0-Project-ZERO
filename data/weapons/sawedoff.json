@@ -1,41 +1,4 @@
 {
-  "schemaVersion": 1,
-  "id": "sawedoff",
-  "name": "Sawed-Off",
-  "category": "shotgun",
-  "models": {
-    "view": "models/weapons/v_models/v_sawedoff.glb",
-    "player": "models/weapons/p_models/p_sawedoff.glb",
-    "world": "models/weapons/w_models/w_sawedoff.glb"
-  },
-  "ammo": {
-    "magazine": null,
-    "reserve": null
-  },
-  "fire": {
-    "modes": [],
-    "roundsPerMinute": null,
-    "automatic": null,
-    "reloadSeconds": null
-  },
-  "damage": {
-    "base": null,
-    "headMultiplier": null
-  },
-  "accuracy": {
-    "spread": 0
-  },
-  "recoil": {
-    "enabled": true,
-    "recovery": null,
-    "pattern": []
-  },
-  "audio": {
-    "fire": "sound/weapons/sawedoff/fire.ogg",
-    "reload": "sound/weapons/sawedoff/reload.ogg",
-    "empty": "sound/weapons/sawedoff/empty.ogg"
-  },
-  "animation": {
-    "directory": "animations/weapons/sawedoff/"
-  }
+  "status": "TODO - placeholder",
+  "type": "shotgun"
 }

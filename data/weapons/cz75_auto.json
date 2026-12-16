@@ -1,41 +1,4 @@
 {
-  "schemaVersion": 1,
-  "id": "cz75_auto",
-  "name": "CZ75-Auto",
-  "category": "pistol",
-  "models": {
-    "view": "models/weapons/v_models/v_cz75_auto.glb",
-    "player": "models/weapons/p_models/p_cz75_auto.glb",
-    "world": "models/weapons/w_models/w_cz75_auto.glb"
-  },
-  "ammo": {
-    "magazine": null,
-    "reserve": null
-  },
-  "fire": {
-    "modes": [],
-    "roundsPerMinute": null,
-    "automatic": null,
-    "reloadSeconds": null
-  },
-  "damage": {
-    "base": null,
-    "headMultiplier": null
-  },
-  "accuracy": {
-    "spread": 0
-  },
-  "recoil": {
-    "enabled": true,
-    "recovery": null,
-    "pattern": []
-  },
-  "audio": {
-    "fire": "sound/weapons/cz75_auto/fire.ogg",
-    "reload": "sound/weapons/cz75_auto/reload.ogg",
-    "empty": "sound/weapons/cz75_auto/empty.ogg"
-  },
-  "animation": {
-    "directory": "animations/weapons/cz75_auto/"
-  }
+  "status": "TODO - placeholder",
+  "type": "pistol"
 }

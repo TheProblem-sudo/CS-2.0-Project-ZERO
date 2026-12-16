@@ -1,41 +1,4 @@
 {
-  "schemaVersion": 1,
-  "id": "nova",
-  "name": "Nova",
-  "category": "shotgun",
-  "models": {
-    "view": "models/weapons/v_models/v_nova.glb",
-    "player": "models/weapons/p_models/p_nova.glb",
-    "world": "models/weapons/w_models/w_nova.glb"
-  },
-  "ammo": {
-    "magazine": null,
-    "reserve": null
-  },
-  "fire": {
-    "modes": [],
-    "roundsPerMinute": null,
-    "automatic": null,
-    "reloadSeconds": null
-  },
-  "damage": {
-    "base": null,
-    "headMultiplier": null
-  },
-  "accuracy": {
-    "spread": 0
-  },
-  "recoil": {
-    "enabled": true,
-    "recovery": null,
-    "pattern": []
-  },
-  "audio": {
-    "fire": "sound/weapons/nova/fire.ogg",
-    "reload": "sound/weapons/nova/reload.ogg",
-    "empty": "sound/weapons/nova/empty.ogg"
-  },
-  "animation": {
-    "directory": "animations/weapons/nova/"
-  }
+  "status": "TODO - placeholder",
+  "type": "shotgun"
 }
