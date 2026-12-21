@@ -7,5 +7,30 @@
   "models": {
     "view": "Models/v_model/TT_Default_Knife.obj",
     "player": "Models/p_model/TT_Default_Knife.obj"
+  },
+  "anchorPoints": {
+    "rightHandGrip": {
+      "position": {
+        "x": 0,
+        "y": -0.34,
+        "z": 0
+      },
+      "visual": {
+        "shape": "sphere",
+        "color": "#ff2020",
+        "radius": 0.025,
+        "editorOnly": true
+      }
+    }
+  },
+  "hands": {
+    "right": {
+      "enabled": true,
+      "style": "block",
+      "cornerRadiusRatio": 0.06
+    },
+    "left": {
+      "enabled": false
+    }
   }
 }
