@@ -1,0 +1,108 @@
+{
+  "id": "default_knife_ct",
+  "name": "CT Default Knife",
+  "type": "melee",
+  "team": "CT",
+  "droppable": false,
+  "models": {
+    "view": "Models/v_model/CT_Default_Knife.obj",
+    "player": "Models/p_model/CT_Default_Knife.obj"
+  },
+  "anchorPoints": {
+    "rightHandGrip": {
+      "position": {
+        "x": 0,
+        "y": -0.34,
+        "z": 0
+      },
+      "visual": {
+        "shape": "sphere",
+        "color": "#ff2020",
+        "radius": 0.025,
+        "editorOnly": true
+      }
+    },
+    "leftHandSupport": {
+      "position": {
+        "x": 0.22,
+        "y": -0.38,
+        "z": -0.06
+      },
+      "visual": {
+        "shape": "sphere",
+        "color": "#20a8ff",
+        "radius": 0.025,
+        "editorOnly": true
+      }
+    }
+  },
+  "hands": {
+    "right": {
+      "enabled": true,
+      "style": "block",
+      "cornerRadiusRatio": 0.06,
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      }
+    },
+    "left": {
+      "enabled": true,
+      "style": "block",
+      "cornerRadiusRatio": 0.06,
+      "role": "support",
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      }
+    }
+  },
+  "viewmodel": {
+    "position": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "rotation": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+    },
+    "gripAnchor": {
+      "x": 0,
+      "y": -0.34,
+      "z": 0
+    }
+  }
+}
