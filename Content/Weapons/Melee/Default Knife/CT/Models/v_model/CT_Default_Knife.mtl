@@ -1,0 +1,53 @@
+newmtl blade_steel
+Kd 0.3300 0.3500 0.3650
+Ka 0.06 0.06 0.06
+Ns 280.0
+illum 2
+
+newmtl blade_edge
+Kd 0.5100 0.5350 0.5500
+Ka 0.08 0.08 0.08
+Ns 350.0
+illum 2
+
+newmtl blade_dark
+Kd 0.1800 0.1950 0.2050
+Ka 0.04 0.04 0.04
+Ns 220.0
+illum 2
+
+newmtl guard_black
+Kd 0.1050 0.1120 0.0950
+Ka 0.03 0.03 0.03
+Ns 80.0
+illum 2
+
+newmtl grip_olive
+Kd 0.1050 0.1120 0.0720
+Ka 0.03 0.03 0.025
+Ns 35.0
+illum 2
+
+newmtl grip_dark
+Kd 0.0550 0.0600 0.0430
+Ka 0.02 0.02 0.02
+Ns 45.0
+illum 2
+
+newmtl grip_rib
+Kd 0.0750 0.0800 0.0520
+Ka 0.02 0.02 0.02
+Ns 40.0
+illum 2
+
+newmtl detail_black
+Kd 0.0180 0.0200 0.0160
+Ka 0.01 0.01 0.01
+Ns 60.0
+illum 2
+
+newmtl pin_dark
+Kd 0.0350 0.0380 0.0300
+Ka 0.01 0.01 0.01
+Ns 110.0
+illum 2
