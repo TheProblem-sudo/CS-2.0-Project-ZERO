@@ -1,4 +1,11 @@
 {
-  "status": "TODO - placeholder",
-  "type": "melee"
+  "id": "default_knife",
+  "name": "TT Default Knife",
+  "type": "melee",
+  "team": "TT",
+  "droppable": false,
+  "models": {
+    "view": "Models/v_model/TT_Default_Knife.obj",
+    "player": "Models/p_model/TT_Default_Knife.obj"
+  }
 }

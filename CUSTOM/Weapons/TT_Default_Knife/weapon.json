@@ -1,9 +1,0 @@
-{
-  "id": "tt_default_knife",
-  "name": "TT Default Knife",
-  "status": "custom asset",
-  "models": {
-    "firstPerson": "Models/FPV/TT_Default_Knife.obj",
-    "thirdPerson": "Models/TPV/TT_Default_Knife.obj"
-  }
-}

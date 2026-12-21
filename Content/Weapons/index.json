@@ -1,5 +1,5 @@
 {
-  "status": "TODO - placeholder",
+  "status": "in-progress",
   "weapons": [
     {
       "id": "glock18",
@@ -381,9 +381,8 @@
       "type": "melee",
       "config": "Content/Weapons/Melee/Default Knife/weapon.json",
       "models": {
-        "view": "Content/Weapons/Melee/Default Knife/Models/v_model/TODO - placeholder.txt",
-        "player": "Content/Weapons/Melee/Default Knife/Models/p_model/TODO - placeholder.txt",
-        "world": "Content/Weapons/Melee/Default Knife/Models/w_model/TODO - placeholder.txt"
+        "view": "Content/Weapons/Melee/Default Knife/Models/v_model/TT_Default_Knife.obj",
+        "player": "Content/Weapons/Melee/Default Knife/Models/p_model/TT_Default_Knife.obj"
       }
     }
   ]
