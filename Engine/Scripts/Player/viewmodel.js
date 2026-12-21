@@ -3,6 +3,19 @@
 window.ProjectZeroModules=window.ProjectZeroModules||{};
 window.ProjectZeroModules.createViewmodel=function(T,camera,canvas){
  const root=new T.Group();root.name='PROJECT_ZERO_TT_DEFAULT_KNIFE_FPV';camera.add(root);
+ // TT Default Knife: one grip anchor and one block-style right hand.
+ const knifeAnchor={x:0,y:-0.34,z:0};
+ const handRoot=new T.Group();handRoot.name='TT_KNIFE_RIGHT_HAND';root.add(handRoot);
+ function roundedBlock(width,height,depth,radius,color){
+  const shape=new T.Shape();const x=-width/2,y=-height/2,r=Math.min(radius,width/2,height/2);
+  shape.moveTo(x+r,y);shape.lineTo(x+width-r,y);shape.quadraticCurveTo(x+width,y,x+width,y+r);shape.lineTo(x+width,y+height-r);shape.quadraticCurveTo(x+width,y+height,x+width-r,y+height);shape.lineTo(x+r,y+height);shape.quadraticCurveTo(x,y+height,x,y+height-r);shape.lineTo(x,y+r);shape.quadraticCurveTo(x,y,x+r,y);
+  const geometry=new T.ExtrudeGeometry(shape,{depth,bevelEnabled:true,bevelSegments:2,steps:1,bevelSize:Math.min(radius*.35,.006),bevelThickness:Math.min(radius*.35,.006),curveSegments:3});geometry.translate(0,0,-depth/2);
+  const mesh=new T.Mesh(geometry,new T.MeshStandardMaterial({color,roughness:.82}));mesh.castShadow=true;mesh.receiveShadow=true;return mesh;
+ }
+ const sleeve=roundedBlock(.235,.39,.145,.014,0x30343b);sleeve.position.set(.015,-.235,-.035);handRoot.add(sleeve);
+ const palm=roundedBlock(.205,.245,.15,.0123,0xb98568);palm.position.set(.008,-.015,-.045);handRoot.add(palm);
+ const anchorMarker=new T.Mesh(new T.SphereGeometry(.025,16,12),new T.MeshBasicMaterial({color:0xff2020,depthTest:false}));anchorMarker.name='RIGHT_HAND_GRIP_ANCHOR';anchorMarker.position.set(knifeAnchor.x,knifeAnchor.y,knifeAnchor.z);anchorMarker.renderOrder=999;anchorMarker.visible=false;root.add(anchorMarker);
+
  const defaults={x:.38,y:-.38,z:-.78,rx:0,ry:0,rz:-.18,sx:.42,sy:.42,sz:.42};
  let saved={...defaults};
  try{const raw=localStorage.getItem('pz.viewmodel.default_knife');if(raw){const old=JSON.parse(raw);saved={...defaults,...old};if(old.scale!==undefined&&!old.sx){saved.sx=saved.sy=saved.sz=old.scale}}}catch(e){}
@@ -23,7 +36,7 @@ window.ProjectZeroModules.createViewmodel=function(T,camera,canvas){
  const settingsMenu=document.querySelector('.settings-menu');if(settingsMenu){const edit=document.createElement('button');edit.type='button';edit.className='settings-edit-position';edit.textContent='EDIT POSITION (O)';settingsMenu.appendChild(edit);edit.addEventListener('click',()=>toggleEditing())}
  function valueKey(axis){return mode==='move'?axis:mode==='rotate'?rotation[axis]:scale[axis]}
  function updateReadout(){for(const row of list.children){const axis=row.querySelector('b').textContent.toLowerCase(),key=valueKey(axis);row.querySelector('output').textContent=saved[key].toFixed(3)}panel.querySelector('.viewmodel-editor-head strong').textContent='VIEWMODEL · '+mode.toUpperCase();panel.querySelector('.viewmodel-hint').textContent=mode==='move'?'DRAG: X/Y · MOUSE WHEEL: Z':mode==='rotate'?'DRAG: ROTATE X/Y · WHEEL: ROTATE Z':'DRAG: UNIFORM SCALE · AXIS BUTTONS: INDIVIDUAL';}
- function toggleEditing(force){editing=typeof force==='boolean'?force:!editing;panel.hidden=!editing;document.body.classList.toggle('viewmodel-editing',editing);if(editing&&document.pointerLockElement&&document.exitPointerLock)document.exitPointerLock();updateReadout()}
+ function toggleEditing(force){editing=typeof force==='boolean'?force:!editing;panel.hidden=!editing;anchorMarker.visible=editing;document.body.classList.toggle('viewmodel-editing',editing);if(editing&&document.pointerLockElement&&document.exitPointerLock)document.exitPointerLock();updateReadout()}
  window.ProjectZeroViewmodel={isEditing:()=>editing,toggle:toggleEditing};
  window.addEventListener('keydown',e=>{if(e.code==='KeyO'&&!e.repeat){e.preventDefault();toggleEditing()}});
  panel.addEventListener('click',e=>{const button=e.target.closest('button');if(!button)return;if(button.dataset.action==='close'){toggleEditing(false);return}if(button.dataset.action==='reset'){saved={...defaults};apply();updateReadout();return}if(button.dataset.action==='save'){try{localStorage.setItem('pz.viewmodel.default_knife',JSON.stringify(saved));button.textContent='SAVED';setTimeout(()=>button.textContent='SAVE',900)}catch(err){button.textContent='ERROR'}return}if(button.dataset.mode){mode=button.dataset.mode;panel.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b===button));updateReadout();return}if(button.dataset.step){step=Number(button.dataset.step);panel.querySelectorAll('[data-step]').forEach(b=>b.classList.toggle('active',b===button));return}if(button.dataset.axis){const key=valueKey(button.dataset.axis),dir=Number(button.dataset.dir);saved[key]+=dir*step;if(mode==='scale')saved[key]=Math.max(.01,Math.min(3,saved[key]));apply();updateReadout()}});
