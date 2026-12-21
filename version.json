@@ -1,5 +1,5 @@
 {
-  "version": "0.2.7",
+  "version": "0.2.8",
   "downloadUrl": "https://codeload.github.com/TheProblem-sudo/CS-2.0-Project-ZERO/zip/refs/heads/main",
-  "releaseNotes": "Applies the supplied TT Default Knife viewmodel configuration as the default weapon and dual-hand transforms. Existing local editor values are migrated once so the imported preset is visible on first launch."
+  "releaseNotes": "Locks the approved TT Default Knife and both-hand viewmodel preset against editor changes. The viewmodel editor remains available as a retained tool for future weapons."
 }
