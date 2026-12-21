@@ -1,5 +1,5 @@
 {
-  "version": "0.2.8",
+  "version": "0.2.9",
   "downloadUrl": "https://codeload.github.com/TheProblem-sudo/CS-2.0-Project-ZERO/zip/refs/heads/main",
-  "releaseNotes": "Locks the approved TT Default Knife and both-hand viewmodel preset against editor changes. The viewmodel editor remains available as a retained tool for future weapons."
+  "releaseNotes": "Separates CT and TT Default Knife assets/configurations into dedicated folders. Adds the approved CT Default Knife OBJ/MTL model and updates the TT runtime asset path."
 }
