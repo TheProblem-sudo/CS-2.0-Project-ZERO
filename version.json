@@ -1,5 +1,5 @@
 {
-  "version": "0.2.2",
+  "version": "0.2.3",
   "downloadUrl": "https://codeload.github.com/TheProblem-sudo/CS-2.0-Project-ZERO/zip/refs/heads/main",
-  "releaseNotes": "Added the TT knife right-hand grip anchor and block-style right hand."
+  "releaseNotes": "The TT knife grip anchor can now be moved precisely and saved in the viewmodel editor."
 }
