@@ -61,12 +61,14 @@ window.ProjectZero.start=function(){
   view.resize(renderer);
   window.addEventListener('resize',()=>view.resize(renderer));
   const controls=window.ProjectZeroModules.attachControls(renderer.domElement,view);
+  const weaponView=window.ProjectZeroModules.createViewmodel(T,view.camera,renderer.domElement);
   let previous=performance.now();
   function frame(now){
     requestAnimationFrame(frame);
     const delta=(now-previous)/1000;
     previous=now;
     controls.update(delta);
+    weaponView.update(delta);
     speed.querySelector('strong').textContent=String(Math.round(view.getSpeedUnits()));
     renderer.render(scene,view.camera);
   }

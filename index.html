@@ -7,7 +7,7 @@
 <input id="folderInput" type="file" webkitdirectory directory multiple hidden>
 <section id="warning" hidden role="alertdialog" aria-modal="true" aria-labelledby="warningTitle"><div class="warning-card"><h2 class="warning-title" id="warningTitle">⚠️ WARNING ⚠️</h2><div class="warning-copy" id="warningCopy">The game can't find these files:</div><ul class="warning-files" id="warningFiles"></ul><p class="warning-note" id="warningNote">Some features might not work or may be broken.</p><div class="warning-alert">! BE AWARE OF BUGS !</div><button id="warningAction" type="button">CONTINUE</button></div></section>
 <script>
-(()=>{'use strict';const $=id=>document.getElementById(id),required=['Engine/ThirdParty/Three.js/three.min.js','Maps/BasePlate/map.json','Engine/Scripts/Runtime/scene.js','Engine/Scripts/Runtime/camera.js','Engine/Scripts/Runtime/controls.js','Engine/Scripts/Runtime/main.js'],optional=['Engine/Styles/main.css'];let files=new Map(),ready=false,loading=false,gameStarted=false,coreMissing=[];const loader=$('loader');
+(()=>{'use strict';const $=id=>document.getElementById(id),required=['Engine/ThirdParty/Three.js/three.min.js','Maps/BasePlate/map.json','Engine/Scripts/Runtime/scene.js','Engine/Scripts/Runtime/camera.js','Engine/Scripts/Runtime/controls.js','Engine/Scripts/Player/viewmodel.js','Engine/Scripts/Runtime/main.js'],optional=['Engine/Styles/main.css'];let files=new Map(),ready=false,loading=false,gameStarted=false,coreMissing=[];const loader=$('loader');
 function showWarning(missing,detail,canContinue){$('warningFiles').replaceChildren();missing.forEach(path=>{const li=document.createElement('li');li.textContent=path;$('warningFiles').appendChild(li)});$('warningCopy').textContent=detail||"The game can't find these files:";$('warningNote').textContent=canContinue?'Some features might not work or may be broken.':'Some core game files are missing, so the game cannot start until they are restored.';$('warningAction').textContent=canContinue?'CONTINUE':'BACK TO LOADER';$('warningAction').dataset.continue=canContinue?'yes':'no';$('warning').hidden=false}
 $('warningAction').addEventListener('click',()=>{$('warning').hidden=true;if($('warningAction').dataset.continue==='no'){$('play').disabled=true;setStatus('CORE FILES MISSING · CANNOT START',0)}});
 function setStatus(message,percent){$('statusText').textContent=message;$('progress').style.width=percent+'%'}
@@ -36,7 +36,8 @@ const cssUrl=URL.createObjectURL(new Blob([cssText],{type:'text/css'}));
 const link=document.createElement('link');link.rel='stylesheet';link.href=cssUrl;document.head.appendChild(link);
 done++;setStatus('LOADING GAME CORE '+done+'/'+total,Math.round(25+done/total*75));
 }
-for(const path of ['Engine/Scripts/Runtime/scene.js','Engine/Scripts/Runtime/camera.js','Engine/Scripts/Runtime/controls.js','Engine/Scripts/Runtime/main.js']){
+window.ProjectZeroFiles=files;
+for(const path of ['Engine/Scripts/Runtime/scene.js','Engine/Scripts/Runtime/camera.js','Engine/Scripts/Runtime/controls.js','Engine/Scripts/Player/viewmodel.js','Engine/Scripts/Runtime/main.js']){
 await loadScript(resolved.get(path),path);done++;setStatus('LOADING GAME CORE '+done+'/'+total,Math.round(25+done/total*75));
 }
 ready=true;$('play').disabled=false;setStatus('READY · '+files.size+' FILES FOUND',100);
