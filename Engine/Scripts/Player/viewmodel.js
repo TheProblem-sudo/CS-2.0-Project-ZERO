@@ -5,7 +5,7 @@ window.ProjectZeroModules.createViewmodel=function(T,camera,canvas){
  const root=new T.Group();root.name='PROJECT_ZERO_TT_DEFAULT_KNIFE_FPV';camera.add(root);
  // TT Default Knife: one grip anchor and one block-style right hand.
  const knifeAnchor={x:0,y:-0.34,z:0};
- const handRoot=new T.Group();handRoot.name='TT_KNIFE_RIGHT_HAND';root.add(handRoot);
+ const handRoot=new T.Group();handRoot.name='TT_KNIFE_RIGHT_HAND';handRoot.position.set(knifeAnchor.x,knifeAnchor.y,knifeAnchor.z);root.add(handRoot);
  function roundedBlock(width,height,depth,radius,color){
   const shape=new T.Shape();const x=-width/2,y=-height/2,r=Math.min(radius,width/2,height/2);
   shape.moveTo(x+r,y);shape.lineTo(x+width-r,y);shape.quadraticCurveTo(x+width,y,x+width,y+r);shape.lineTo(x+width,y+height-r);shape.quadraticCurveTo(x+width,y+height,x+width-r,y+height);shape.lineTo(x+r,y+height);shape.quadraticCurveTo(x,y+height,x,y+height-r);shape.lineTo(x,y+r);shape.quadraticCurveTo(x,y,x+r,y);
