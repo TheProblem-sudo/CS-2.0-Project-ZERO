@@ -1,5 +1,5 @@
 {
-  "version": "0.2.0",
+  "version": "0.2.1",
   "downloadUrl": "https://codeload.github.com/TheProblem-sudo/CS-2.0-Project-ZERO/zip/refs/heads/main",
-  "releaseNotes": "Added automatic update detection and one-click ZIP download."
+  "releaseNotes": "Restored the gameplay HUD, mobile joystick, JUMP button and settings layout."
 }
