@@ -35,3 +35,6 @@ body.game-running.mobile-controls .bottom{bottom:8px;font-size:7px;opacity:.8}
 body.game-running.mobile-controls .speed-counter{top:62px;left:12px}
 body.game-running.desktop-controls .joystick,body.game-running.desktop-controls .jump-button{display:none}
 @media(max-width:600px){body.game-running .top{padding:12px}body.game-running .brand{font-size:13px}body.game-running .settings{top:9px;right:9px}body.game-running .settings-toggle{width:34px;min-height:34px}}
+
+/* Team-aware viewmodel selection */
+body.game-running .team-switch{position:fixed;z-index:7;top:58px;right:12px;padding:7px 10px;width:auto;min-height:30px;border:1px solid #ffffff35;border-radius:3px;background:#171b22e8;color:#f2f3f5;font-size:9px;font-weight:900;letter-spacing:1px}
