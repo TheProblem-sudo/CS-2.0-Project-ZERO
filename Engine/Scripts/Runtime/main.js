@@ -24,7 +24,7 @@ window.ProjectZero.start=function(team){
   document.body.appendChild(speed);
   const settings=document.createElement('div');
   settings.className='settings';
-  settings.innerHTML='<button class="settings-toggle" type="button" aria-label="Settings" aria-expanded="false">⚙</button><div class="settings-menu" hidden><button class="settings-fullscreen" type="button">ENTER FULLSCREEN</button></div>';
+  settings.innerHTML='<button class="settings-toggle" type="button" aria-label="Settings" aria-expanded="false">⚙</button><div class="settings-menu" hidden><button class="settings-fullscreen" type="button">ENTER FULLSCREEN</button><button class="settings-main-menu" type="button">MAIN MENU</button></div>';
   document.body.appendChild(settings);
   const settingsToggle=settings.querySelector('.settings-toggle');
   const fullscreen=settings.querySelector('.settings-fullscreen');
@@ -43,6 +43,22 @@ window.ProjectZero.start=function(team){
     }catch(error){fullscreen.textContent='FULLSCREEN UNAVAILABLE'}
   }
   fullscreen.addEventListener('click',toggleFullscreen);
+  let gameActive=true;
+  const mainMenu=settings.querySelector('.settings-main-menu');
+  mainMenu.addEventListener('click',()=>{
+    if(!gameActive)return;
+    gameActive=false;
+    if(document.pointerLockElement&&document.exitPointerLock)document.exitPointerLock();
+    if(weaponView&&typeof weaponView.destroy==='function')weaponView.destroy();
+    if(controls&&typeof controls.destroy==='function')controls.destroy();
+    if(renderer&&typeof renderer.dispose==='function')renderer.dispose();
+    [host,header,hint,speed,settings].forEach(element=>element.remove());
+    document.body.classList.remove('game-running','mobile-controls','desktop-controls','pointer-locked','viewmodel-editing');
+    const menu=document.getElementById('teamMenu');
+    if(menu)menu.hidden=false;
+    const play=document.getElementById('play');
+    if(play)play.disabled=false;
+  });
   document.addEventListener('fullscreenchange',()=>{
     fullscreen.textContent=document.fullscreenElement?'EXIT FULLSCREEN':'ENTER FULLSCREEN';
   });
@@ -67,6 +83,7 @@ window.ProjectZero.start=function(team){
   const weaponView=window.ProjectZeroModules.createViewmodel(T,view.camera,renderer.domElement,team);
   let previous=performance.now();
   function frame(now){
+    if(!gameActive)return;
     requestAnimationFrame(frame);
     const delta=(now-previous)/1000;
     previous=now;
