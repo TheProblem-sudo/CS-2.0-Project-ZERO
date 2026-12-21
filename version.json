@@ -1,5 +1,5 @@
 {
-  "version": "0.3.0",
+  "version": "0.3.1",
   "downloadUrl": "https://codeload.github.com/TheProblem-sudo/CS-2.0-Project-ZERO/zip/refs/heads/main",
-  "releaseNotes": "Adds CT/TT team selection after Play and loads the matching Default Knife viewmodel/editor profile."
+  "releaseNotes": "Applies the approved CT Default Knife viewmodel, grip anchor, and both hand transforms; initializes the CT preset separately from TT."
 }
