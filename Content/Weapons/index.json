@@ -376,13 +376,25 @@
       }
     },
     {
-      "id": "default_knife",
-      "name": "Default Knife",
+      "id": "default_knife_ct",
+      "name": "CT Default Knife",
       "type": "melee",
-      "config": "Content/Weapons/Melee/Default Knife/weapon.json",
+      "team": "CT",
+      "config": "Content/Weapons/Melee/Default Knife/CT/weapon.json",
       "models": {
-        "view": "Content/Weapons/Melee/Default Knife/Models/v_model/TT_Default_Knife.obj",
-        "player": "Content/Weapons/Melee/Default Knife/Models/p_model/TT_Default_Knife.obj"
+        "view": "Content/Weapons/Melee/Default Knife/CT/Models/v_model/CT_Default_Knife.obj",
+        "player": "Content/Weapons/Melee/Default Knife/CT/Models/p_model/CT_Default_Knife.obj"
+      }
+    },
+    {
+      "id": "default_knife_tt",
+      "name": "TT Default Knife",
+      "type": "melee",
+      "team": "TT",
+      "config": "Content/Weapons/Melee/Default Knife/TT/weapon.json",
+      "models": {
+        "view": "Content/Weapons/Melee/Default Knife/TT/Models/v_model/TT_Default_Knife.obj",
+        "player": "Content/Weapons/Melee/Default Knife/TT/Models/p_model/TT_Default_Knife.obj"
       }
     }
   ]
