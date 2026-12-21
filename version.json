@@ -1,5 +1,5 @@
 {
-  "version": "0.2.6",
+  "version": "0.2.7",
   "downloadUrl": "https://codeload.github.com/TheProblem-sudo/CS-2.0-Project-ZERO/zip/refs/heads/main",
-  "releaseNotes": "Adds a visible left hand to the TT Default Knife viewmodel, enables both hands in its weapon config, adds independent left/right hand editing, and exports weapon, hand, grip position, rotation, and scale parameters to a .txt file."
+  "releaseNotes": "Applies the supplied TT Default Knife viewmodel configuration as the default weapon and dual-hand transforms. Existing local editor values are migrated once so the imported preset is visible on first launch."
 }
