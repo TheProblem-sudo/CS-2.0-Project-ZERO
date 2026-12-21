@@ -1,7 +1,9 @@
 (function(){
 'use strict';
 window.ProjectZero=window.ProjectZero||{};
-window.ProjectZero.start=function(){
+window.ProjectZero.start=function(team){
+  team=team==='CT'?'CT':'TT';
+  window.ProjectZeroTeam=team;
   document.body.classList.add('game-running');
   const T=window.THREE;
   if(!T)throw new Error('Three.js failed to initialize.');
@@ -10,7 +12,7 @@ window.ProjectZero.start=function(){
   document.body.appendChild(host);
   const header=document.createElement('header');
   header.className='top';
-  header.innerHTML='<div class="brand">PROJECT ZERO<small>BUILD 006 · MOVEMENT TEST</small></div><div class="state">PRE-ALPHA</div>';
+  header.innerHTML='<div class="brand">PROJECT ZERO<small>TEAM '+team+' · PRE-ALPHA</small></div><div class="state">'+team+'</div>';
   document.body.appendChild(header);
   const hint=document.createElement('div');
   hint.className='bottom';
@@ -62,7 +64,7 @@ window.ProjectZero.start=function(){
   view.resize(renderer);
   window.addEventListener('resize',()=>view.resize(renderer));
   const controls=window.ProjectZeroModules.attachControls(renderer.domElement,view);
-  const weaponView=window.ProjectZeroModules.createViewmodel(T,view.camera,renderer.domElement);
+  const weaponView=window.ProjectZeroModules.createViewmodel(T,view.camera,renderer.domElement,team);
   let previous=performance.now();
   function frame(now){
     requestAnimationFrame(frame);
