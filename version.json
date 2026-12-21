@@ -1,0 +1,5 @@
+{
+  "version": "0.2.0",
+  "downloadUrl": "https://codeload.github.com/TheProblem-sudo/CS-2.0-Project-ZERO/zip/refs/heads/main",
+  "releaseNotes": "Added automatic update detection and one-click ZIP download."
+}
