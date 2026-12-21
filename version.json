@@ -1,5 +1,5 @@
 {
-  "version": "0.2.9",
+  "version": "0.3.0",
   "downloadUrl": "https://codeload.github.com/TheProblem-sudo/CS-2.0-Project-ZERO/zip/refs/heads/main",
-  "releaseNotes": "Separates CT and TT Default Knife assets/configurations into dedicated folders. Adds the approved CT Default Knife OBJ/MTL model and updates the TT runtime asset path."
+  "releaseNotes": "Adds CT/TT team selection after Play and loads the matching Default Knife viewmodel/editor profile."
 }
