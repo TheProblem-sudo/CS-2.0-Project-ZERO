@@ -2,6 +2,7 @@
 'use strict';
 window.ProjectZero=window.ProjectZero||{};
 window.ProjectZero.start=function(){
+  document.body.classList.add('game-running');
   const T=window.THREE;
   if(!T)throw new Error('Three.js failed to initialize.');
   const host=document.createElement('div');
