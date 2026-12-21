@@ -21,6 +21,19 @@
         "radius": 0.025,
         "editorOnly": true
       }
+    },
+    "leftHandSupport": {
+      "position": {
+        "x": 0.22,
+        "y": -0.38,
+        "z": -0.06
+      },
+      "visual": {
+        "shape": "sphere",
+        "color": "#20a8ff",
+        "radius": 0.025,
+        "editorOnly": true
+      }
     }
   },
   "hands": {
@@ -30,7 +43,10 @@
       "cornerRadiusRatio": 0.06
     },
     "left": {
-      "enabled": false
+      "enabled": true,
+      "style": "block",
+      "cornerRadiusRatio": 0.06,
+      "role": "support"
     }
   }
 }
