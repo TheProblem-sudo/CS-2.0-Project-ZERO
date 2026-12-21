@@ -1,5 +1,5 @@
 {
-  "version": "0.2.5",
+  "version": "0.2.6",
   "downloadUrl": "https://codeload.github.com/TheProblem-sudo/CS-2.0-Project-ZERO/zip/refs/heads/main",
-  "releaseNotes": "The viewmodel editor can be dragged around the screen and now lets you select the TT Default Knife or Right Hand for separate positioning, rotation, and scale editing."
+  "releaseNotes": "Adds a visible left hand to the TT Default Knife viewmodel, enables both hands in its weapon config, adds independent left/right hand editing, and exports weapon, hand, grip position, rotation, and scale parameters to a .txt file."
 }
