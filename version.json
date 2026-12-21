@@ -1,5 +1,5 @@
 {
-  "version": "0.2.1",
+  "version": "0.2.2",
   "downloadUrl": "https://codeload.github.com/TheProblem-sudo/CS-2.0-Project-ZERO/zip/refs/heads/main",
-  "releaseNotes": "Restored the gameplay HUD, mobile joystick, JUMP button and settings layout."
+  "releaseNotes": "Added the TT knife right-hand grip anchor and block-style right hand."
 }
