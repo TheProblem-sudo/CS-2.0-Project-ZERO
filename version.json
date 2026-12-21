@@ -1,5 +1,5 @@
 {
-  "version": "0.2.4",
+  "version": "0.2.5",
   "downloadUrl": "https://codeload.github.com/TheProblem-sudo/CS-2.0-Project-ZERO/zip/refs/heads/main",
-  "releaseNotes": "Fixes a JavaScript syntax error in the TT knife viewmodel module and restores grip-anchor positioning."
+  "releaseNotes": "The viewmodel editor can be dragged around the screen and now lets you select the TT Default Knife or Right Hand for separate positioning, rotation, and scale editing."
 }
