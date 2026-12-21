@@ -4,7 +4,8 @@ window.ProjectZeroModules=window.ProjectZeroModules||{};
 window.ProjectZeroModules.createViewmodel=function(T,camera,canvas){
  const root=new T.Group();root.name='PROJECT_ZERO_TT_DEFAULT_KNIFE_FPV';camera.add(root);
  // TT Default Knife: one grip anchor and one block-style right hand.
- const defaultKnifeAnchor={x:0,y:-0.34,z:0};\n const knifeAnchor={...defaultKnifeAnchor};
+ const defaultKnifeAnchor={x:0,y:-0.34,z:0};
+ const knifeAnchor={...defaultKnifeAnchor};
  const handRoot=new T.Group();handRoot.name='TT_KNIFE_RIGHT_HAND';handRoot.position.set(knifeAnchor.x,knifeAnchor.y,knifeAnchor.z);root.add(handRoot);
  function roundedBlock(width,height,depth,radius,color){
   const shape=new T.Shape();const x=-width/2,y=-height/2,r=Math.min(radius,width/2,height/2);
@@ -15,6 +16,8 @@ window.ProjectZeroModules.createViewmodel=function(T,camera,canvas){
  const sleeve=roundedBlock(.235,.39,.145,.014,0x30343b);sleeve.position.set(.015,-.235,-.035);handRoot.add(sleeve);
  const palm=roundedBlock(.205,.245,.15,.0123,0xb98568);palm.position.set(.008,-.015,-.045);handRoot.add(palm);
  const anchorMarker=new T.Mesh(new T.SphereGeometry(.025,16,12),new T.MeshBasicMaterial({color:0xff2020,depthTest:false}));anchorMarker.name='RIGHT_HAND_GRIP_ANCHOR';anchorMarker.position.set(knifeAnchor.x,knifeAnchor.y,knifeAnchor.z);anchorMarker.renderOrder=999;anchorMarker.visible=false;root.add(anchorMarker);
+ function applyAnchor(){handRoot.position.set(knifeAnchor.x,knifeAnchor.y,knifeAnchor.z);anchorMarker.position.set(knifeAnchor.x,knifeAnchor.y,knifeAnchor.z)}
+ applyAnchor();
 
  const defaults={x:.38,y:-.38,z:-.78,rx:0,ry:0,rz:-.18,sx:.42,sy:.42,sz:.42};
  let saved={...defaults};
