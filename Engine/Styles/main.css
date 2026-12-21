@@ -7,3 +7,31 @@
 .viewmodel-step{display:flex;align-items:center;gap:5px;margin-top:9px}.viewmodel-step span{margin-right:auto;color:#aab5c1;font-size:9px;letter-spacing:1px}.viewmodel-step button{min-height:29px;font-size:8px}.viewmodel-editor-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}.viewmodel-editor-actions button{min-height:36px;border:1px solid #46515e;background:#27313c;color:#fff;font-size:10px;font-weight:900;letter-spacing:1px}.viewmodel-editor-actions button:last-child{background:#d4a638;border-color:#d4a638;color:#17191d}
 .viewmodel-editor-values{display:block;margin-top:8px;color:#d9bd7d;font:9px ui-monospace,monospace;text-align:center}body.viewmodel-editing canvas{cursor:move}.viewmodel-load-error{position:fixed;z-index:9;left:50%;bottom:16px;transform:translateX(-50%);max-width:90vw;padding:9px 12px;background:#541f26;color:#fff;font:11px Arial,sans-serif}
 @media(max-width:600px){.viewmodel-editor{top:58px;width:min(340px,calc(100vw - 18px));padding:10px}.viewmodel-axis-row button{min-height:40px}}
+
+/* PROJECT ZERO gameplay HUD */
+body.game-running{display:block;min-height:100svh;overflow:hidden;background:#101318;overscroll-behavior:none;touch-action:none}
+body.game-running #scene{position:fixed;inset:0;z-index:0;width:100%;height:100%;overflow:hidden}
+body.game-running #scene canvas{display:block;width:100%;height:100%;outline:none;touch-action:none}
+body.game-running .top{position:fixed;z-index:3;top:0;left:0;right:0;display:flex;align-items:flex-start;justify-content:space-between;padding:15px 18px;pointer-events:none;background:linear-gradient(#080a0dcc,transparent)}
+body.game-running .brand{font-size:15px;font-weight:950;letter-spacing:3px;color:#f2f3f5;margin:0}
+body.game-running .brand small{display:block;margin-top:4px;font-size:8px;font-weight:700;letter-spacing:2px;color:#aab0ba}
+body.game-running .state{padding:6px 9px;border:1px solid #ffffff30;border-radius:3px;color:#d4a638;font-size:9px;font-weight:900;letter-spacing:1.5px}
+body.game-running .bottom{position:fixed;z-index:3;left:50%;bottom:14px;transform:translateX(-50%);width:max-content;max-width:90vw;color:#dce0e6;background:#111820a8;border:1px solid #ffffff20;border-radius:3px;padding:8px 11px;text-align:center;font-size:9px;letter-spacing:1px;pointer-events:none}
+body.game-running .speed-counter{position:fixed;z-index:3;top:75px;left:16px;display:flex;align-items:baseline;gap:6px;padding:7px 10px;background:#111820bb;border:1px solid #ffffff20;border-radius:3px;color:#fff}
+body.game-running .speed-counter span,body.game-running .speed-counter small{font-size:8px;letter-spacing:1px;color:#aab0ba}
+body.game-running .speed-counter strong{font:900 20px ui-monospace,monospace;color:#f0bd45}
+body.game-running .settings{position:fixed;z-index:7;top:12px;right:12px}
+body.game-running .settings-toggle{display:grid;place-items:center;width:38px;min-height:38px;padding:0;border:1px solid #ffffff35;border-radius:4px;background:#171b22e8;color:#f2f3f5;font-size:20px;letter-spacing:0}
+body.game-running .settings-menu{position:absolute;top:44px;right:0;width:190px;padding:8px;border:1px solid #424955;border-radius:4px;background:#151a21f5;box-shadow:0 8px 24px #0009}
+body.game-running .settings-menu[hidden]{display:none}
+body.game-running .settings-menu button{width:100%;min-height:38px;padding:8px 10px;border:1px solid #46515e;border-radius:3px;background:#27313c;color:#fff;text-align:left;font-size:9px;font-weight:900;letter-spacing:1px}
+body.game-running .settings-menu .settings-edit-position{background:#d4a638;border-color:#d4a638;color:#17191d}
+body.game-running .joystick{display:none;position:fixed;z-index:5;left:22px;bottom:28px;width:132px;height:132px;touch-action:none;user-select:none;-webkit-user-select:none}
+body.game-running .joy-base{position:absolute;left:8px;top:8px;width:116px;height:116px;border:2px solid #ffffff55;border-radius:50%;background:#151a2180;box-shadow:inset 0 0 0 1px #0005}
+body.game-running .joy-knob{position:absolute;left:35px;top:35px;width:46px;height:46px;border:2px solid #ffffff90;border-radius:50%;background:#d4a638b8;transform:translate(0,0)}
+body.game-running .jump-button{display:none;position:fixed;z-index:5;right:24px;bottom:44px;width:76px;min-height:76px;padding:0;border:2px solid #ffffff70;border-radius:50%;background:#d4a638d9;color:#17191d;font-size:11px;font-weight:950;letter-spacing:1px;touch-action:none;user-select:none;-webkit-user-select:none}
+body.game-running.mobile-controls .joystick,body.game-running.mobile-controls .jump-button{display:block}
+body.game-running.mobile-controls .bottom{bottom:8px;font-size:7px;opacity:.8}
+body.game-running.mobile-controls .speed-counter{top:62px;left:12px}
+body.game-running.desktop-controls .joystick,body.game-running.desktop-controls .jump-button{display:none}
+@media(max-width:600px){body.game-running .top{padding:12px}body.game-running .brand{font-size:13px}body.game-running .settings{top:9px;right:9px}body.game-running .settings-toggle{width:34px;min-height:34px}}
