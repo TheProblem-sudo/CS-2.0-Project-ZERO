@@ -1,0 +1,45 @@
+{
+  "format": "PROJECT_ZERO_ANIMATION_PACK",
+  "version": 1,
+  "team": "TT",
+  "weapon": "default_knife",
+  "coordinateSpace": "viewmodel_local_offset",
+  "animations": {
+    "light_slash": {
+      "id": "light_slash",
+      "label": "LIGHT SLASH",
+      "durationMs": 420,
+      "easing": "easeInOut",
+      "path": [],
+      "smoothPath": [],
+      "keyframes": []
+    },
+    "light_backstab": {
+      "id": "light_backstab",
+      "label": "LIGHT BACKSTAB",
+      "durationMs": 420,
+      "easing": "easeInOut",
+      "path": [],
+      "smoothPath": [],
+      "keyframes": []
+    },
+    "heavy_slash": {
+      "id": "heavy_slash",
+      "label": "HEAVY SLASH",
+      "durationMs": 620,
+      "easing": "easeInOut",
+      "path": [],
+      "smoothPath": [],
+      "keyframes": []
+    },
+    "heavy_backstab": {
+      "id": "heavy_backstab",
+      "label": "HEAVY BACKSTAB",
+      "durationMs": 620,
+      "easing": "easeInOut",
+      "path": [],
+      "smoothPath": [],
+      "keyframes": []
+    }
+  }
+}
