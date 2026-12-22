@@ -38,3 +38,16 @@ body.game-running.desktop-controls .joystick,body.game-running.desktop-controls 
 
 /* Team-aware viewmodel selection */
 body.game-running .team-switch{position:fixed;z-index:7;top:58px;right:12px;padding:7px 10px;width:auto;min-height:30px;border:1px solid #ffffff35;border-radius:3px;background:#171b22e8;color:#f2f3f5;font-size:9px;font-weight:900;letter-spacing:1px}
+
+/* LAN multiplayer connection panel */
+body.game-running .lan-panel{position:fixed;z-index:20;left:50%;top:50%;transform:translate(-50%,-50%);width:min(390px,calc(100vw - 28px));max-height:85dvh;overflow:auto;padding:17px;border:1px solid #8a6c32;border-radius:6px;background:#111820f5;color:#f2f3f5;box-shadow:0 18px 55px #000b}
+body.game-running .lan-panel[hidden]{display:none}.lan-panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.lan-panel-head small{display:block;color:#d4a638;font-size:8px;font-weight:900;letter-spacing:2px}.lan-panel-head strong{display:block;margin-top:5px;font-size:17px;letter-spacing:1.5px}
+.lan-panel-head .lan-close{width:32px;min-height:32px;padding:0;border:1px solid #46515e;background:#27313c;color:#fff;font-size:22px;letter-spacing:0}
+.lan-description{margin:13px 0;color:#aab5c1;font-size:11px;line-height:1.5}.lan-label{display:grid;gap:7px;color:#d4a638;font-size:9px;font-weight:900;letter-spacing:1.2px}
+.lan-address{width:100%;min-height:42px;padding:9px 11px;border:1px solid #46515e;border-radius:3px;background:#202a35;color:#fff;font:13px ui-monospace,monospace}
+.lan-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.lan-actions button,.lan-disconnect{min-height:40px;border:1px solid #d4a638;border-radius:3px;background:#d4a638;color:#17191d;font-size:10px;font-weight:950;letter-spacing:1.3px}
+.lan-actions .lan-refresh{border-color:#46515e;background:#27313c;color:#fff}.lan-status{margin-top:13px;padding:10px;border:1px solid #46515e;border-radius:3px;background:#1a222c;color:#c5ccd4;font-size:9px;font-weight:900;letter-spacing:1px;text-align:center}
+.lan-status[data-state=connected]{border-color:#397e58;color:#8ce0a7}.lan-status[data-state=error]{border-color:#a34b55;color:#ff8b95}.lan-status[data-state=pending]{color:#f0bd45}
+.lan-server-info{margin-top:8px;color:#b9c4d1;font:10px ui-monospace,monospace;text-align:center;overflow-wrap:anywhere}.lan-disconnect{width:100%;margin-top:10px;border-color:#82434a;background:#48252b;color:#ffdce0}.lan-disconnect[hidden]{display:none}
+.lan-footnote{display:block;margin-top:13px;color:#737e8b;font-size:8px;letter-spacing:.8px;text-align:center}
