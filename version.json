@@ -1,5 +1,5 @@
 {
-  "version": "0.3.2",
+  "version": "0.4.0",
   "downloadUrl": "https://codeload.github.com/TheProblem-sudo/CS-2.0-Project-ZERO/zip/refs/heads/main",
-  "releaseNotes": "Adds Settings > Main Menu to return to CT/TT team selection without reloading the selected game files."
+  "releaseNotes": "Adds a PC-hosted LAN server, launcher, server connection panel and automatic game-file loading from the LAN host."
 }
