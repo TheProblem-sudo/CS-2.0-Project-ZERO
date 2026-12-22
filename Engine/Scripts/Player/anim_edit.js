@@ -74,7 +74,6 @@ window.ProjectZeroModules.createAnimEdit=function(options){
  panel.querySelector('.ae-close').addEventListener('click',()=>{stopPreview();panel.classList.remove('open')});
  const settingsMenu=document.querySelector('.settings-menu');let settingsButton=null;
  if(settingsMenu){settingsButton=document.createElement('button');settingsButton.type='button';settingsButton.className='settings-anim-edit';settingsButton.textContent='ANIMEDIT · KNIFE ATTACKS';settingsMenu.appendChild(settingsButton);settingsButton.addEventListener('click',()=>{settingsMenu.hidden=true;panel.classList.add('open');if(document.pointerLockElement&&document.exitPointerLock)document.exitPointerLock();resizeCanvas();syncControls()})}
- panel.querySelectorAll('[data-team]').forEach(b=>b.addEventListener('click',()=>selectTeam(b.dataset.team)));
  ['CT','TT'].forEach(team=>attacks.forEach(([id])=>normalize(packs[team].animations[id])));
  window.addEventListener('resize',resizeCanvas);syncControls();
  function findPack(team){const files=window.ProjectZeroFiles;if(!files)return null;for(const [path,file] of files)if(path==='Content/Animations/Knife/AnimPackDefault'+team+'.json'||path.endsWith('/Content/Animations/Knife/AnimPackDefault'+team+'.json'))return file;return null}
