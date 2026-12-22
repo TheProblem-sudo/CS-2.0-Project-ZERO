@@ -24,9 +24,23 @@ window.ProjectZero.start=function(team){
   document.body.appendChild(speed);
   const settings=document.createElement('div');
   settings.className='settings';
-  settings.innerHTML='<button class="settings-toggle" type="button" aria-label="Settings" aria-expanded="false">⚙</button><div class="settings-menu" hidden><button class="settings-fullscreen" type="button">ENTER FULLSCREEN</button><button class="settings-main-menu" type="button">MAIN MENU</button></div>';
+  settings.innerHTML='<button class="settings-toggle" type="button" aria-label="Settings" aria-expanded="false">⚙</button><div class="settings-menu" hidden><button class="settings-fullscreen" type="button">ENTER FULLSCREEN</button><button class="settings-multi" type="button">MULTI · LAN</button><button class="settings-main-menu" type="button">MAIN MENU</button></div>';
   document.body.appendChild(settings);
   const settingsToggle=settings.querySelector('.settings-toggle');
+  const multiButton=settings.querySelector('.settings-multi');
+  const multiPanel=document.createElement('section'); multiPanel.className='lan-panel'; multiPanel.hidden=true;
+  multiPanel.innerHTML='<div class="lan-panel-head"><div><small>PROJECT ZERO · NETWORK</small><strong>LAN MULTIPLAYER</strong></div><button class="lan-close" type="button">×</button></div><p class="lan-description">Connect to a game hosted on a PC in the same Wi-Fi network.</p><label class="lan-label">SERVER ADDRESS <input class="lan-address" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="192.168.1.100:8080"></label><div class="lan-actions"><button class="lan-connect" type="button">CONNECT</button><button class="lan-refresh" type="button">CHECK</button></div><div class="lan-status" role="status">NOT CONNECTED</div><div class="lan-server-info" hidden></div><button class="lan-disconnect" type="button" hidden>DISCONNECT</button><small class="lan-footnote">LAN only · No internet or account required</small>';
+  document.body.appendChild(multiPanel);
+  const lanAddress=multiPanel.querySelector('.lan-address'),lanStatus=multiPanel.querySelector('.lan-status'),lanInfo=multiPanel.querySelector('.lan-server-info'),lanConnect=multiPanel.querySelector('.lan-connect'),lanDisconnect=multiPanel.querySelector('.lan-disconnect');
+  let lanSocket=null;
+  function normalizeLanAddress(value){let a=String(value||'').trim().replace(/^https?:\\/\\//i,'').split('/')[0];if(!a||!/^[a-z0-9.-]+(?::\\d{1,5})?$/i.test(a))return '';if(!a.includes(':'))a+=':8080';return a;}
+  function lanMessage(message,state){lanStatus.textContent=message;lanStatus.dataset.state=state||'neutral'}
+  async function checkLanServer(connect){const address=normalizeLanAddress(lanAddress.value);if(!address){lanMessage('ENTER A VALID IP ADDRESS AND PORT','error');return}lanConnect.disabled=true;lanMessage('CHECKING SERVER…','pending');try{const response=await fetch('http://'+address+'/api/info',{cache:'no-store',mode:'cors'});if(!response.ok)throw new Error();const info=await response.json();if(info.protocol!=='project-zero-lan')throw new Error();lanInfo.hidden=false;lanInfo.textContent=(info.name||'PROJECT ZERO SERVER')+' · '+address+' · '+(info.players||0)+' PLAYER(S)';if(!connect){lanMessage('SERVER FOUND · PRESS CONNECT','connected');return}if(lanSocket)lanSocket.close();const socket=new WebSocket('ws://'+address+'/ws');lanSocket=socket;socket.addEventListener('open',()=>{socket.send(JSON.stringify({type:'join',team:window.ProjectZeroTeam||'unknown'}));lanMessage('CONNECTED TO '+(info.name||'PROJECT ZERO SERVER'),'connected');lanDisconnect.hidden=false;try{localStorage.setItem('pz.lan.lastServer',address)}catch(e){}});socket.addEventListener('message',event=>{try{const data=JSON.parse(event.data);if(data.type==='server-status')lanInfo.textContent=(info.name||'PROJECT ZERO SERVER')+' · '+address+' · '+data.players+' PLAYER(S)'}catch(e){}});socket.addEventListener('error',()=>lanMessage('WEBSOCKET CONNECTION FAILED','error'));socket.addEventListener('close',()=>{if(lanSocket===socket){lanSocket=null;lanDisconnect.hidden=true;lanMessage('DISCONNECTED','neutral')}})}catch(e){lanMessage('SERVER NOT FOUND · CHECK IP, PORT AND FIREWALL','error');lanInfo.hidden=true}finally{lanConnect.disabled=false}}
+  multiButton.addEventListener('click',()=>{settings.querySelector('.settings-menu').hidden=true;settingsToggle.setAttribute('aria-expanded','false');multiPanel.hidden=false;if(!lanAddress.value){try{lanAddress.value=localStorage.getItem('pz.lan.lastServer')||''}catch(e){}}});
+  multiPanel.querySelector('.lan-close').addEventListener('click',()=>multiPanel.hidden=true);
+  lanConnect.addEventListener('click',()=>checkLanServer(true));
+  multiPanel.querySelector('.lan-refresh').addEventListener('click',()=>checkLanServer(false));
+  lanDisconnect.addEventListener('click',()=>{if(lanSocket)lanSocket.close();lanSocket=null;lanDisconnect.hidden=true;lanInfo.hidden=true;lanMessage('DISCONNECTED','neutral')});
   const fullscreen=settings.querySelector('.settings-fullscreen');
   settingsToggle.addEventListener('click',()=>{
     const open=settings.querySelector('.settings-menu').hidden;
@@ -49,6 +63,8 @@ window.ProjectZero.start=function(team){
     if(!gameActive)return;
     gameActive=false;
     if(document.pointerLockElement&&document.exitPointerLock)document.exitPointerLock();
+    if(lanSocket){lanSocket.close();lanSocket=null;}
+    multiPanel.remove();
     if(weaponView&&typeof weaponView.destroy==='function')weaponView.destroy();
     if(controls&&typeof controls.destroy==='function')controls.destroy();
     if(renderer&&typeof renderer.dispose==='function')renderer.dispose();
