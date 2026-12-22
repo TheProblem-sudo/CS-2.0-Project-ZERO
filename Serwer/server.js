@@ -32,7 +32,7 @@ function listFiles(dir, prefix, output) {
 }
 function sendJson(res, status, data) {
   const body = JSON.stringify(data);
-  res.writeHead(status, {'Content-Type':'application/json; charset=utf-8','Access-Control-Allow-Origin':'*','Cache-Control':'no-store','Content-Length':Buffer.byteLength(body)});
+  res.writeHead(status, {'Content-Type':'application/json; charset=utf-8','Access-Control-Allow-Origin':'*','Access-Control-Allow-Private-Network':'true','Cache-Control':'no-store','Content-Length':Buffer.byteLength(body)});
   res.end(body);
 }
 function websocketFrame(data) {
@@ -81,7 +81,7 @@ function handleWebSocket(req, socket) {
 }
 const server = http.createServer((req,res) => {
   const url = new URL(req.url, 'http://localhost');
-  if (req.method === 'OPTIONS') { res.writeHead(204, {'Access-Control-Allow-Origin':'*','Access-Control-Allow-Methods':'GET, OPTIONS','Access-Control-Allow-Headers':'Content-Type'}); res.end(); return; }
+  if (req.method === 'OPTIONS') { res.writeHead(204, {'Access-Control-Allow-Origin':'*','Access-Control-Allow-Methods':'GET, OPTIONS','Access-Control-Allow-Headers':'Content-Type','Access-Control-Allow-Private-Network':'true'}); res.end(); return; }
   if (url.pathname === '/api/info') return sendJson(res,200,{protocol:'project-zero-lan',name:NAME,port:PORT,players:clients.size,version:'0.4.0'});
   if (url.pathname === '/api/files') {
     const files=[]; listFiles(ROOT,'',files);
@@ -91,7 +91,7 @@ const server = http.createServer((req,res) => {
     const relative=url.searchParams.get('path');
     const target=safeFile(relative);
     if (!target || !fs.existsSync(target) || !fs.statSync(target).isFile()) return sendJson(res,404,{error:'File not found'});
-    res.writeHead(200,{'Content-Type':MIME[path.extname(target).toLowerCase()]||'application/octet-stream','Access-Control-Allow-Origin':'*','Cache-Control':'no-store'});
+    res.writeHead(200,{'Content-Type':MIME[path.extname(target).toLowerCase()]||'application/octet-stream','Access-Control-Allow-Origin':'*','Access-Control-Allow-Private-Network':'true','Cache-Control':'no-store'});
     fs.createReadStream(target).pipe(res); return;
   }
   let relative;
