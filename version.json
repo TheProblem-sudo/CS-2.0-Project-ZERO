@@ -1,5 +1,5 @@
 {
-  "version": "0.4.1",
+  "version": "0.4.2",
   "downloadUrl": "https://codeload.github.com/TheProblem-sudo/CS-2.0-Project-ZERO/zip/refs/heads/main",
-  "releaseNotes": "Improves LAN address validation and enforces the supported port range 1024-65532."
+  "releaseNotes": "Adds an optional C-key Node.js LTS download and installation flow to the LAN server launcher."
 }
