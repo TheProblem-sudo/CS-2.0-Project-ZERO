@@ -1,5 +1,5 @@
 {
-  "version": "0.4.0",
+  "version": "0.4.1",
   "downloadUrl": "https://codeload.github.com/TheProblem-sudo/CS-2.0-Project-ZERO/zip/refs/heads/main",
-  "releaseNotes": "Adds a PC-hosted LAN server, launcher, server connection panel and automatic game-file loading from the LAN host."
+  "releaseNotes": "Improves LAN address validation and enforces the supported port range 1024-65532."
 }
