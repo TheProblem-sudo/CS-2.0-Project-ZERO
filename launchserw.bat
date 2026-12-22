@@ -37,6 +37,11 @@ if errorlevel 1 (
 echo Node.js:
 node --version
 echo.
+echo ==============================================
+echo IP ADDRESS - ENTER THIS IN THE GAME:
+node -e "const os=require('os'),fs=require('fs'),p=Number(JSON.parse(fs.readFileSync('config.json','utf8')).port||8080);let found=0;for(const list of Object.values(os.networkInterfaces()))for(const n of list||[])if(n.family==='IPv4'&&!n.internal){console.log('  '+n.address+':'+p);found++}if(!found)console.log('  No LAN IPv4 address found.');"
+echo ==============================================
+echo.
 node server.js
 echo.
 echo Server stopped.
