@@ -1,6 +1,7 @@
 {
   "serverName": "PROJECT ZERO LAN SERVER",
   "port": 8080,
+  "portRange": { "min": 1024, "max": 65532 },
   "network": "LAN",
   "description": "Local network host for CS 2.0 - PROJECT ZERO"
 }
