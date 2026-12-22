@@ -10,6 +10,13 @@ const CONFIG_PATH = path.join(__dirname, 'config.json');
 const config = JSON.parse(fs.readFileSync(CONFIG_PATH, 'utf8'));
 const HOST = '0.0.0.0';
 const PORT = Number(process.env.PZ_PORT || config.port || 8080);
+const MIN_PORT = 1024;
+const MAX_PORT = 65532;
+if (!Number.isInteger(PORT) || PORT < MIN_PORT || PORT > MAX_PORT) {
+  console.error('ERROR: Port must be a whole number from 1024 to 65532.');
+  console.error('Change the "port" value in Serwer/config.json and try again.');
+  process.exit(1);
+}
 const NAME = String(config.serverName || 'PROJECT ZERO LAN SERVER');
 const MIME = {'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.obj':'text/plain; charset=utf-8','.mtl':'text/plain; charset=utf-8','.txt':'text/plain; charset=utf-8','.svg':'image/svg+xml','.glb':'model/gltf-binary','.gltf':'model/gltf+json','.bin':'application/octet-stream','.wav':'audio/wav','.mp3':'audio/mpeg','.ogg':'audio/ogg'};
 const clients = new Set();
@@ -82,7 +89,7 @@ function handleWebSocket(req, socket) {
 const server = http.createServer((req,res) => {
   const url = new URL(req.url, 'http://localhost');
   if (req.method === 'OPTIONS') { res.writeHead(204, {'Access-Control-Allow-Origin':'*','Access-Control-Allow-Methods':'GET, OPTIONS','Access-Control-Allow-Headers':'Content-Type','Access-Control-Allow-Private-Network':'true'}); res.end(); return; }
-  if (url.pathname === '/api/info') return sendJson(res,200,{protocol:'project-zero-lan',name:NAME,port:PORT,players:clients.size,version:'0.4.0'});
+  if (url.pathname === '/api/info') return sendJson(res,200,{protocol:'project-zero-lan',name:NAME,port:PORT,players:clients.size,version:'0.4.1'});
   if (url.pathname === '/api/files') {
     const files=[]; listFiles(ROOT,'',files);
     return sendJson(res,200,{files});
@@ -109,7 +116,7 @@ server.listen(PORT,HOST,()=>{
   console.log('       PROJECT ZERO · LAN SERVER');
   console.log('==============================================');
   console.log('Server: '+NAME);
-  console.log('Port:   '+PORT);
+  console.log('Port:   '+PORT+' (allowed: 1024-65532)');
   console.log('Local:  http://localhost:'+PORT);
   const nets=os.networkInterfaces(),addresses=[];
   for(const name of Object.keys(nets)) for(const item of nets[name]||[]) if(item.family==='IPv4'&&!item.internal) addresses.push(item.address);
