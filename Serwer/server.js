@@ -1,0 +1,125 @@
+'use strict';
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+const os = require('os');
+const crypto = require('crypto');
+
+const ROOT = path.resolve(__dirname, '..');
+const CONFIG_PATH = path.join(__dirname, 'config.json');
+const config = JSON.parse(fs.readFileSync(CONFIG_PATH, 'utf8'));
+const HOST = '0.0.0.0';
+const PORT = Number(process.env.PZ_PORT || config.port || 8080);
+const NAME = String(config.serverName || 'PROJECT ZERO LAN SERVER');
+const MIME = {'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.obj':'text/plain; charset=utf-8','.mtl':'text/plain; charset=utf-8','.txt':'text/plain; charset=utf-8','.svg':'image/svg+xml','.glb':'model/gltf-binary','.gltf':'model/gltf+json','.bin':'application/octet-stream','.wav':'audio/wav','.mp3':'audio/mpeg','.ogg':'audio/ogg'};
+const clients = new Set();
+const excluded = new Set(['.git','node_modules','Serwer','.github']);
+function safeFile(relative) {
+  const clean = path.normalize(String(relative || '').replace(/^[/\\]+/, ''));
+  const target = path.resolve(ROOT, clean);
+  if (!target.startsWith(ROOT + path.sep) && target !== ROOT) return null;
+  if (clean.split(path.sep).some(part => excluded.has(part) || part.startsWith('.'))) return null;
+  return target;
+}
+function listFiles(dir, prefix, output) {
+  for (const entry of fs.readdirSync(dir, {withFileTypes:true})) {
+    if (excluded.has(entry.name) || entry.name.startsWith('.')) continue;
+    const full = path.join(dir, entry.name);
+    const rel = prefix ? prefix + '/' + entry.name : entry.name;
+    if (entry.isDirectory()) listFiles(full, rel, output);
+    else if (entry.isFile()) output.push(rel.split(path.sep).join('/'));
+  }
+}
+function sendJson(res, status, data) {
+  const body = JSON.stringify(data);
+  res.writeHead(status, {'Content-Type':'application/json; charset=utf-8','Access-Control-Allow-Origin':'*','Cache-Control':'no-store','Content-Length':Buffer.byteLength(body)});
+  res.end(body);
+}
+function websocketFrame(data) {
+  const payload = Buffer.from(JSON.stringify(data));
+  let header;
+  if (payload.length < 126) header = Buffer.from([0x81, payload.length]);
+  else if (payload.length < 65536) { header = Buffer.alloc(4); header[0]=0x81; header[1]=126; header.writeUInt16BE(payload.length,2); }
+  else { header = Buffer.alloc(10); header[0]=0x81; header[1]=127; header.writeBigUInt64BE(BigInt(payload.length),2); }
+  return Buffer.concat([header,payload]);
+}
+function broadcast(data) {
+  const frame = websocketFrame(data);
+  for (const client of clients) if (!client.destroyed) client.write(frame);
+}
+function handleWebSocket(req, socket) {
+  const key = req.headers['sec-websocket-key'];
+  if (!key || req.headers.upgrade?.toLowerCase() !== 'websocket') { socket.destroy(); return; }
+  const accept = crypto.createHash('sha1').update(key + '258EAFA5-E914-47DA-95CA-C5AB0DC85B11').digest('base64');
+  socket.write('HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: ' + accept + '\r\n\r\n');
+  clients.add(socket);
+  broadcast({type:'server-status',players:clients.size});
+  let buffer = Buffer.alloc(0);
+  socket.on('data', chunk => {
+    buffer = Buffer.concat([buffer,chunk]);
+    while (buffer.length >= 2) {
+      const opcode = buffer[0] & 0x0f;
+      const masked = (buffer[1] & 0x80) !== 0;
+      let length = buffer[1] & 0x7f, offset = 2;
+      if (length === 126) { if(buffer.length<4)break; length=buffer.readUInt16BE(2); offset=4; }
+      else if (length === 127) { if(buffer.length<10)break; const n=buffer.readBigUInt64BE(2); if(n>1048576n){socket.destroy();return;} length=Number(n); offset=10; }
+      const maskLength = masked ? 4 : 0;
+      if (buffer.length < offset + maskLength + length) break;
+      let payload = buffer.subarray(offset+maskLength,offset+maskLength+length);
+      if (masked) { const mask=buffer.subarray(offset,offset+4); payload=Buffer.from(payload); for(let i=0;i<payload.length;i++)payload[i]^=mask[i%4]; }
+      buffer = buffer.subarray(offset+maskLength+length);
+      if (opcode === 8) { socket.end(); return; }
+      if (opcode === 9) { socket.write(Buffer.from([0x8a,0x00])); continue; }
+      if (opcode === 1) {
+        try { const message=JSON.parse(payload.toString('utf8')); if (message.type === 'join') broadcast({type:'server-status',players:clients.size}); }
+        catch (_) {}
+      }
+    }
+  });
+  socket.on('close',()=>{clients.delete(socket);broadcast({type:'server-status',players:clients.size});});
+  socket.on('error',()=>{clients.delete(socket);});
+}
+const server = http.createServer((req,res) => {
+  const url = new URL(req.url, 'http://localhost');
+  if (req.method === 'OPTIONS') { res.writeHead(204, {'Access-Control-Allow-Origin':'*','Access-Control-Allow-Methods':'GET, OPTIONS','Access-Control-Allow-Headers':'Content-Type'}); res.end(); return; }
+  if (url.pathname === '/api/info') return sendJson(res,200,{protocol:'project-zero-lan',name:NAME,port:PORT,players:clients.size,version:'0.4.0'});
+  if (url.pathname === '/api/files') {
+    const files=[]; listFiles(ROOT,'',files);
+    return sendJson(res,200,{files});
+  }
+  if (url.pathname === '/api/file') {
+    const relative=url.searchParams.get('path');
+    const target=safeFile(relative);
+    if (!target || !fs.existsSync(target) || !fs.statSync(target).isFile()) return sendJson(res,404,{error:'File not found'});
+    res.writeHead(200,{'Content-Type':MIME[path.extname(target).toLowerCase()]||'application/octet-stream','Access-Control-Allow-Origin':'*','Cache-Control':'no-store'});
+    fs.createReadStream(target).pipe(res); return;
+  }
+  let relative;
+  try { relative=decodeURIComponent(url.pathname === '/' ? '/index.html' : url.pathname); }
+  catch (_) { res.writeHead(400);res.end('Bad path');return; }
+  const target=safeFile(relative);
+  if (!target || !fs.existsSync(target) || !fs.statSync(target).isFile()) { res.writeHead(404,{'Content-Type':'text/plain; charset=utf-8'});res.end('Not found');return; }
+  res.writeHead(200,{'Content-Type':MIME[path.extname(target).toLowerCase()]||'application/octet-stream','Cache-Control':'no-store'});
+  fs.createReadStream(target).pipe(res);
+});
+server.on('upgrade',(req,socket)=>{if(new URL(req.url,'http://localhost').pathname==='/ws')handleWebSocket(req,socket);else socket.destroy();});
+server.listen(PORT,HOST,()=>{
+  console.log('');
+  console.log('==============================================');
+  console.log('       PROJECT ZERO · LAN SERVER');
+  console.log('==============================================');
+  console.log('Server: '+NAME);
+  console.log('Port:   '+PORT);
+  console.log('Local:  http://localhost:'+PORT);
+  const nets=os.networkInterfaces(),addresses=[];
+  for(const name of Object.keys(nets)) for(const item of nets[name]||[]) if(item.family==='IPv4'&&!item.internal) addresses.push(item.address);
+  if(addresses.length){console.log('LAN addresses:');for(const address of addresses)console.log('  http://'+address+':'+PORT);}
+  console.log('');
+  console.log('Open the LAN address on your phone (same Wi-Fi).');
+  console.log('Allow Node.js through Windows Firewall on Private networks.');
+  console.log('Press Ctrl+C to stop the server.');
+  console.log('==============================================');
+  console.log('');
+});
+function shutdown(){console.log('\nStopping PROJECT ZERO LAN server...');for(const client of clients)client.destroy();server.close(()=>process.exit(0));setTimeout(()=>process.exit(0),1500).unref();}
+process.on('SIGINT',shutdown);process.on('SIGTERM',shutdown);
