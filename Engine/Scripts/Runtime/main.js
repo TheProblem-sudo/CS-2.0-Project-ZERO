@@ -58,7 +58,7 @@ window.ProjectZero.start=function(team){
     }catch(error){fullscreen.textContent='FULLSCREEN UNAVAILABLE'}
   }
   fullscreen.addEventListener('click',toggleFullscreen);
-  let gameActive=true;
+  let gameActive=true;let animEdit=null;
   const mainMenu=settings.querySelector('.settings-main-menu');
   mainMenu.addEventListener('click',()=>{
     if(!gameActive)return;
@@ -66,6 +66,7 @@ window.ProjectZero.start=function(team){
     if(document.pointerLockElement&&document.exitPointerLock)document.exitPointerLock();
     if(lanSocket){lanSocket.close();lanSocket=null;}
     multiPanel.remove();
+    if(animEdit&&typeof animEdit.destroy==='function')animEdit.destroy();
     if(weaponView&&typeof weaponView.destroy==='function')weaponView.destroy();
     if(controls&&typeof controls.destroy==='function')controls.destroy();
     if(renderer&&typeof renderer.dispose==='function')renderer.dispose();
@@ -98,6 +99,7 @@ window.ProjectZero.start=function(team){
   window.addEventListener('resize',()=>view.resize(renderer));
   const controls=window.ProjectZeroModules.attachControls(renderer.domElement,view);
   const weaponView=window.ProjectZeroModules.createViewmodel(T,view.camera,renderer.domElement,team);
+  animEdit=window.ProjectZeroModules.createAnimEdit({team,viewmodel:weaponView});
   let previous=performance.now();
   function frame(now){
     if(!gameActive)return;
@@ -106,6 +108,7 @@ window.ProjectZero.start=function(team){
     previous=now;
     controls.update(delta);
     weaponView.update(delta);
+    animEdit.update(delta);
     speed.querySelector('strong').textContent=String(Math.round(view.getSpeedUnits()));
     renderer.render(scene,view.camera);
   }
