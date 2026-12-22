@@ -51,3 +51,5 @@ body.game-running .lan-panel[hidden]{display:none}.lan-panel-head{display:flex;a
 .lan-status[data-state=connected]{border-color:#397e58;color:#8ce0a7}.lan-status[data-state=error]{border-color:#a34b55;color:#ff8b95}.lan-status[data-state=pending]{color:#f0bd45}
 .lan-server-info{margin-top:8px;color:#b9c4d1;font:10px ui-monospace,monospace;text-align:center;overflow-wrap:anywhere}.lan-disconnect{width:100%;margin-top:10px;border-color:#82434a;background:#48252b;color:#ffdce0}.lan-disconnect[hidden]{display:none}
 .lan-footnote{display:block;margin-top:13px;color:#737e8b;font-size:8px;letter-spacing:.8px;text-align:center}
+
+.lan-section-label{margin-top:13px;color:#d4a638;font-size:8px;font-weight:950;letter-spacing:1.6px}.lan-server-info{width:100%;padding:11px;border:1px solid #536273;border-radius:4px;background:#202a35;color:#f2f3f5;text-align:left;line-height:1.5;cursor:pointer}.lan-server-info[hidden]{display:none}
