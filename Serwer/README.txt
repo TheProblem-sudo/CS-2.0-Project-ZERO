@@ -10,7 +10,7 @@ START THE HOST
 1. Keep the complete PROJECT ZERO game folder together.
 2. Double-click launchserw.bat in the main game folder.
 3. On the first run, allow Node.js through Windows Firewall on Private networks.
-4. Read the LAN address printed in the console, for example http://192.168.1.100:8080.
+4. Read the LAN address printed in the console, for example http://192.168.1.100:8080. The address is shown automatically; use its IP and port.
 
 JOIN FROM THE HOST PC
 1. Open http://localhost:8080 in the PC browser.
@@ -22,7 +22,7 @@ JOIN FROM A PHONE
 1. Open the LAN address printed by the server in the phone browser.
 2. Wait for the game files to load, then start a team.
 3. Open Settings > MULTI · LAN.
-4. Enter the PC's LAN address (for example 192.168.1.100:8080) and press CONNECT.
+4. Enter the PC's LAN address and port exactly as printed by the server (for example 192.168.1.100:8080), then press CONNECT.
 
 NOTES
 - This is a local-network server. It does not expose a public internet server.
@@ -33,4 +33,6 @@ NOTES
   for now. The game remembers the last successfully connected server.
 - If the phone cannot connect, check that both devices use the same Wi-Fi and that
   Windows Firewall allows Node.js on Private networks.
-- Default port: 8080. Change it in config.json if another app uses that port.
+- Address format: IPv4:PORT (for example 192.168.1.100:8080).
+- Allowed port range: 1024-65532. Default port: 8080. Change "port" in config.json if another app uses that port.
+- The server refuses to start if the configured port is outside the allowed range.
