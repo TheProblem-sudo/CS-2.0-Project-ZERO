@@ -38,7 +38,7 @@ const link=document.createElement('link');link.rel='stylesheet';link.href=cssUrl
 done++;setStatus('LOADING GAME CORE '+done+'/'+total,Math.round(25+done/total*75));
 }
 window.ProjectZeroFiles=files;
-for(const path of ['Engine/Scripts/Runtime/scene.js','Engine/Scripts/Runtime/camera.js','Engine/Scripts/Runtime/controls.js','Engine/Scripts/Player/viewmodel.js','Engine/Scripts/Player/anim_edit.js','Engine/Scripts/Runtime/main.js']){
+for(const path of ['Engine/Scripts/Runtime/scene.js','Engine/Scripts/Runtime/camera.js','Engine/Scripts/Runtime/controls.js','Engine/Scripts/Player/viewmodel.js','Engine/Scripts/Player/anim_edit.js','Engine/Scripts/Runtime/network_players.js','Engine/Scripts/Runtime/main.js']){
 await loadScript(resolved.get(path),path);done++;setStatus('LOADING GAME CORE '+done+'/'+total,Math.round(25+done/total*75));
 }
 ready=true;$('play').disabled=false;setStatus('READY · '+files.size+' FILES FOUND',100);
