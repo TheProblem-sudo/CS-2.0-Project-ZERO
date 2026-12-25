@@ -32,10 +32,10 @@ window.ProjectZero.start=function(team){
   multiPanel.innerHTML='<div class="lan-panel-head"><div><small>PROJECT ZERO · NETWORK</small><strong>LAN MULTIPLAYER</strong></div><button class="lan-close" type="button">×</button></div><p class="lan-description">Connect to a PC on the same Wi-Fi. Enter its LAN address, then refresh the server entry.</p><label class="lan-label">SERVER ADDRESS <input class="lan-address" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="192.168.1.100:8080"></label><div class="lan-actions"><button class="lan-connect" type="button">CONNECT</button><button class="lan-refresh" type="button">REFRESH</button></div><div class="lan-status" role="status">NOT CONNECTED</div><div class="lan-section-label">AVAILABLE SERVER</div><button class="lan-server-info" type="button" hidden></button><button class="lan-disconnect" type="button" hidden>DISCONNECT</button><small class="lan-footnote">LAN only · No internet or account required</small>';
   document.body.appendChild(multiPanel);
   const lanAddress=multiPanel.querySelector('.lan-address'),lanStatus=multiPanel.querySelector('.lan-status'),lanInfo=multiPanel.querySelector('.lan-server-info'),lanConnect=multiPanel.querySelector('.lan-connect'),lanDisconnect=multiPanel.querySelector('.lan-disconnect');
-  let lanSocket=null;
+  let lanSocket=null,networkPlayers=null,networkSendAccumulator=0;
   function normalizeLanAddress(value){const a=String(value||'').trim();const match=a.match(/^(\d{1,3}(?:\.\d{1,3}){3}):(\d{1,5})$/);if(!match)return '';const octets=match[1].split('.').map(Number);const port=Number(match[2]);if(octets.some(n=>!Number.isInteger(n)||n<0||n>255)||!Number.isInteger(port)||port<1024||port>65532)return '';return match[1]+':'+port;}
   function lanMessage(message,state){lanStatus.textContent=message;lanStatus.dataset.state=state||'neutral'}
-  async function checkLanServer(connect){const address=normalizeLanAddress(lanAddress.value);if(!address){lanMessage('ENTER IPv4:PORT (PORT 1024-65532)','error');return}lanConnect.disabled=true;lanMessage('CHECKING SERVER…','pending');try{const response=await fetch('http://'+address+'/api/info',{cache:'no-store',mode:'cors'});if(!response.ok)throw new Error();const info=await response.json();if(info.protocol!=='project-zero-lan')throw new Error();lanInfo.hidden=false;lanInfo.textContent=(info.name||'PROJECT ZERO SERVER')+' · '+address+' · '+(info.players||0)+' PLAYER(S) · TAP TO CONNECT';if(!connect){lanMessage('SERVER FOUND · PRESS CONNECT','connected');return}if(lanSocket)lanSocket.close();const socket=new WebSocket('ws://'+address+'/ws');lanSocket=socket;socket.addEventListener('open',()=>{socket.send(JSON.stringify({type:'join',team:window.ProjectZeroTeam||'unknown'}));lanMessage('CONNECTED TO '+(info.name||'PROJECT ZERO SERVER'),'connected');lanDisconnect.hidden=false;try{localStorage.setItem('pz.lan.lastServer',address)}catch(e){}});socket.addEventListener('message',event=>{try{const data=JSON.parse(event.data);if(data.type==='server-status')lanInfo.textContent=(info.name||'PROJECT ZERO SERVER')+' · '+address+' · '+data.players+' PLAYER(S) · TAP TO CONNECT'}catch(e){}});socket.addEventListener('error',()=>lanMessage('WEBSOCKET CONNECTION FAILED','error'));socket.addEventListener('close',()=>{if(lanSocket===socket){lanSocket=null;lanDisconnect.hidden=true;lanMessage('DISCONNECTED','neutral')}})}catch(e){lanMessage('SERVER NOT FOUND · CHECK IP, PORT AND FIREWALL','error');lanInfo.hidden=true}finally{lanConnect.disabled=false}}
+  async function checkLanServer(connect){const address=normalizeLanAddress(lanAddress.value);if(!address){lanMessage('ENTER IPv4:PORT (PORT 1024-65532)','error');return}lanConnect.disabled=true;lanMessage('CHECKING SERVER…','pending');try{const response=await fetch('http://'+address+'/api/info',{cache:'no-store',mode:'cors'});if(!response.ok)throw new Error();const info=await response.json();if(info.protocol!=='project-zero-lan')throw new Error();lanInfo.hidden=false;lanInfo.textContent=(info.name||'PROJECT ZERO SERVER')+' · '+address+' · '+(info.players||0)+' PLAYER(S) · TAP TO CONNECT';if(!connect){lanMessage('SERVER FOUND · PRESS CONNECT','connected');return}if(lanSocket)lanSocket.close();const socket=new WebSocket('ws://'+address+'/ws');lanSocket=socket;socket.addEventListener('open',()=>{socket.send(JSON.stringify({type:'join',team:window.ProjectZeroTeam||'unknown'}));lanMessage('CONNECTED · SYNCING PLAYERS','connected');lanDisconnect.hidden=false;try{localStorage.setItem('pz.lan.lastServer',address)}catch(e){}});socket.addEventListener('message',event=>{try{const data=JSON.parse(event.data);if(data.type==='server-status')lanInfo.textContent=(info.name||'PROJECT ZERO SERVER')+' · '+address+' · '+data.players+' PLAYER(S) · TAP TO CONNECT';if(!networkPlayers)return;if(data.type==='welcome'){(data.players||[]).forEach(p=>networkPlayers.addPlayer(p));lanMessage('CONNECTED · '+((data.players||[]).length+1)+' PLAYER(S)','connected')}else if(data.type==='player-joined')networkPlayers.addPlayer(data.player);else if(data.type==='player-left')networkPlayers.removePlayer(data.id);else if(data.type==='player-state')networkPlayers.setState(data.id,data.state);else if(data.type==='player-action')networkPlayers.playAction(data.id,data.action)}catch(e){}});socket.addEventListener('error',()=>lanMessage('WEBSOCKET CONNECTION FAILED','error'));socket.addEventListener('close',()=>{if(lanSocket===socket){lanSocket=null;lanDisconnect.hidden=true;lanMessage('DISCONNECTED','neutral')}})}catch(e){lanMessage('SERVER NOT FOUND · CHECK IP, PORT AND FIREWALL','error');lanInfo.hidden=true}finally{lanConnect.disabled=false}}
   multiButton.addEventListener('click',()=>{settings.querySelector('.settings-menu').hidden=true;settingsToggle.setAttribute('aria-expanded','false');multiPanel.hidden=false;if(!lanAddress.value){try{lanAddress.value=localStorage.getItem('pz.lan.lastServer')||''}catch(e){}}});
   multiPanel.querySelector('.lan-close').addEventListener('click',()=>multiPanel.hidden=true);
   lanConnect.addEventListener('click',()=>checkLanServer(true));
@@ -65,6 +65,7 @@ window.ProjectZero.start=function(team){
     gameActive=false;
     if(document.pointerLockElement&&document.exitPointerLock)document.exitPointerLock();
     if(lanSocket){lanSocket.close();lanSocket=null;}
+    if(networkPlayers){networkPlayers.destroy();networkPlayers=null;}
     multiPanel.remove();
     if(animEdit&&typeof animEdit.destroy==='function')animEdit.destroy();
     if(weaponView&&typeof weaponView.destroy==='function')weaponView.destroy();
@@ -87,6 +88,7 @@ window.ProjectZero.start=function(team){
     }
   });
   const scene=window.ProjectZeroModules.createScene(T);
+  networkPlayers=window.ProjectZeroModules.createNetworkPlayers(T,scene);
   const renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.7));
   renderer.shadowMap.enabled=true;
@@ -100,6 +102,7 @@ window.ProjectZero.start=function(team){
   const controls=window.ProjectZeroModules.attachControls(renderer.domElement,view);
   const weaponView=window.ProjectZeroModules.createViewmodel(T,view.camera,renderer.domElement,team);
   animEdit=window.ProjectZeroModules.createAnimEdit({team,viewmodel:weaponView});
+  if(window.ProjectZeroAnimEdit&&typeof window.ProjectZeroAnimEdit.playAttack==='function'){const originalPlayAttack=window.ProjectZeroAnimEdit.playAttack;window.ProjectZeroAnimEdit.playAttack=function(kind,forceBackstab){const action=(kind==='heavy'?'heavy':'light')+(forceBackstab?'_backstab':'_slash');if(lanSocket&&lanSocket.readyState===WebSocket.OPEN)lanSocket.send(JSON.stringify({type:'player-action',action}));return originalPlayAttack(kind,forceBackstab)}}
   let previous=performance.now();
   function frame(now){
     if(!gameActive)return;
@@ -108,6 +111,7 @@ window.ProjectZero.start=function(team){
     previous=now;
     controls.update(delta);
     weaponView.update(delta);
+    if(networkPlayers){networkPlayers.update(delta);networkSendAccumulator+=Math.min(delta,.05);if(networkSendAccumulator>=.05){networkSendAccumulator=0;if(lanSocket&&lanSocket.readyState===WebSocket.OPEN)lanSocket.send(JSON.stringify({type:'player-state',state:view.getNetworkState()}))}}
     animEdit.update(delta);
     speed.querySelector('strong').textContent=String(Math.round(view.getSpeedUnits()));
     renderer.render(scene,view.camera);
