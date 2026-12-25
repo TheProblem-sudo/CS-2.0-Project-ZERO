@@ -1,5 +1,5 @@
 {
-  "version": "0.4.2",
+  "version": "0.4.3",
   "downloadUrl": "https://codeload.github.com/TheProblem-sudo/CS-2.0-Project-ZERO/zip/refs/heads/main",
-  "releaseNotes": "Adds an optional C-key Node.js LTS download and installation flow to the LAN server launcher."
+  "releaseNotes": "Adds LAN player pose synchronization, remote floating hands, and synchronized knife attack gestures."
 }
