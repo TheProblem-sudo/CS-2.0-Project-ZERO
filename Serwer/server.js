@@ -20,6 +20,8 @@ if (!Number.isInteger(PORT) || PORT < MIN_PORT || PORT > MAX_PORT) {
 const NAME = String(config.serverName || 'PROJECT ZERO LAN SERVER');
 const MIME = {'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.obj':'text/plain; charset=utf-8','.mtl':'text/plain; charset=utf-8','.txt':'text/plain; charset=utf-8','.svg':'image/svg+xml','.glb':'model/gltf-binary','.gltf':'model/gltf+json','.bin':'application/octet-stream','.wav':'audio/wav','.mp3':'audio/mpeg','.ogg':'audio/ogg'};
 const clients = new Set();
+const players = new Map();
+let nextPlayerId = 1;
 const excluded = new Set(['.git','node_modules','Serwer','.github']);
 function safeFile(relative) {
   const clean = path.normalize(String(relative || '').replace(/^[/\\]+/, ''));
@@ -50,16 +52,15 @@ function websocketFrame(data) {
   else { header = Buffer.alloc(10); header[0]=0x81; header[1]=127; header.writeBigUInt64BE(BigInt(payload.length),2); }
   return Buffer.concat([header,payload]);
 }
-function broadcast(data) {
-  const frame = websocketFrame(data);
-  for (const client of clients) if (!client.destroyed) client.write(frame);
-}
+function sendTo(client,data){if(client&&!client.destroyed)client.write(websocketFrame(data));}
+function broadcast(data,except){const frame=websocketFrame(data);for(const client of clients)if(client!==except&&!client.destroyed)client.write(frame);}
 function handleWebSocket(req, socket) {
   const key = req.headers['sec-websocket-key'];
   if (!key || req.headers.upgrade?.toLowerCase() !== 'websocket') { socket.destroy(); return; }
   const accept = crypto.createHash('sha1').update(key + '258EAFA5-E914-47DA-95CA-C5AB0DC85B11').digest('base64');
   socket.write('HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: ' + accept + '\r\n\r\n');
   clients.add(socket);
+  socket.playerId=null;
   broadcast({type:'server-status',players:clients.size});
   let buffer = Buffer.alloc(0);
   socket.on('data', chunk => {
@@ -78,13 +79,33 @@ function handleWebSocket(req, socket) {
       if (opcode === 8) { socket.end(); return; }
       if (opcode === 9) { socket.write(Buffer.from([0x8a,0x00])); continue; }
       if (opcode === 1) {
-        try { const message=JSON.parse(payload.toString('utf8')); if (message.type === 'join') broadcast({type:'server-status',players:clients.size}); }
-        catch (_) {}
+        try {
+          const message=JSON.parse(payload.toString('utf8'));
+          if(message.type==='join'&&!socket.playerId){
+            const id='pz-'+(nextPlayerId++),team=message.team==='CT'?'CT':'TT';
+            socket.playerId=id;
+            const state={x:0,y:0,z:0,yaw:0,pitch:0,moving:false,jumping:false};
+            players.set(id,{id,team,state});
+            sendTo(socket,{type:'welcome',id,players:Array.from(players.values()).filter(p=>p.id!==id)});
+            broadcast({type:'player-joined',player:{id,team,state}},socket);
+            broadcast({type:'server-status',players:clients.size});
+          }else if(message.type==='player-state'&&socket.playerId){
+            const p=players.get(socket.playerId),v=message.state;
+            if(p&&v&&[v.x,v.y,v.z,v.yaw,v.pitch].every(Number.isFinite)){
+              p.state={x:Math.max(-24,Math.min(24,v.x)),y:Math.max(0,Math.min(12,v.y)),z:Math.max(-24,Math.min(24,v.z)),yaw:Math.max(-Math.PI*100,Math.min(Math.PI*100,v.yaw)),pitch:Math.max(-1.5,Math.min(1.5,v.pitch)),moving:!!v.moving,jumping:!!v.jumping};
+              broadcast({type:'player-state',id:p.id,state:p.state},socket);
+            }
+          }else if(message.type==='player-action'&&socket.playerId){
+            const action=String(message.action||'');
+            if(players.has(socket.playerId)&&['light_slash','light_backstab','heavy_slash','heavy_backstab'].includes(action))
+              broadcast({type:'player-action',id:socket.playerId,action},socket);
+          }
+        } catch (_) {}
       }
     }
   });
-  socket.on('close',()=>{clients.delete(socket);broadcast({type:'server-status',players:clients.size});});
-  socket.on('error',()=>{clients.delete(socket);});
+  socket.on('close',()=>{clients.delete(socket);if(socket.playerId){players.delete(socket.playerId);broadcast({type:'player-left',id:socket.playerId});}broadcast({type:'server-status',players:clients.size});});
+  socket.on('error',()=>{clients.delete(socket);if(socket.playerId){players.delete(socket.playerId);broadcast({type:'player-left',id:socket.playerId});}});
 }
 const server = http.createServer((req,res) => {
   const url = new URL(req.url, 'http://localhost');
