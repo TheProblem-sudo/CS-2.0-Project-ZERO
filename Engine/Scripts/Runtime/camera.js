@@ -56,6 +56,7 @@ window.ProjectZeroModules.createCamera=function(T,host){
     if(speed>max){const scale=max/speed;velocity.x*=scale;velocity.z*=scale}
   }
   function getSpeedUnits(){return Math.hypot(velocity.x,velocity.z)*WORLD_SCALE}
+  function getNetworkState(){return{x:player.x,y:player.y,z:player.z,yaw,pitch,moving:Math.hypot(velocity.x,velocity.z)>.12,jumping:!grounded}}
   function move(delta){
     const dt=Math.min(Math.max(delta,0),.05);
     if(dt===0)return;
@@ -101,6 +102,6 @@ window.ProjectZeroModules.createCamera=function(T,host){
     input.jump=false;jumpBuffer=0;update();
   }
   update();
-  return{camera,resize,rotate,setMovement,move,reset,getSpeedUnits};
+  return{camera,resize,rotate,setMovement,move,reset,getSpeedUnits,getNetworkState};
 };
 })();
