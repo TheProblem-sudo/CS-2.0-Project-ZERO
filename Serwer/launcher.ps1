@@ -3,11 +3,12 @@ $ProgressPreference = 'SilentlyContinue'
 try { [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12 } catch {}
 
 $Repo = 'TheProblem-sudo/CS-2.0-Project-ZERO'
-$RawBase = "https://raw.githubusercontent.com/$Repo/main"
+$RawBase = "https://raw.githubusercontent.com/$Repo/main/CS2.0"
 $InstallRoot = Join-Path $env:LOCALAPPDATA 'PROJECT ZERO Server'
 $VersionsRoot = Join-Path $InstallRoot 'versions'
 $RuntimeRoot = Join-Path $InstallRoot 'runtime'
 $ManifestUrl = "$RawBase/version.json"
+$ArchiveUrl = 'https://codeload.github.com/TheProblem-sudo/CS-2.0-Project-ZERO/zip/refs/heads/main'
 $ActiveVersionFile = Join-Path $InstallRoot 'active-version.txt'
 
 function Write-Header {
@@ -27,8 +28,7 @@ function Test-NewerVersion([string]$Remote, [string]$Local) {
 }
 function Install-GameVersion($Manifest) {
     $version = [string]$Manifest.version
-    $zipUrl = [string]$Manifest.downloadUrl
-    if ([string]::IsNullOrWhiteSpace($zipUrl)) { throw 'The update manifest does not contain a download URL.' }
+    if ([string]::IsNullOrWhiteSpace([string]$Manifest.downloadUrl)) { throw 'The update manifest does not contain a download URL.' }
     $tempRoot = Join-Path $env:TEMP ('PZServer-' + [guid]::NewGuid().ToString('N'))
     $zipPath = Join-Path $tempRoot 'game.zip'
     $extractPath = Join-Path $tempRoot 'extract'
@@ -36,13 +36,12 @@ function Install-GameVersion($Manifest) {
     New-Item -ItemType Directory -Force -Path $tempRoot,$extractPath,$VersionsRoot | Out-Null
     try {
         Write-Host "Downloading PROJECT ZERO v$version..." -ForegroundColor Cyan
-        Invoke-WebRequest -Uri $zipUrl -OutFile $zipPath -UseBasicParsing
+        Invoke-WebRequest -Uri $ArchiveUrl -OutFile $zipPath -UseBasicParsing
         Write-Host 'Extracting game files...' -ForegroundColor Cyan
         Expand-Archive -LiteralPath $zipPath -DestinationPath $extractPath -Force
-        $gameRoot = Get-ChildItem -LiteralPath $extractPath -Directory | Select-Object -First 1
-        if (-not $gameRoot -or -not (Test-Path (Join-Path $gameRoot.FullName 'Serwer\server.js'))) {
-            throw 'The downloaded archive does not contain a valid PROJECT ZERO server.'
-        }
+        $serverFile = Get-ChildItem -LiteralPath $extractPath -Filter 'server.js' -File -Recurse | Where-Object { $_.FullName -match '[\\/]CS2\.0[\\/]Serwer[\\/]server\.js$' } | Select-Object -First 1
+        if (-not $serverFile) { throw 'The downloaded archive does not contain CS2.0/Serwer/server.js.' }
+        $projectRoot = Split-Path (Split-Path $serverFile.FullName -Parent) -Parent
         $oldConfig = $null
         if (Test-Path $ActiveVersionFile) {
             $oldVersion = (Get-Content $ActiveVersionFile -Raw).Trim()
@@ -50,7 +49,8 @@ function Install-GameVersion($Manifest) {
             if (Test-Path $oldConfigPath) { $oldConfig = Get-Content $oldConfigPath -Raw }
         }
         if (Test-Path $targetPath) { Remove-Item -LiteralPath $targetPath -Recurse -Force }
-        Move-Item -LiteralPath $gameRoot.FullName -Destination $targetPath
+        New-Item -ItemType Directory -Force -Path $targetPath | Out-Null
+        Copy-Item -Path (Join-Path $projectRoot '*') -Destination $targetPath -Recurse -Force
         if ($oldConfig) {
             $configPath = Join-Path $targetPath 'Serwer\config.json'
             $utf8NoBom = New-Object System.Text.UTF8Encoding -ArgumentList $false
