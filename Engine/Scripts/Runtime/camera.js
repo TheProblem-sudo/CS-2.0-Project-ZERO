@@ -48,7 +48,7 @@ window.ProjectZeroModules.createCamera=function(T,host){
     }else{
       camera.position.set(player.x+offset.x,player.y+eyeHeight+offset.y,player.z+offset.z);
       camera.lookAt(player.x,player.y+eyeHeight*.82,player.z);
-      camera.rotateX(profile.rotation.x*Math.PI/180);
+      camera.rotateX(pitch+profile.rotation.x*Math.PI/180);
       camera.rotateY(profile.rotation.y*Math.PI/180);
       camera.rotateZ(profile.rotation.z*Math.PI/180);
     }
