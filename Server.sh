@@ -134,4 +134,7 @@ printf '\nStarting PROJECT ZERO v%s...\n' "$active_version"
 printf 'Keep Termux open while people are playing.\n'
 printf 'Connect players to the phone IP shown below, on the same Wi-Fi.\n\n'
 cd "$VERSIONS_ROOT/$active_version"
+rm -rf "$TMP_ROOT"
+TMP_ROOT=""
+trap - EXIT
 exec node "$server_script"
