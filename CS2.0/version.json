@@ -1,5 +1,5 @@
 {
-  "version": "0.4.7",
+  "version": "0.4.8",
   "downloadUrl": "https://codeload.github.com/TheProblem-sudo/CS-2.0-Project-ZERO/zip/refs/heads/main",
-  "releaseNotes": "Adds PC left-click light knife slash and right-click heavy knife slash with LAN player-action synchronization."
+  "releaseNotes": "Adds automatic LAN heartbeat detection and an offline singleplayer fallback when the server connection is lost."
 }
