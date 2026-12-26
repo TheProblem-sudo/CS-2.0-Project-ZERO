@@ -54,6 +54,20 @@ function websocketFrame(data) {
 }
 function sendTo(client,data){if(client&&!client.destroyed)client.write(websocketFrame(data));}
 function broadcast(data,except){const frame=websocketFrame(data);for(const client of clients)if(client!==except&&!client.destroyed)client.write(frame);}
+function cleanCameraSettings(input){
+  const defaults={FPV:{position:{x:0,y:0,z:0},rotation:{x:0,y:0,z:0},fov:75},TPV:{position:{x:0,y:1,z:4.5},rotation:{x:0,y:0,z:0},fov:75}};
+  const result={};
+  for(const mode of ['FPV','TPV']){
+    const source=input&&input[mode]||{},base=defaults[mode],out={position:{},rotation:{},fov:Number.isFinite(source.fov)?Math.max(45,Math.min(110,source.fov)):base.fov};
+    for(const axis of ['x','y','z']){
+      const pos=source.position&&source.position[axis],rot=source.rotation&&source.rotation[axis];
+      out.position[axis]=Number.isFinite(pos)?Math.max(-8,Math.min(8,pos)):base.position[axis];
+      out.rotation[axis]=Number.isFinite(rot)?Math.max(-180,Math.min(180,rot)):base.rotation[axis];
+    }
+    result[mode]=out;
+  }
+  return result;
+}
 function handleWebSocket(req, socket) {
   const key = req.headers['sec-websocket-key'];
   if (!key || req.headers.upgrade?.toLowerCase() !== 'websocket') { socket.destroy(); return; }
@@ -84,9 +98,9 @@ function handleWebSocket(req, socket) {
           if(message.type==='join'&&!socket.playerId){
             const id='pz-'+(nextPlayerId++),team=message.team==='CT'?'CT':'TT';
             socket.playerId=id;
-            const state={x:0,y:0,z:0,yaw:0,pitch:0,moving:false,jumping:false};
-            players.set(id,{id,team,state});
-            sendTo(socket,{type:'welcome',id,players:Array.from(players.values()).filter(p=>p.id!==id)});
+            const state={x:0,y:0,z:0,yaw:0,pitch:0,moving:false,jumping:false},cameraSettings=cleanCameraSettings(message.cameraSettings);
+            players.set(id,{id,team,state,cameraSettings});
+            sendTo(socket,{type:'welcome',id,cameraSettings,players:Array.from(players.values()).filter(p=>p.id!==id)});
             broadcast({type:'player-joined',player:{id,team,state}},socket);
             broadcast({type:'server-status',players:clients.size});
           }else if(message.type==='player-state'&&socket.playerId){
@@ -95,6 +109,9 @@ function handleWebSocket(req, socket) {
               p.state={x:Math.max(-24,Math.min(24,v.x)),y:Math.max(0,Math.min(12,v.y)),z:Math.max(-24,Math.min(24,v.z)),yaw:Math.max(-Math.PI*100,Math.min(Math.PI*100,v.yaw)),pitch:Math.max(-1.5,Math.min(1.5,v.pitch)),moving:!!v.moving,jumping:!!v.jumping};
               broadcast({type:'player-state',id:p.id,state:p.state},socket);
             }
+          }else if(message.type==='camera-settings'&&socket.playerId){
+            const p=players.get(socket.playerId);
+            if(p){p.cameraSettings=cleanCameraSettings(message.settings);broadcast({type:'camera-settings',id:p.id,settings:p.cameraSettings});}
           }else if(message.type==='player-action'&&socket.playerId){
             const action=String(message.action||'');
             if(players.has(socket.playerId)&&['light_slash','light_backstab','heavy_slash','heavy_backstab'].includes(action))
