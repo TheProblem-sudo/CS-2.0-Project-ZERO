@@ -12,12 +12,46 @@ window.ProjectZeroModules.createCamera=function(T,host){
   const airWishSpeed=46/WORLD_SCALE;
   const velocity={x:0,y:0,z:0},input={forward:0,right:0,jump:false};
   let yaw=0,pitch=0,grounded=true,jumpBuffer=0;
+  const cameraProfiles={
+    FPV:{position:{x:0,y:0,z:0},rotation:{x:0,y:0,z:0},fov:75},
+    TPV:{position:{x:0,y:1,z:4.5},rotation:{x:0,y:0,z:0},fov:75}
+  };
+  let cameraMode='FPV';
+  function cleanProfile(value,mode){
+    const base=cameraProfiles[mode],p=value||{};
+    const clean={position:{},rotation:{},fov:Math.max(45,Math.min(110,Number(p.fov)||base.fov))};
+    for(const axis of ['x','y','z']){
+      clean.position[axis]=Math.max(-8,Math.min(8,Number(p.position?.[axis])||0));
+      clean.rotation[axis]=Math.max(-180,Math.min(180,Number(p.rotation?.[axis])||0));
+    }
+    return clean;
+  }
+  function setCameraProfile(mode,profile){
+    mode=mode==='TPV'?'TPV':'FPV';cameraProfiles[mode]=cleanProfile(profile,mode);update();
+  }
+  function getCameraProfiles(){return JSON.parse(JSON.stringify(cameraProfiles))}
+  function setCameraMode(mode){cameraMode=mode==='TPV'?'TPV':'FPV';update()}
+  function getCameraMode(){return cameraMode}
+  function rotateLocalOffset(x,y,z){
+    const c=Math.cos(yaw),s=Math.sin(yaw);
+    return{x:x*c+z*s,y,z:-x*s+z*c};
+  }
   const jumpBufferTime=.10;
   function update(){
     pitch=Math.max(-1.35,Math.min(1.35,pitch));
-    camera.position.set(player.x,player.y+eyeHeight,player.z);
-    camera.rotation.order='YXZ';
-    camera.rotation.set(pitch,yaw,0);
+    const profile=cameraProfiles[cameraMode],offset=rotateLocalOffset(profile.position.x,profile.position.y,profile.position.z);
+    camera.fov=profile.fov;camera.updateProjectionMatrix();
+    if(cameraMode==='FPV'){
+      camera.position.set(player.x+offset.x,player.y+eyeHeight+offset.y,player.z+offset.z);
+      camera.rotation.order='YXZ';
+      camera.rotation.set(pitch+profile.rotation.x*Math.PI/180,yaw+profile.rotation.y*Math.PI/180,profile.rotation.z*Math.PI/180);
+    }else{
+      camera.position.set(player.x+offset.x,player.y+eyeHeight+offset.y,player.z+offset.z);
+      camera.lookAt(player.x,player.y+eyeHeight*.82,player.z);
+      camera.rotateX(profile.rotation.x*Math.PI/180);
+      camera.rotateY(profile.rotation.y*Math.PI/180);
+      camera.rotateZ(profile.rotation.z*Math.PI/180);
+    }
   }
   function resize(renderer){
     const w=host.clientWidth||innerWidth,h=host.clientHeight||innerHeight;
@@ -102,6 +136,6 @@ window.ProjectZeroModules.createCamera=function(T,host){
     input.jump=false;jumpBuffer=0;update();
   }
   update();
-  return{camera,resize,rotate,setMovement,move,reset,getSpeedUnits,getNetworkState};
+  return{camera,resize,rotate,setMovement,move,reset,getSpeedUnits,getNetworkState,setCameraProfile,getCameraProfiles,setCameraMode,getCameraMode};
 };
 })();
