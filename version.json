@@ -1,5 +1,5 @@
 {
-  "version": "0.4.3",
+  "version": "0.4.4",
   "downloadUrl": "https://codeload.github.com/TheProblem-sudo/CS-2.0-Project-ZERO/zip/refs/heads/main",
-  "releaseNotes": "Adds LAN player pose synchronization, remote floating hands, and synchronized knife attack gestures."
+  "releaseNotes": "Improves LAN remote player arm pitch synchronization and multiplayer update packaging."
 }
