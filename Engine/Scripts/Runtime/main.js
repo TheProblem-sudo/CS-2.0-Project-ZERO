@@ -99,7 +99,7 @@ window.ProjectZero.start=function(team){
   scene.add(view.camera);
   view.resize(renderer);
   window.addEventListener('resize',()=>view.resize(renderer));
-  const controls=window.ProjectZeroModules.attachControls(renderer.domElement,view);
+  const controls=window.ProjectZeroModules.attachControls(renderer.domElement,view,{onAttack:kind=>{if(window.ProjectZeroAnimEdit&&typeof window.ProjectZeroAnimEdit.playAttack==='function')window.ProjectZeroAnimEdit.playAttack(kind,false)}});
   const weaponView=window.ProjectZeroModules.createViewmodel(T,view.camera,renderer.domElement,team,view,profiles=>{if(lanSocket&&lanSocket.readyState===WebSocket.OPEN)lanSocket.send(JSON.stringify({type:'camera-settings',settings:profiles}))});
   animEdit=window.ProjectZeroModules.createAnimEdit({team,viewmodel:weaponView});
   if(window.ProjectZeroAnimEdit&&typeof window.ProjectZeroAnimEdit.playAttack==='function'){const originalPlayAttack=window.ProjectZeroAnimEdit.playAttack;window.ProjectZeroAnimEdit.playAttack=function(kind,forceBackstab){const action=(kind==='heavy'?'heavy':'light')+(forceBackstab?'_backstab':'_slash');if(lanSocket&&lanSocket.readyState===WebSocket.OPEN)lanSocket.send(JSON.stringify({type:'player-action',action}));return originalPlayAttack(kind,forceBackstab)}}
