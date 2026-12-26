@@ -1,6 +1,38 @@
 (function(){
 'use strict';
 window.ProjectZeroModules=window.ProjectZeroModules||{};
+
+window.ProjectZeroModules.createLocalAvatar=function(T,scene,team){
+ const root=new T.Group();root.name='LOCAL_TPV_AVATAR';scene.add(root);
+ const material=color=>new T.MeshStandardMaterial({color,roughness:.86});
+ const uniform=material(team==='CT'?0x394b60:0x554237),pants=material(0x30343a),skin=material(0xb98568),boots=material(0x202329),vest=material(team==='CT'?0x52647a:0x66513d);
+ function part(parent,w,h,d,mat,x,y,z){const mesh=new T.Mesh(new T.BoxGeometry(w,h,d),mat);mesh.position.set(x,y,z);mesh.castShadow=true;mesh.receiveShadow=true;parent.add(mesh);return mesh}
+ part(root,.46,.62,.27,vest,0,1.08,0);
+ part(root,.3,.31,.29,skin,0,1.57,0);
+ const limbs=[];
+ for(const side of [-1,1]){
+  const thigh=new T.Group();thigh.position.set(side*.14,.78,0);root.add(thigh);part(thigh,.19,.43,.2,pants,0,-.21,0);
+  const calf=new T.Group();calf.position.set(0,-.42,0);thigh.add(calf);part(calf,.17,.38,.18,pants,0,-.19,0);
+  part(calf,.19,.12,.3,boots,0,-.39,-.035);
+  const upper=new T.Group();upper.position.set(side*.31,1.32,0);root.add(upper);part(upper,.17,.38,.18,uniform,0,-.19,0);
+  const fore=new T.Group();fore.position.set(0,-.36,0);upper.add(fore);part(fore,.15,.34,.16,uniform,0,-.17,-.005);
+  part(fore,.14,.12,.14,skin,0,-.39,-.005);
+  limbs.push({thigh,calf,upper,fore,side});
+ }
+ let phase=0;
+ function update(dt,state){
+  if(!state)return;
+  root.position.set(state.x||0,state.y||0,state.z||0);root.rotation.y=state.yaw||0;
+  phase+=Math.min(dt,.05)*(state.moving?9:2);
+  const swing=state.moving?Math.sin(phase)*.48:0;
+  const jump=state.jumping?.08:0;
+  for(const limb of limbs){limb.thigh.rotation.x=limb.side*swing;limb.calf.rotation.x=Math.max(0,-limb.side*swing)*.65;limb.upper.rotation.x=-limb.side*swing*.7-jump;limb.fore.rotation.x=Math.max(0,limb.side*swing)*.45}
+ }
+ function setVisible(value){root.visible=!!value}
+ function destroy(){scene.remove(root);root.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose()})}
+ setVisible(false);
+ return{root,update,setVisible,destroy};
+};
 window.ProjectZeroModules.createNetworkPlayers=function(T,scene){
  const players=new Map();
  function block(w,h,d,color){const m=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshStandardMaterial({color,roughness:.82}));m.castShadow=true;m.receiveShadow=true;return m}
