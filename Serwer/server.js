@@ -127,7 +127,7 @@ function handleWebSocket(req, socket) {
 const server = http.createServer((req,res) => {
   const url = new URL(req.url, 'http://localhost');
   if (req.method === 'OPTIONS') { res.writeHead(204, {'Access-Control-Allow-Origin':'*','Access-Control-Allow-Methods':'GET, OPTIONS','Access-Control-Allow-Headers':'Content-Type','Access-Control-Allow-Private-Network':'true'}); res.end(); return; }
-  if (url.pathname === '/api/info') return sendJson(res,200,{protocol:'project-zero-lan',name:NAME,port:PORT,players:clients.size,version:'0.4.5'});
+  if (url.pathname === '/api/info') return sendJson(res,200,{protocol:'project-zero-lan',name:NAME,port:PORT,players:clients.size,version:'0.4.6'});
   if (url.pathname === '/api/files') {
     const files=[]; listFiles(ROOT,'',files);
     return sendJson(res,200,{files});
