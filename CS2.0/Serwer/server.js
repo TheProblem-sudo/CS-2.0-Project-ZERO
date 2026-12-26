@@ -103,7 +103,7 @@ function handleWebSocket(req, socket) {
             sendTo(socket,{type:'welcome',id,cameraSettings,players:Array.from(players.values()).filter(p=>p.id!==id)});
             broadcast({type:'player-joined',player:{id,team,state}},socket);
             broadcast({type:'server-status',players:clients.size});
-          }else if(message.type==='player-state'&&socket.playerId){
+          }else if(message.type==='ping'){sendTo(socket,{type:'pong',time:Date.now()});}else if(message.type==='player-state'&&socket.playerId){
             const p=players.get(socket.playerId),v=message.state;
             if(p&&v&&[v.x,v.y,v.z,v.yaw,v.pitch].every(Number.isFinite)){
               p.state={x:Math.max(-24,Math.min(24,v.x)),y:Math.max(0,Math.min(12,v.y)),z:Math.max(-24,Math.min(24,v.z)),yaw:Math.max(-Math.PI*100,Math.min(Math.PI*100,v.yaw)),pitch:Math.max(-1.5,Math.min(1.5,v.pitch)),moving:!!v.moving,jumping:!!v.jumping};
