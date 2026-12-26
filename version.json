@@ -1,5 +1,5 @@
 {
-  "version": "0.4.6",
+  "version": "0.4.7",
   "downloadUrl": "https://codeload.github.com/TheProblem-sudo/CS-2.0-Project-ZERO/zip/refs/heads/main",
-  "releaseNotes": "Adds FPV and TPV camera editing, a third-person follow camera, local 12-part avatar, and LAN camera profile synchronization."
+  "releaseNotes": "Adds PC left-click light knife slash and right-click heavy knife slash with LAN player-action synchronization."
 }
