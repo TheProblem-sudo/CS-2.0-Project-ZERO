@@ -1,5 +1,6 @@
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
+try { [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12 } catch {}
 
 $Repo = 'TheProblem-sudo/CS-2.0-Project-ZERO'
 $RawBase = "https://raw.githubusercontent.com/$Repo/main"
@@ -51,7 +52,9 @@ function Install-GameVersion($Manifest) {
         if (Test-Path $targetPath) { Remove-Item -LiteralPath $targetPath -Recurse -Force }
         Move-Item -LiteralPath $gameRoot.FullName -Destination $targetPath
         if ($oldConfig) {
-            Set-Content -LiteralPath (Join-Path $targetPath 'Serwer\config.json') -Value $oldConfig -Encoding UTF8
+            $configPath = Join-Path $targetPath 'Serwer\config.json'
+            $utf8NoBom = New-Object System.Text.UTF8Encoding -ArgumentList $false
+            [System.IO.File]::WriteAllText($configPath, $oldConfig, $utf8NoBom)
         }
         Set-Content -LiteralPath $ActiveVersionFile -Value $version -Encoding ASCII
         Write-Host "PROJECT ZERO v$version installed." -ForegroundColor Green
