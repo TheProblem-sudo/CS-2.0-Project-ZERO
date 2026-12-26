@@ -1,5 +1,5 @@
 {
-  "version": "0.4.4",
+  "version": "0.4.5",
   "downloadUrl": "https://codeload.github.com/TheProblem-sudo/CS-2.0-Project-ZERO/zip/refs/heads/main",
-  "releaseNotes": "Improves LAN remote player arm pitch synchronization and multiplayer update packaging."
+  "releaseNotes": "Adds editable FPV and TPV camera profiles in Viewmodel Editor with LAN server synchronization."
 }
