@@ -55,7 +55,7 @@ body.game-running .lan-panel[hidden]{display:none}.lan-panel-head{display:flex;a
 .lan-section-label{margin-top:13px;color:#d4a638;font-size:8px;font-weight:950;letter-spacing:1.6px}.lan-server-info{width:100%;padding:11px;border:1px solid #536273;border-radius:4px;background:#202a35;color:#f2f3f5;text-align:left;line-height:1.5;cursor:pointer}.lan-server-info[hidden]{display:none}
 
 /* FPV / TPV camera editor tabs */
-.vm-camera-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:10px 0 8px}
+.vm-camera-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:10px 0 8px}
 .vm-camera-tabs button,.vm-camera-reset{min-height:34px;border:1px solid #46515e;background:#27313c;color:#fff;font-size:10px;font-weight:900;letter-spacing:1px}
 .vm-camera-tabs button.active{background:#d4a638;border-color:#d4a638;color:#17191d}
 .vm-camera-panel[hidden],[data-tab-panel][hidden]{display:none}
