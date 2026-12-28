@@ -64,3 +64,15 @@ body.game-running .lan-panel[hidden]{display:none}.lan-panel-head{display:flex;a
 .vm-camera-row input[type=range]{width:100%;min-width:0;accent-color:#d4a638}
 .vm-camera-row input[type=number]{width:58px;min-width:0;padding:5px 3px;border:1px solid #46515e;border-radius:3px;background:#202a35;color:#fff;font:10px ui-monospace,monospace}
 .vm-camera-reset{width:100%;margin-top:10px;background:#202a35}
+
+
+/* Third-person model editor */
+.tpv-editor-team{display:grid;grid-template-columns:1fr 1.4fr;gap:7px;margin:9px 0}
+.tpv-editor-team label{display:grid;gap:5px;color:#aab5c1;font-size:9px;font-weight:900;letter-spacing:1px}
+.tpv-editor-team select{width:100%;min-width:0;min-height:36px;padding:6px;border:1px solid #46515e;border-radius:3px;background:#202a35;color:#f2f5f8;font-size:10px;font-weight:900}
+.tpv-editor-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:8px 0}
+.tpv-editor-modes button{min-height:34px;padding:6px;border:1px solid #46515e;background:#27313c;color:#fff;font-size:9px;font-weight:900;letter-spacing:.7px}
+.tpv-editor-modes button.active{background:#d4a638;border-color:#d4a638;color:#17191d}
+.tpv-editor-actions{grid-template-columns:1fr 1fr}
+.tpv-editor-actions button:last-child{background:#d4a638;border-color:#d4a638;color:#17191d}
+@media(max-width:600px){.tpv-editor-team{grid-template-columns:1fr 1.3fr}}
