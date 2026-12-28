@@ -100,8 +100,8 @@ function buildAgent(T,team,name){
   const knee=new T.Group();knee.position.set(0,-.42,0);hip.add(knee);
   box(knee,.18,.39,.19,M.pants,0,-.19,0);
   if(team==='CT')box(knee,.19,.13,.055,M.plate,0,-.07,-.11);
-  box(knee,.205,.13,.34,M.boot,0,-.405,-.055);
-  if(team==='TT')box(knee,.11,.05,.20,M.cloth2,0,-.46,-.20);
+  box(knee,.205,.13,.34,M.boot,0,-.305,-.055);
+  if(team==='TT')box(knee,.11,.05,.20,M.cloth2,0,-.36,-.20);
   limbs.push({hip,knee,side,leg:true});
  }
  if(team==='TT'){
