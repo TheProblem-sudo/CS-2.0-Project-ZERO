@@ -1,5 +1,5 @@
 {
-  "version": "0.4.10",
+  "version": "0.4.11",
   "downloadUrl": "https://codeload.github.com/TheProblem-sudo/CS-2.0-Project-ZERO/zip/refs/heads/main",
-  "releaseNotes": "Fixes the TT first-person knife and hand orientation preset."
+  "releaseNotes": "Adds separate CT and TT third-person model editing with multiplayer synchronization."
 }
