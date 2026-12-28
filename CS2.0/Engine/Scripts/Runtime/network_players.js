@@ -82,7 +82,7 @@ window.ProjectZeroModules.createLocalAvatar=function(T,scene,team){
    else{const label=limb.side>0?'right':'left';limb.shoulder.rotation.x=(Number((currentSettings[label+'UpperArm']||{}).rotation?.x)||0)-limb.side*swing*.7-jump;limb.elbow.rotation.x=(Number((currentSettings[label+'Forearm']||{}).rotation?.x)||0)+Math.max(0,limb.side*swing)*.4}
   }
  }
- function setVisible(value){root.visible=!!value}
+ function setVisible(value){root.visible=true;const renderBody=!!value;for(const material of agent.materials){if(material)material.colorWrite=renderBody}}
  function destroy(){disposeAgent(agent,scene)}
  function getEditableObjects(){return agent.editable}
  function setTeam(nextTeam){
