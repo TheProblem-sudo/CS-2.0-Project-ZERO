@@ -98,7 +98,7 @@ function handleWebSocket(req, socket) {
           if(message.type==='join'&&!socket.playerId){
             const id='pz-'+(nextPlayerId++),team=message.team==='CT'?'CT':'TT';
             socket.playerId=id;
-            const state={x:0,y:0,z:0,yaw:0,pitch:0,moving:false,jumping:false},cameraSettings=cleanCameraSettings(message.cameraSettings);
+            const state={x:0,y:0,z:team==='CT'?3:-3,yaw:team==='CT'?0:Math.PI,pitch:0,moving:false,jumping:false},cameraSettings=cleanCameraSettings(message.cameraSettings);
             players.set(id,{id,team,state,cameraSettings});
             sendTo(socket,{type:'welcome',id,cameraSettings,players:Array.from(players.values()).filter(p=>p.id!==id)});
             broadcast({type:'player-joined',player:{id,team,state}},socket);
