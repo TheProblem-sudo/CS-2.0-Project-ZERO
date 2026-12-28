@@ -6,7 +6,7 @@ function buildAgent(T,team,name){
  team=team==='CT'?'CT':'TT';
  const root=new T.Group();root.name=name||('AGENT_'+team);
  const mat=color=>new T.MeshStandardMaterial({color,roughness:.9});
- const M=team==='CT'?{shirt:mat(0x40536d),shirt2:mat(0x34445b),pants:mat(0x303d50),skin:mat(0xc08d76),boots:mat(0x202a39),detail:mat(0x65768a),headwear:mat(0x28394d)}:{shirt:mat(0x45483d),shirt2:mat(0x34372f),pants:mat(0x34352e),skin:mat(0xc08d76),boots:mat(0x252721),detail:mat(0x66614b),headwear:mat(0x292c27)};
+ const M=team==='CT'?{shirt:mat(0x40536d),shirt2:mat(0x34445b),pants:mat(0x303d50),skin:mat(0xc08d76),boots:mat(0x202a39),detail:mat(0x65768a),headwear:mat(0x28394d),blade:mat(0xaeb8c2),knifeGuard:mat(0x343a42),knifeGrip:mat(0x292f37)}:{shirt:mat(0x45483d),shirt2:mat(0x34372f),pants:mat(0x34352e),skin:mat(0xc08d76),boots:mat(0x252721),detail:mat(0x66614b),headwear:mat(0x292c27),blade:mat(0xaeb8c2),knifeGuard:mat(0x343a42),knifeGrip:mat(0x292f37)};
  function block(parent,w,h,d,material,x,y,z){const mesh=new T.Mesh(new T.BoxGeometry(w,h,d),material);mesh.position.set(x,y,z);mesh.castShadow=true;mesh.receiveShadow=true;parent.add(mesh);return mesh}
  const isCT=team==='CT',shoulderWidth=isCT?.34:.31,torsoWidth=isCT?.50:.46;
  const torso=new T.Group();torso.position.y=1.10;root.add(torso);
@@ -30,9 +30,9 @@ function buildAgent(T,team,name){
   editable[label+'UpperArm']=shoulder;editable[label+'Forearm']=elbow;editable[label+'Hand']=hand;
   if(side>0){
    const knife=new T.Group();knife.name='TPV_KNIFE';knife.position.set(.025,-.025,-.115);hand.add(knife);knife.userData.basePosition=knife.position.clone();
-   block(knife,.045,.28,.035,mat(0xaeb8c2),0,.155,-.012);
-   block(knife,.12,.035,.05,mat(0x343a42),0,.012,0);
-   block(knife,.055,.12,.045,mat(0x292f37),0,-.065,0);
+   block(knife,.045,.28,.035,M.blade,0,.155,-.012);
+   block(knife,.12,.035,.05,M.knifeGuard,0,.012,0);
+   block(knife,.055,.12,.045,M.knifeGrip,0,-.065,0);
    editable.knife=knife;
   }
   limbs.push({shoulder,elbow,hand,side});
