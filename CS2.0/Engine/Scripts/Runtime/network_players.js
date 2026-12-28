@@ -83,7 +83,7 @@ window.ProjectZeroModules.createLocalAvatar=function(T,scene,team){
  function setTeam(nextTeam){
   nextTeam=nextTeam==='CT'?'CT':'TT';if(nextTeam===team)return;
   const next=buildAgent(T,nextTeam,'LOCAL_TPV_AVATAR');
-  agent.materials.forEach(m=>m.dispose());
+  root.traverse(o=>{if(o.geometry)o.geometry.dispose()});agent.materials.forEach(m=>m.dispose());
   root.clear();
   while(next.root.children.length){const child=next.root.children[0];next.root.remove(child);root.add(child)}
   agent=next;agent.root=root;team=nextTeam;applySettings(currentSettings);
