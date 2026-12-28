@@ -1,7 +1,7 @@
 (function(){
 'use strict';
 window.ProjectZeroModules=window.ProjectZeroModules||{};
-window.ProjectZeroModules.createCamera=function(T,host){
+window.ProjectZeroModules.createCamera=function(T,host,team){
   const camera=new T.PerspectiveCamera(75,1,.05,180);
   const player={x:0,y:0,z:0};
   const WORLD_SCALE=300/7.4;
@@ -13,7 +13,7 @@ window.ProjectZeroModules.createCamera=function(T,host){
   const velocity={x:0,y:0,z:0},input={forward:0,right:0,jump:false};
   let yaw=0,pitch=0,grounded=true,jumpBuffer=0;
   // Team spawn points keep opponents from spawning inside one another.
-  if(window.ProjectZeroTeam==='CT'){player.z=3;yaw=0;}else{player.z=-3;yaw=Math.PI;}
+  if(team==='CT'){player.z=3;yaw=0;}else{player.z=-3;yaw=Math.PI;}
   const cameraProfiles={
     FPV:{position:{x:0,y:0,z:0},rotation:{x:0,y:0,z:0},fov:75},
     TPV:{position:{x:0,y:1,z:4.5},rotation:{x:0,y:0,z:0},fov:75}
