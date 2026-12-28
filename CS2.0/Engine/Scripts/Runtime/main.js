@@ -115,7 +115,7 @@ window.ProjectZero.start=function(team){
   renderer.shadowMap.type=T.PCFSoftShadowMap;
   renderer.outputColorSpace=T.SRGBColorSpace;
   host.appendChild(renderer.domElement);
-  const view=window.ProjectZeroModules.createCamera(T,host);viewController=view;
+  const view=window.ProjectZeroModules.createCamera(T,host,team);viewController=view;
   scene.add(view.camera);
   view.resize(renderer);
   window.addEventListener('resize',()=>view.resize(renderer));
