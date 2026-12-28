@@ -1,5 +1,5 @@
 {
-  "version": "0.4.9",
+  "version": "0.4.10",
   "downloadUrl": "https://codeload.github.com/TheProblem-sudo/CS-2.0-Project-ZERO/zip/refs/heads/main",
-  "releaseNotes": "Refreshes the dedicated LAN server installation with the latest game files, including separated CT/TT spawns and multiplayer player models."
+  "releaseNotes": "Fixes the TT first-person knife and hand orientation preset."
 }
