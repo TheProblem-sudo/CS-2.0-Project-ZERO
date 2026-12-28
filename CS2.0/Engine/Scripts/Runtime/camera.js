@@ -12,6 +12,8 @@ window.ProjectZeroModules.createCamera=function(T,host){
   const airWishSpeed=46/WORLD_SCALE;
   const velocity={x:0,y:0,z:0},input={forward:0,right:0,jump:false};
   let yaw=0,pitch=0,grounded=true,jumpBuffer=0;
+  // Team spawn points keep opponents from spawning inside one another.
+  if(window.ProjectZeroTeam==='CT'){player.z=3;yaw=0;}else{player.z=-3;yaw=Math.PI;}
   const cameraProfiles={
     FPV:{position:{x:0,y:0,z:0},rotation:{x:0,y:0,z:0},fov:75},
     TPV:{position:{x:0,y:1,z:4.5},rotation:{x:0,y:0,z:0},fov:75}
@@ -36,7 +38,7 @@ window.ProjectZeroModules.createCamera=function(T,host){
     const c=Math.cos(yaw),s=Math.sin(yaw);
     return{x:x*c+z*s,y,z:-x*s+z*c};
   }
-  const jumpBufferTime=.10;
+  const jumpBufferTime=.16;
   function update(){
     pitch=Math.max(-1.35,Math.min(1.35,pitch));
     const profile=cameraProfiles[cameraMode],offset=rotateLocalOffset(profile.position.x,profile.position.y,profile.position.z);
