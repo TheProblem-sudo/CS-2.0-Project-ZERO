@@ -55,7 +55,7 @@ function disposeAgent(agent,scene){
 }
 
 window.ProjectZeroModules.createLocalAvatar=function(T,scene,team){
- const agent=buildAgent(T,team,'LOCAL_TPV_AVATAR'),root=agent.root;scene.add(root);
+ let agent=buildAgent(T,team,'LOCAL_TPV_AVATAR');const root=agent.root;scene.add(root);
  let phase=0,currentSettings={};
  function applySettings(settings){
   currentSettings=settings&&typeof settings==='object'?settings:{};
@@ -80,8 +80,16 @@ window.ProjectZeroModules.createLocalAvatar=function(T,scene,team){
  function setVisible(value){root.visible=!!value}
  function destroy(){disposeAgent(agent,scene)}
  function getEditableObjects(){return agent.editable}
+ function setTeam(nextTeam){
+  nextTeam=nextTeam==='CT'?'CT':'TT';if(nextTeam===team)return;
+  const next=buildAgent(T,nextTeam,'LOCAL_TPV_AVATAR');
+  agent.materials.forEach(m=>m.dispose());
+  root.clear();
+  while(next.root.children.length){const child=next.root.children[0];next.root.remove(child);root.add(child)}
+  agent=next;agent.root=root;team=nextTeam;applySettings(currentSettings);
+ }
  setVisible(false);
- return{root,update,setVisible,destroy,applySettings,getEditableObjects};
+ return{root,update,setVisible,destroy,applySettings,getEditableObjects,setTeam};
 };
 
 window.ProjectZeroModules.createNetworkPlayers=function(T,scene){
