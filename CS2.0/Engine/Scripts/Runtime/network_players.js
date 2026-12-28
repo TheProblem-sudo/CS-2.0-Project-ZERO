@@ -131,7 +131,7 @@ window.ProjectZeroModules.createNetworkPlayers=function(T,scene){
    const attack=now<p.attackUntil?Math.sin((1-(p.attackUntil-now)/440)*Math.PI)*.65:0;
    for(const limb of p.agent.limbs){
     if(limb.leg){limb.hip.rotation.x=limb.side*swing;limb.knee.rotation.x=Math.max(0,-limb.side*swing)*.65}
-    else{limb.shoulder.rotation.x=-limb.side*swing*.7-jump+(limb.side>0?-attack:0);limb.elbow.rotation.x=Math.max(0,limb.side*swing)*.4+attack*.35}
+    else{const label=limb.side>0?'right':'left';limb.shoulder.rotation.x=(Number((p.tpvSettings[label+'UpperArm']||{}).rotation?.x)||0)-limb.side*swing*.7-jump+(limb.side>0?-attack:0);limb.elbow.rotation.x=(Number((p.tpvSettings[label+'Forearm']||{}).rotation?.x)||0)+Math.max(0,limb.side*swing)*.4+attack*.35}
    }
   }
  }
