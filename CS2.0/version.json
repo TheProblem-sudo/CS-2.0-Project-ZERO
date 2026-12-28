@@ -1,5 +1,5 @@
 {
-  "version": "0.4.11",
+  "version": "0.4.12",
   "downloadUrl": "https://codeload.github.com/TheProblem-sudo/CS-2.0-Project-ZERO/zip/refs/heads/main",
-  "releaseNotes": "Adds CT/TT third-person model editing, team-specific player-view knives, and multiplayer synchronization."
+  "releaseNotes": "Adds visible first-person legs and dedicated shadow-depth rendering for the local player model."
 }
