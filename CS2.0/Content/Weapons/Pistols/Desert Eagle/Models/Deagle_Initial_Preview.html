@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>PROJECT ZERO · Desert Eagle · Initial Model</title>
+<style>
+:root{color-scheme:dark;--bg:#090d13;--panel:#111a25;--line:#263648;--muted:#91a2b5;--text:#e8eef5;--accent:#d2a96c}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font:14px/1.4 system-ui,Segoe UI,Arial}
+#view{position:fixed;inset:0}canvas{display:block;width:100%;height:100%}
+.top{position:fixed;left:18px;top:16px;z-index:2;pointer-events:none}.eyebrow{font-size:10px;letter-spacing:.22em;color:var(--accent);font-weight:700}.name{font-size:23px;font-weight:750;letter-spacing:.02em;margin-top:3px}.sub{color:var(--muted);font-size:12px;margin-top:2px}
+.panel{position:fixed;right:16px;top:16px;z-index:3;width:min(230px,48vw);padding:13px;background:#0d1520dc;border:1px solid var(--line);border-radius:10px;backdrop-filter:blur(12px)}
+.panel h2{font-size:10px;letter-spacing:.16em;color:var(--muted);margin:0 0 10px}.buttons{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+button{border:1px solid #30445a;background:#172332;color:var(--text);border-radius:6px;padding:8px 6px;font:600 11px system-ui;cursor:pointer}button:active{background:#263b51}button.active{border-color:var(--accent);color:var(--accent)}
+.note{position:fixed;left:18px;bottom:16px;color:#a8b7c7;font-size:11px;z-index:2;text-shadow:0 1px 5px #000}.status{position:fixed;right:16px;bottom:16px;color:#8192a5;font-size:10px;letter-spacing:.1em;z-index:2}
+@media(max-width:600px){.top{left:12px;top:12px}.name{font-size:19px}.panel{top:auto;bottom:48px;right:10px;width:150px;padding:9px}.buttons{grid-template-columns:1fr 1fr}.note{left:12px;bottom:12px;max-width:48%;font-size:10px}.status{display:none}}
+</style>
+</head>
+<body>
+<div id="view"></div>
+<header class="top"><div class="eyebrow">PROJECT ZERO / WEAPON LAB</div><div class="name">DESERT EAGLE</div><div class="sub">Initial blockout · Mark XIX inspired · v0.1</div></header>
+<aside class="panel"><h2>VIEW CONTROLS</h2><div class="buttons">
+<button id="front" class="active">SIDE</button><button id="threeq">3/4 VIEW</button><button id="rear">REAR</button><button id="reset">RESET</button>
+</div></aside>
+<div class="note">Drag to rotate · Pinch / scroll to zoom</div><div class="status">PROTOTYPE MODEL · NOT YET GAME-INTEGRATED</div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
+const host=document.querySelector('#view');
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x090d13);
+scene.fog=new THREE.Fog(0x090d13,9,22);
+const camera=new THREE.PerspectiveCamera(36,innerWidth/innerHeight,.1,100);camera.position.set(0.35,2.1,7.8);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;host.appendChild(renderer.domElement);
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.07;controls.target.set(0,.35,0);controls.minDistance=4;controls.maxDistance=12;controls.maxPolarAngle=Math.PI*.82;
+scene.add(new THREE.HemisphereLight(0xb9d2ee,0x20232b,2.0));
+const key=new THREE.DirectionalLight(0xffe3bd,3.2);key.position.set(-3,6,5);scene.add(key);
+const rim=new THREE.DirectionalLight(0x6d9acb,2.3);rim.position.set(4,3,-5);scene.add(rim);
+const fill=new THREE.PointLight(0xd4e2f5,22,12);fill.position.set(1,1,4);scene.add(fill);
+const mat=(color,metalness=0,roughness=.5)=>new THREE.MeshStandardMaterial({color,metalness,roughness});
+const steel=mat(0x8c9298,.82,.27),darkSteel=mat(0x343b43,.78,.32),frameMat=mat(0x555d66,.68,.34),black=mat(0x171b20,.18,.62),gripMat=mat(0x24282d,.05,.82),rubber=mat(0x101419,0,.92),gold=mat(0xb58a4d,.7,.3);
+const gun=new THREE.Group();scene.add(gun);
+function box(parent,name,size,pos,material,rot=[0,0,0]){const m=new THREE.Mesh(new THREE.BoxGeometry(...size),material);m.name=name;m.position.set(...pos);m.rotation.set(...rot);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
+function cyl(parent,name,r1,r2,len,pos,material,axis='x',segments=16){const m=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,len,segments),material);m.name=name;m.position.set(...pos);if(axis==='x')m.rotation.z=Math.PI/2;if(axis==='z')m.rotation.x=Math.PI/2;m.castShadow=true;parent.add(m);return m}
+function line(parent,a,b,r,material){const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),d=new THREE.Vector3().subVectors(B,A);const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,d.length(),8),material);m.position.copy(A).add(B).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());parent.add(m);return m}
+// Main slide: barrel points to -X, grip hangs downward at the rear.
+box(gun,'slide-main',[3.55,.48,.48],[-.18,.62,0],steel);
+box(gun,'slide-upper-flat',[2.9,.12,.43],[-.28,.91,0],darkSteel);
+box(gun,'frame-dust-cover',[2.35,.2,.43],[-.08,.22,0],frameMat);
+box(gun,'front-slide-face',[.16,.5,.5],[-1.96,.62,0],darkSteel);
+cyl(gun,'muzzle-crown',.145,.145,.025,[-2.05,.64,0],black,'x',24);
+cyl(gun,'inner-bore',.082,.082,.028,[-2.069,.64,0],darkSteel,'x',24);
+cyl(gun,'barrel',.12,.12,2.1,[-.95,.65,0],darkSteel,'x',20);
+box(gun,'ejection-port',[.9,.045,.30],[-.35,.89,.0],black);
+box(gun,'ejection-port-inner',[.68,.018,.22],[-.35,.916,0],darkSteel);
+box(gun,'rear-slide-serration-base',[.5,.04,.5],[1.35,.64,0],darkSteel);
+for(let i=0;i<7;i++){const x=1.16+i*.075;box(gun,'rear-serration-'+i,[.035,.34,.505],[x,.64,0],black,[0,0,-.08]);}
+box(gun,'front-sight',[.12,.13,.18],[-1.55,.94,0],darkSteel);box(gun,'front-sight-inlay',[.035,.035,.19],[-1.55,1.015,0],gold);
+box(gun,'rear-sight',[.2,.15,.23],[1.47,.96,0],darkSteel);box(gun,'rear-sight-notch',[.12,.055,.12],[1.47,1.045,0],black);
+box(gun,'frame-core',[2.65,.24,.46],[-.02,.16,0],frameMat);
+box(gun,'trigger-guard-top',[.52,.10,.38],[.53,-.01,0],darkSteel);
+box(gun,'trigger-guard-front',[.10,.36,.38],[.77,-.18,0],darkSteel);
+box(gun,'trigger-guard-bottom',[.52,.09,.38],[.53,-.36,0],darkSteel);
+box(gun,'trigger-guard-rear',[.09,.35,.38],[.29,-.18,0],darkSteel);
+box(gun,'trigger',[.22,.055,.07],[.48,-.12,.02],gold,[0,0,-.45]);
+// Angled grip, with separate side panels and simple checkering.
+const grip=new THREE.Group();grip.position.set(1.02,.06,0);grip.rotation.z=-.22;gun.add(grip);
+box(grip,'grip-core',[.67,1.32,.42],[.12,-.66,0],black);
+box(grip,'grip-side-left',[.62,1.18,.055],[.12,-.67,.235],gripMat,[0,0,-.03]);
+box(grip,'grip-side-right',[.62,1.18,.055],[.12,-.67,-.235],gripMat,[0,0,-.03]);
+box(grip,'grip-backstrap',[.18,1.18,.48],[.43,-.66,0],darkSteel);
+box(grip,'grip-base',[.73,.12,.48],[.12,-1.34,0],darkSteel);
+for(let i=0;i<8;i++){const y=-.25-i*.13;box(grip,'grip-check-left-'+i,[.48,.018,.018],[.10,y,.268],rubber,[0,0,-.03]);box(grip,'grip-check-right-'+i,[.48,.018,.018],[.10,y,-.268],rubber,[0,0,-.03]);}
+box(grip,'grip-medallion',[.16,.16,.025],[.12,-.67,.27],gold);
+box(grip,'grip-medallion-core',[.095,.095,.03],[.12,-.67,.29],black);
+box(gun,'magazine-floorplate',[.48,.08,.32],[.95,-.64,0],darkSteel);
+// Visible small pins and controls on both sides.
+cyl(gun,'slide-stop-pin',.07,.07,.035,[.45,.18,.25],gold,'z',12);
+cyl(gun,'safety-pin',.055,.055,.035,[1.15,.42,.25],darkSteel,'z',12);
+cyl(gun,'hammer-pin',.075,.075,.035,[1.53,.28,.25],darkSteel,'z',12);
+box(gun,'left-frame-panel',[.56,.12,.025],[.9,.12,.247],black);
+box(gun,'right-frame-panel',[.56,.12,.025],[.9,.12,-.247],black);
+gun.position.y=.12;
+// Ground / studio grid.
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(200,200),mat(0x101720,.1,.88));floor.rotation.x=-Math.PI/2;floor.position.y=-1.52;scene.add(floor);
+const grid=new THREE.GridHelper(30,60,0x344354,0x1b2835);grid.position.y=-1.515;scene.add(grid);
+function setView(which){const p={front:[0.15,1.35,8],threeq:[4.8,2.7,6],rear:[0,1.25,-8]}[which];camera.position.set(...p);controls.target.set(0,.2,0);controls.update();document.querySelectorAll('button').forEach(b=>b.classList.remove('active'));document.getElementById(which)?.classList.add('active')}
+document.getElementById('front').onclick=()=>setView('front');document.getElementById('threeq').onclick=()=>setView('threeq');document.getElementById('rear').onclick=()=>setView('rear');document.getElementById('reset').onclick=()=>{setView('front');gun.rotation.set(0,0,0)};
+function resize(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)}addEventListener('resize',resize);
+function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera)}animate();
+</script>
+</body>
+</html>
