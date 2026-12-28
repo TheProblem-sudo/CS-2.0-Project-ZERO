@@ -18,14 +18,24 @@ function buildAgent(T,team,name){
  block(head,.31,.34,.29,M.skin,0,0,0);
  if(isCT)block(head,.34,.09,.32,M.headwear,0,.19,0);
  else{block(head,.35,.37,.31,M.headwear,0,.015,.045);block(head,.27,.25,.025,M.skin,0,-.045,-.125)}
- const limbs=[];
+ const limbs=[],editable={};
  for(const side of [-1,1]){
-  const shoulder=new T.Group();shoulder.position.set(side*shoulderWidth,1.34,0);root.add(shoulder);
+  const label=side>0?'right':'left';
+  const shoulder=new T.Group();shoulder.position.set(side*shoulderWidth,1.34,0);root.add(shoulder);shoulder.userData.basePosition=shoulder.position.clone();
   block(shoulder,.19,.39,.22,M.shirt,0,-.18,0);
-  const elbow=new T.Group();elbow.position.set(0,-.36,0);shoulder.add(elbow);
+  const elbow=new T.Group();elbow.position.set(0,-.36,0);shoulder.add(elbow);elbow.userData.basePosition=elbow.position.clone();
   block(elbow,.17,.34,.20,M.shirt2,0,-.16,0);
-  block(elbow,.17,.11,.20,M.skin,0,-.385,-.005);
-  limbs.push({shoulder,elbow,side});
+  const hand=new T.Group();hand.position.set(0,-.36,0);elbow.add(hand);hand.userData.basePosition=hand.position.clone();
+  block(hand,.17,.12,.20,M.skin,0,-.025,-.005);
+  editable[label+'UpperArm']=shoulder;editable[label+'Forearm']=elbow;editable[label+'Hand']=hand;
+  if(side>0){
+   const knife=new T.Group();knife.name='TPV_KNIFE';knife.position.set(.025,-.025,-.115);hand.add(knife);knife.userData.basePosition=knife.position.clone();
+   block(knife,.045,.28,.035,mat(0xaeb8c2),0,.155,-.012);
+   block(knife,.12,.035,.05,mat(0x343a42),0,.012,0);
+   block(knife,.055,.12,.045,mat(0x292f37),0,-.065,0);
+   editable.knife=knife;
+  }
+  limbs.push({shoulder,elbow,hand,side});
  }
  for(const side of [-1,1]){
   const hip=new T.Group();hip.position.set(side*.14,.79,0);root.add(hip);
@@ -35,7 +45,7 @@ function buildAgent(T,team,name){
   block(knee,.21,.13,.31,M.boot,0,-.305,-.045);
   limbs.push({hip,knee,side,leg:true});
  }
- return{root,limbs,materials:Object.values(M),team};
+ return{root,limbs,editable,materials:Object.values(M),team};
 }
 function disposeAgent(agent,scene){
  if(!agent)return;
@@ -46,7 +56,16 @@ function disposeAgent(agent,scene){
 
 window.ProjectZeroModules.createLocalAvatar=function(T,scene,team){
  const agent=buildAgent(T,team,'LOCAL_TPV_AVATAR'),root=agent.root;scene.add(root);
- let phase=0;
+ let phase=0,currentSettings={};
+ function applySettings(settings){
+  currentSettings=settings&&typeof settings==='object'?settings:{};
+  for(const [key,group] of Object.entries(agent.editable)){
+   const v=currentSettings[key]||{},p=v.position||{},r=v.rotation||{},sc=v.scale||{},base=group.userData.basePosition||new T.Vector3();
+   group.position.set(base.x+(Number(p.x)||0),base.y+(Number(p.y)||0),base.z+(Number(p.z)||0));
+   group.rotation.set(Number(r.x)||0,Number(r.y)||0,Number(r.z)||0);
+   group.scale.set(Number(sc.x)||1,Number(sc.y)||1,Number(sc.z)||1);
+  }
+ }
  function update(dt,state){
   if(!state)return;
   root.position.set(Number(state.x)||0,Number(state.y)||0,Number(state.z)||0);
@@ -55,20 +74,30 @@ window.ProjectZeroModules.createLocalAvatar=function(T,scene,team){
   const swing=state.moving?Math.sin(phase)*(team==='CT'?.42:.52):0,jump=state.jumping?.08:0;
   for(const limb of agent.limbs){
    if(limb.leg){limb.hip.rotation.x=limb.side*swing;limb.knee.rotation.x=Math.max(0,-limb.side*swing)*.65}
-   else{limb.shoulder.rotation.x=-limb.side*swing*.7-jump;limb.elbow.rotation.x=Math.max(0,limb.side*swing)*.4}
+   else{const label=limb.side>0?'right':'left';limb.shoulder.rotation.x=(Number((currentSettings[label+'UpperArm']||{}).rotation?.x)||0)-limb.side*swing*.7-jump;limb.elbow.rotation.x=(Number((currentSettings[label+'Forearm']||{}).rotation?.x)||0)+Math.max(0,limb.side*swing)*.4}
   }
  }
  function setVisible(value){root.visible=!!value}
  function destroy(){disposeAgent(agent,scene)}
+ function getEditableObjects(){return agent.editable}
  setVisible(false);
- return{root,update,setVisible,destroy};
+ return{root,update,setVisible,destroy,applySettings,getEditableObjects};
 };
 
 window.ProjectZeroModules.createNetworkPlayers=function(T,scene){
  const players=new Map();
+ function applyAgentSettings(agent,settings){
+  if(!agent||!agent.editable)return;
+  for(const [key,group] of Object.entries(agent.editable)){
+   const v=settings&&settings[key]||{},p=v.position||{},r=v.rotation||{},sc=v.scale||{},base=group.userData.basePosition||new T.Vector3();
+   group.position.set(base.x+(Number(p.x)||0),base.y+(Number(p.y)||0),base.z+(Number(p.z)||0));
+   group.rotation.set(Number(r.x)||0,Number(r.y)||0,Number(r.z)||0);
+   group.scale.set(Number(sc.x)||1,Number(sc.y)||1,Number(sc.z)||1);
+  }
+ }
  function makePlayer(data){
   const agent=buildAgent(T,data.team,'REMOTE_PLAYER_'+data.id),root=agent.root;scene.add(root);
-  return{agent,root,target:{x:0,y:0,z:0,yaw:0,pitch:0,moving:false,jumping:false},phase:0,attackUntil:0};
+  const player={agent,root,target:{x:0,y:0,z:0,yaw:0,pitch:0,moving:false,jumping:false},phase:0,attackUntil:0,tpvSettings:data.tpvSettings||{}};applyAgentSettings(agent,player.tpvSettings);return player;
  }
  function addPlayer(data){
   if(!data||!data.id||players.has(data.id))return;
@@ -77,6 +106,7 @@ window.ProjectZeroModules.createNetworkPlayers=function(T,scene){
   Object.assign(p.target,s);players.set(data.id,p);
  }
  function setState(id,state){const p=players.get(id);if(p&&state)Object.assign(p.target,state)}
+ function setTpvSettings(id,settings){const p=players.get(id);if(p){p.tpvSettings=settings||{};applyAgentSettings(p.agent,p.tpvSettings)}}
  function playAction(id,action){
   const p=players.get(id);
   if(p&&['light_slash','light_backstab','heavy_slash','heavy_backstab'].includes(action))p.attackUntil=performance.now()+440;
@@ -98,6 +128,6 @@ window.ProjectZeroModules.createNetworkPlayers=function(T,scene){
   }
  }
  function destroy(){for(const id of Array.from(players.keys()))removePlayer(id)}
- return{addPlayer,setState,playAction,removePlayer,update,destroy};
+ return{addPlayer,setState,setTpvSettings,playAction,removePlayer,update,destroy};
 };
 })();
