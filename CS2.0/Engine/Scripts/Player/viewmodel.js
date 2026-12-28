@@ -64,7 +64,7 @@ try{if(isCT&&localStorage.getItem('pz.viewmodel.ctknife.preset')!=='1'){localSto
  function saveTpvProfile(){try{localStorage.setItem('pz.tpv.profiles',JSON.stringify(tpvProfiles))}catch(e){}if(typeof onTpvSettingsChange==='function')onTpvSettingsChange(JSON.parse(JSON.stringify(tpvProfiles[tpvTeam])),tpvTeam)}
  function tpvValues(){return tpvProfiles[tpvTeam][tpvObject]}
  function refreshTpvReadout(){const v=tpvValues(),bucket=tpvMode==='move'?v.position:tpvMode==='rotate'?v.rotation:v.scale;for(const row of tpvList.children){const axis=row.querySelector('b').textContent.toLowerCase();row.querySelector('output').textContent=Number(bucket[axis]).toFixed(3)}}
- function updateTpvPart(){applyTpvProfile();refreshTpvReadout()}
+ function updateTpvPart(){const v=tpvValues();for(const axis of axes){v.position[axis]=Math.max(-2,Math.min(2,v.position[axis]));v.rotation[axis]=Math.max(-6.283,Math.min(6.283,v.rotation[axis]));v.scale[axis]=Math.max(.1,Math.min(3,v.scale[axis]))}applyTpvProfile();refreshTpvReadout()}
  function setTpvTeam(value){tpvTeam=value==='CT'?'CT':'TT';tpvTeamSelect.value=tpvTeam;applyTpvProfile();refreshTpvReadout()}
  tpvTeamSelect.value=tpvTeam;tpvTeamSelect.addEventListener('change',()=>setTpvTeam(tpvTeamSelect.value));
  tpvObjectSelect.addEventListener('change',()=>{tpvObject=tpvObjectSelect.value;refreshTpvReadout()});
