@@ -1,5 +1,5 @@
 {
   "version": "0.4.11",
   "downloadUrl": "https://codeload.github.com/TheProblem-sudo/CS-2.0-Project-ZERO/zip/refs/heads/main",
-  "releaseNotes": "Adds separate CT and TT third-person model editing with multiplayer synchronization."
+  "releaseNotes": "Adds CT/TT third-person model editing, team-specific player-view knives, and multiplayer synchronization."
 }
